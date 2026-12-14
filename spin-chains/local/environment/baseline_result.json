@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "python": "3.13.3",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "time_theta": 0,
+  "entropy_unit": "nat",
+  "delta_A": 0.6931471805599454,
+  "delta_B": 0.5623351446188083,
+  "gap_A_minus_B": 0.1308120359411371,
+  "gap_abs_error_vs_binary_entropy": 1.3877787807814457e-16,
+  "dicke_example": {
+    "sites": 8,
+    "excitations": 3,
+    "block_sites": 3
+  },
+  "max_block_entry_error_A": 2.7755575615628914e-17,
+  "max_block_entry_error_B": 1.3877787807814457e-17,
+  "tolerance": 1e-12
+}

@@ -1,0 +1,23 @@
+{
+  "kappa": 64,
+  "C_205_upper": 3.259561,
+  "effective_upper": 3.52385,
+  "signed_current_lower_if_failure": [
+    0.07607562,
+    0.16109396,
+    0.32102813
+  ],
+  "asserted_strict": [
+    0.075,
+    0.16,
+    0.31
+  ],
+  "block_sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

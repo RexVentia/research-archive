@@ -1,0 +1,14 @@
+{
+  "seed": 1112,
+  "states": 35,
+  "operator_residual_below_5e_13": true,
+  "kernel_residual_below_5e_13": true,
+  "free_windows": {
+    "6": 0.0191217839,
+    "18": 0.033451352,
+    "50": 0.0326905087,
+    "100": 0.032734073,
+    "200": 0.0326847171
+  },
+  "free_limit": 0.0326758321
+}

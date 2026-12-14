@@ -1,0 +1,17 @@
+{
+  "exact_spin_checks": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "weak_parameter": "7/5",
+  "spectral_parameter": "symbolic"
+}

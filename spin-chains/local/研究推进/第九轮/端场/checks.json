@@ -1,0 +1,23 @@
+[
+  {
+    "n": 6,
+    "paths": 64,
+    "insertions": 41,
+    "groups": 3,
+    "retained": 52
+  },
+  {
+    "n": 8,
+    "paths": 256,
+    "insertions": 92,
+    "groups": 3,
+    "retained": 76
+  },
+  {
+    "n": 10,
+    "paths": 1024,
+    "insertions": 175,
+    "groups": 3,
+    "retained": 80
+  }
+]

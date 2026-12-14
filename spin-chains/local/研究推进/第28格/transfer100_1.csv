@@ -1,0 +1,2 @@
+pnum,start_50_upper,included_72_tail_upper,edge_saving_lower,split_upper,range_upper,discard_upper,segment_pad,new_center_radius_upper,squared_distance_raw,squared_distance_pad,distance_upper,transferred_upper,prior_upper,saving_lower
+1,0.0017154433,0.0000009642,0.0009148800,0.0016325492,0.0002038879,0.0044982310,0.000002,0.0080521113,5189827847/4503599627370496,0.00000008,0.0011101231,0.0091622344,0.0131400619,0.0039778274

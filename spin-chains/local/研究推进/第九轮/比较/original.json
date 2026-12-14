@@ -1,0 +1,8 @@
+{
+  "lower": 0.835836638,
+  "upper": 0.836553569,
+  "y_nodes": 160,
+  "u_bins": 4800,
+  "tail_at_nodes": 5.7534866394555994e-05,
+  "total_error_excluding_tail": 0.0003296975
+}

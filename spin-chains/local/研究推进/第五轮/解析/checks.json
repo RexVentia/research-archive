@@ -1,0 +1,140 @@
+{
+  "dimensions": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "pair_rows": 190,
+  "exact": [
+    {
+      "n": 1,
+      "p": "1/4",
+      "forward": 2,
+      "backward": 4
+    },
+    {
+      "n": 1,
+      "p": "1/2",
+      "forward": 2,
+      "backward": 4
+    },
+    {
+      "n": 1,
+      "p": "3/4",
+      "forward": 2,
+      "backward": 4
+    },
+    {
+      "n": 2,
+      "p": "1/4",
+      "forward": 4,
+      "backward": 12
+    },
+    {
+      "n": 2,
+      "p": "1/2",
+      "forward": 4,
+      "backward": 12
+    },
+    {
+      "n": 2,
+      "p": "3/4",
+      "forward": 4,
+      "backward": 12
+    },
+    {
+      "n": 3,
+      "p": "1/4",
+      "forward": 8,
+      "backward": 32
+    },
+    {
+      "n": 3,
+      "p": "1/2",
+      "forward": 8,
+      "backward": 32
+    },
+    {
+      "n": 3,
+      "p": "3/4",
+      "forward": 8,
+      "backward": 32
+    },
+    {
+      "n": 4,
+      "p": "1/4",
+      "forward": 16,
+      "backward": 80
+    },
+    {
+      "n": 4,
+      "p": "1/2",
+      "forward": 16,
+      "backward": 80
+    },
+    {
+      "n": 4,
+      "p": "3/4",
+      "forward": 16,
+      "backward": 80
+    },
+    {
+      "n": 5,
+      "p": "1/4",
+      "forward": 32,
+      "backward": 192
+    },
+    {
+      "n": 5,
+      "p": "1/2",
+      "forward": 32,
+      "backward": 192
+    },
+    {
+      "n": 5,
+      "p": "3/4",
+      "forward": 32,
+      "backward": 192
+    },
+    {
+      "n": 6,
+      "p": "1/4",
+      "forward": 64,
+      "backward": 448
+    },
+    {
+      "n": 6,
+      "p": "1/2",
+      "forward": 64,
+      "backward": 448
+    },
+    {
+      "n": 6,
+      "p": "3/4",
+      "forward": 64,
+      "backward": 448
+    },
+    {
+      "n": 7,
+      "p": "1/4",
+      "forward": 128,
+      "backward": 1024
+    },
+    {
+      "n": 7,
+      "p": "1/2",
+      "forward": 128,
+      "backward": 1024
+    },
+    {
+      "n": 7,
+      "p": "3/4",
+      "forward": 128,
+      "backward": 1024
+    }
+  ]
+}

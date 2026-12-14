@@ -1,0 +1,72 @@
+{
+  "three_site_cases": 495,
+  "normalized_by": "log(j+1/2)",
+  "tau": "(j+1/2)^(2/3)",
+  "windows": [
+    {
+      "n": 9,
+      "j": 4,
+      "independent_bulk": true,
+      "early": 0.010050193,
+      "boundary": 8.7964e-05,
+      "bulk": 0.000206273,
+      "early_boundary": -0.001269427,
+      "early_bulk": -0.001001572,
+      "boundary_bulk": 1.8241e-05,
+      "total": 0.008091672,
+      "quadrature_change": 1.24e-08
+    },
+    {
+      "n": 11,
+      "j": 4,
+      "independent_bulk": true,
+      "early": 0.01004266,
+      "boundary": 8.7963e-05,
+      "bulk": 0.000206216,
+      "early_boundary": -0.001268958,
+      "early_bulk": -0.001001053,
+      "boundary_bulk": 1.8241e-05,
+      "total": 0.008085069,
+      "quadrature_change": 1.26e-08
+    },
+    {
+      "n": 13,
+      "j": 4,
+      "independent_bulk": false,
+      "early": 0.010042646,
+      "boundary": 8.7963e-05,
+      "bulk": 0.000206216,
+      "early_boundary": -0.001268957,
+      "early_bulk": -0.001001052,
+      "boundary_bulk": 1.8241e-05,
+      "total": 0.008085058,
+      "quadrature_change": 1.26e-08
+    },
+    {
+      "n": 11,
+      "j": 5,
+      "independent_bulk": false,
+      "early": 0.027812183,
+      "boundary": 0.001982846,
+      "bulk": 0.002305882,
+      "early_boundary": -0.011392748,
+      "early_bulk": -0.008613081,
+      "boundary_bulk": 0.001413961,
+      "total": 0.013509042,
+      "quadrature_change": 9.95e-08
+    },
+    {
+      "n": 13,
+      "j": 5,
+      "independent_bulk": false,
+      "early": 0.027842466,
+      "boundary": 0.001982866,
+      "bulk": 0.002305882,
+      "early_boundary": -0.011397162,
+      "early_bulk": -0.008619993,
+      "boundary_bulk": 0.001413749,
+      "total": 0.013527809,
+      "quadrature_change": 9.89e-08
+    }
+  ]
+}

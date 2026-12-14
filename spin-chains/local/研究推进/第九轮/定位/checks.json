@@ -1,0 +1,59 @@
+{
+  "matrix": [
+    {
+      "n": 3,
+      "u": 2,
+      "rotation_error_below_1e_11": true,
+      "max_ratio": 0.042982565
+    },
+    {
+      "n": 3,
+      "u": 7,
+      "rotation_error_below_1e_11": true,
+      "max_ratio": 0.015599732
+    },
+    {
+      "n": 3,
+      "u": 35,
+      "rotation_error_below_1e_11": true,
+      "max_ratio": 0.001162562
+    },
+    {
+      "n": 5,
+      "u": 2,
+      "rotation_error_below_1e_11": true,
+      "max_ratio": 0.042642079
+    },
+    {
+      "n": 5,
+      "u": 7,
+      "rotation_error_below_1e_11": true,
+      "max_ratio": 0.026739485
+    },
+    {
+      "n": 5,
+      "u": 35,
+      "rotation_error_below_1e_11": true,
+      "max_ratio": 0.002757807
+    },
+    {
+      "n": 6,
+      "u": 2,
+      "rotation_error_below_1e_11": true,
+      "max_ratio": 0.041192587
+    },
+    {
+      "n": 6,
+      "u": 7,
+      "rotation_error_below_1e_11": true,
+      "max_ratio": 0.030939467
+    },
+    {
+      "n": 6,
+      "u": 35,
+      "rotation_error_below_1e_11": true,
+      "max_ratio": 0.003728102
+    }
+  ],
+  "current": true
+}

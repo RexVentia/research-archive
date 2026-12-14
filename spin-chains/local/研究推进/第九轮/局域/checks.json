@@ -1,0 +1,11 @@
+{
+  "twice_spin": [
+    0,
+    14
+  ],
+  "words": 64,
+  "seed": 90621,
+  "coherent_error_below": 1e-11,
+  "matrix_error_below": 2e-11,
+  "partial_poisson_bound": "passed"
+}

@@ -1,0 +1,29 @@
+{
+  "original": {
+    "z_abs_upper": "0.116420645405",
+    "entropy_gap_before_o1_lower": "0.001047053247",
+    "xx_upper": "0.995117288260",
+    "energy_upper": "3.523849186016",
+    "time_average_fraction_lower": "0.000890269256",
+    "density_lower": "0.000846098611"
+  },
+  "one_step": {
+    "z_abs_upper": "0.127908881436",
+    "entropy_gap_before_o1_lower": "0.000795836979",
+    "xx_upper": "0.992850314951",
+    "energy_upper": "3.710068858448",
+    "time_average_fraction_lower": "0.000407484523",
+    "density_lower": "0.000377630996"
+  },
+  "counterexample": {
+    "amplitudes": [
+      2,
+      -3,
+      0,
+      1
+    ],
+    "three_site_g": "1/28",
+    "all_m_ge_4": 0
+  },
+  "ode_uniform_error_upper": "0.000000000003"
+}

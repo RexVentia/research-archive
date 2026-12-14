@@ -1,0 +1,13 @@
+[
+  {
+    "theta": 400,
+    "sites": [
+      47,
+      50
+    ],
+    "n_runs": 9,
+    "largest_w": 0.02609784296558476,
+    "largest_two_moment_upper": -0.007669722734485851,
+    "largest_linear_upper": -0.0013056212028580705
+  }
+]

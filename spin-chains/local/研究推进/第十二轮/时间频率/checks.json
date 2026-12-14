@@ -1,0 +1,73 @@
+{
+  "prefix": {
+    "prefix_steps": 42,
+    "recursion_and_determinant_error_below_1e_12": true,
+    "commutator_bound": true
+  },
+  "unconditional_lower": 0.016337916,
+  "finite_chain": [
+    {
+      "n": 7,
+      "j": 2,
+      "raw_energy": 0.0002814722,
+      "narrow_energy": 0.0019104676,
+      "cross_before_after_first_after_both": [
+        0.0003370655,
+        0.0124476441,
+        0.0094863726
+      ],
+      "partition_probability_and_energy": [
+        [
+          0.3615412095,
+          0.0015379538
+        ],
+        [
+          0.6384587905,
+          0.0012515183
+        ]
+      ]
+    },
+    {
+      "n": 8,
+      "j": 3,
+      "raw_energy": 0.0023512985,
+      "narrow_energy": 0.00263351,
+      "cross_before_after_first_after_both": [
+        0.0048709396,
+        0.0262148499,
+        0.019311107
+      ],
+      "partition_probability_and_energy": [
+        [
+          0.3609841909,
+          0.0020388184
+        ],
+        [
+          0.6390158091,
+          0.0014326003
+        ]
+      ]
+    },
+    {
+      "n": 8,
+      "j": 4,
+      "raw_energy": 0.0120236418,
+      "narrow_energy": 0.0057710033,
+      "cross_before_after_first_after_both": [
+        0.0407696586,
+        0.04553419,
+        0.0410844645
+      ],
+      "partition_probability_and_energy": [
+        [
+          0.3609841909,
+          0.0043838032
+        ],
+        [
+          0.6390158091,
+          0.0024779192
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "n": 1,
+    "dimension": 2,
+    "matrix_error": 0,
+    "tuned_error": 0,
+    "powers_checked": 1
+  },
+  {
+    "n": 2,
+    "dimension": 4,
+    "matrix_error": 0,
+    "tuned_error": 0,
+    "powers_checked": 2
+  },
+  {
+    "n": 3,
+    "dimension": 8,
+    "matrix_error": 0,
+    "tuned_error": 0,
+    "powers_checked": 3
+  },
+  {
+    "n": 4,
+    "dimension": 16,
+    "matrix_error": 0,
+    "tuned_error": 0,
+    "powers_checked": 4
+  },
+  {
+    "n": 5,
+    "dimension": 32,
+    "matrix_error": 0,
+    "tuned_error": 0,
+    "powers_checked": 5
+  },
+  {
+    "n": 6,
+    "dimension": 64,
+    "matrix_error": 0,
+    "tuned_error": 0,
+    "powers_checked": 6
+  },
+  {
+    "n": 7,
+    "dimension": 128,
+    "matrix_error": 0,
+    "tuned_error": 0,
+    "powers_checked": 7
+  },
+  {
+    "n": 8,
+    "dimension": 256,
+    "matrix_error": 0,
+    "tuned_error": 0,
+    "powers_checked": 8
+  }
+]
