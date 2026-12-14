@@ -1,0 +1,16 @@
+n=4, particles 1 positive Gram eigenvalue in 0.019169251647925552 0.019169329073482427
+n=4, particles 1 positive Gram eigenvalue in 0.6021148662658097 0.602114898989899
+n=4, particles 1 positive Gram eigenvalue in 1.6287157567515058 1.62871581450654
+n=4, particles 2 positive Gram eigenvalue in 0.0030221625251846875 0.003022222222222222
+n=4, particles 2 positive Gram eigenvalue in 0.06815755764304014 0.06815761448349308
+n=4, particles 2 positive Gram eigenvalue in 0.9361678751922654 0.9361678872007869
+n=4, particles 2 positive Gram eigenvalue in 1.9638802889576883 1.963880357858192
+n=4, particles 2 positive Gram eigenvalue in 3.1209878667928748 3.12098787446505
+n=4, particles 2 positive Gram eigenvalue in 4.157784116499024 4.157784145176695
+n=4, particles 3 positive Gram eigenvalue in 0.17071597505912706 0.17071600965406275
+n=4, particles 3 positive Gram eigenvalue in 2.7720646700238536 2.772064712477975
+n=4, particles 3 positive Gram eigenvalue in 4.30721931222956 4.307219357397858
+verified prefix length 4
+verified prefix length 5
+verified prefix length 6
+verified prefix length 7

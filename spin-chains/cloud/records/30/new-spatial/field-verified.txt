@@ -1,0 +1,3 @@
+Four-site polynomial minors verified.
+lambda=1/sqrt(2), n=4, exact nullities [1, 1, 1, 1, 1]
+lambda=1/sqrt(2), n=5, exact nullities [1, 1, 0, 0, 1, 1]

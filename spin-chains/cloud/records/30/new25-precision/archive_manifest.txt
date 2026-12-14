@@ -1,0 +1,10 @@
+Strict spatial witness and replay files under new25-precision/
+spatial-proof.md, spatial_result.txt, spatial130.txt, spatial133p5_d26.txt, spatial134_d26.txt
+spatial_verify.py, spatial_later.py, block_read.py, joint_dual.py, joint_explore.py, spatial.py, later_explore.py, audit.py, short.py
+dual_input.json, block_rho.json, block_130_120_25/, block_267i2_short_26/, block_134_short_26/
+run_132_2_114_22_100.csv, run_132_1_114_22_84.csv
+prefix_2_267.npz, prefix_1_267.npz, prefix_2_268.npz, prefix_1_268.npz
+cap_counter.py, cap130_d26.txt, obstruction130/
+Audit-only companion data in new25-run/companion_133.csv
+Input providers shared with other modules include new25-run/{confirm,analyze,start}.py, the rank100/84 restart files at 132, regenerator bridge_1/2 files, new-tail/collar.py and its three kernel CSVs, and original work24 & next-certs source trees. For scalar replay of spatial_later only, the four stored prefix npz files and source 132 checkpoint npz files are unnecessary when the 8-by-8 JSON tables are supplied. Those tensors permit independent density reconstruction/full regeneration.
+For the earlier θ=133 result, additionally include spatial133_d26.txt, block_133_short_26/, and, for optional reconstruction, prefix_1_266.npz + prefix_2_266.npz.
