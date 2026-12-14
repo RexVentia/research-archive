@@ -1,0 +1,3 @@
+d,theta,half_width,G_lower,G_upper,radius_A,radius_B,finite_volume_trace,subdivisions
+24,110,0,-0.2055081,0.02227972,0.05786467,0.03200962,8.86691e-11,216
+25,110,0,-0.18907458,0.03844582,0.05786467,0.03200962,1.264911e-10,216
