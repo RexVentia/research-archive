@@ -1,0 +1,178 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=21mm,bottom=20mm,headheight=13pt,headsep=7mm,footskip=9mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,graphicx,booktabs,fancyhdr,xcolor}
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=.80]\setmathfont{latinmodern-math.otf}
+\XeTeXgenerateactualtext=1\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus .6pt
+\definecolor{ink}{HTML}{164E53}\definecolor{muted}{HTML}{50676B}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{muted}边界淬火与局域对称性恢复}\fancyhead[R]{\small\sffamily\color{muted}半无限铁磁 XXX 链}
+\fancyfoot[L]{\small\sffamily\color{muted}固定磁化重建与远场排序\quad 研究增补}\fancyfoot[R]{\small\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.35pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt}
+\newcommand{\titleline}[1]{\vspace*{.8mm}{\sffamily\bfseries\fontsize{18.2}{24}\selectfont\color{ink}#1\par}\vspace{1mm}}
+\newcommand{\sect}[1]{\par\vspace{1mm}{\sffamily\bfseries\fontsize{11.6}{15}\selectfont\color{ink}#1\par}}
+\newcommand{\av}{\overline G}\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\sloppy
+\newcommand{\E}{\mathbb E}\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}\newcommand{\ket}[1]{\lvert #1\rangle}
+\begin{document}
+\fontsize{11.45}{18.0}\selectfont\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\titleline{一次固定磁化演化重建两组倾角的局域排序}
+{\sffamily\color{muted}半无限铁磁 XXX 链的定量约化与远场约束\qquad 2026 年 12 月 2 日}
+
+原问题问，边界淬火能否使任意远处的自旋发生局域熵排序反转，以及在固定格点上，瞬时排序最终是否稳定。我们给出一条可保留原问题符号的约化：只演化一个固定总激发数的 Dicke 态，测量一个格点与一个参照格点的两自旋关联，再按区域激发数对结果加权，即可同时重建原来的两种制备。有限链长与观察时长成正比时，重建误差可以指数下降。
+
+\sect{模型及可观测量}
+场点为 $0$。在开链的前 $N$ 格，以交换算符 $P_{j,j+1}$、占据 $n_j=\ket1\langle1|_j$ 定义
+\[
+ K_N=n_0+\sum_{j=0}^{N-2}(I-P_{j,j+1})/2,\qquad
+ a_p=\sqrt{1-p}\ket0+\sqrt p\ket1,\qquad \theta=Jt .
+\]
+原制备是半线上 $a_p$ 的均匀积态，$p_A=1/2,p_B=1/4$。记 $s_d^+=\ket1\langle0|_d$，$s_d^-=(s_d^+)^*$，$y=\langle n_d\rangle$，$m=\langle s_d^+\rangle$，$c_p=\sqrt{p(1-p)}$。归一化单格态的对角为 $1-y,y$，非对角为 $m,\bar m$。所有对数均为自然对数。
+\[
+ \Delta(\rho)=S(\diag_z\rho)-S(\rho),\quad G_d=\Delta_{A,d}-\Delta_{B,d},\quad
+ g_0=G_d(0)=\log 2-h(1/4)>0.
+\]
+$h$ 是二元熵。负值表示反转。固定激发数态自己的单格相干始终为零。下文从其守恒总激发数的关联量，重建原倾斜制备的 $m$ 与 $y$。
+
+\sect{结果的范围}
+\begin{center}\small\begin{tabular}{@{}p{.23\linewidth}p{.70\linewidth}@{}}\toprule
+对象 & 结论 \\\midrule
+同一条有限链轨迹 & 取 $M\ge\max(d+1,4T)$、$r=M+1$，在 $N=20r$ 格、$k=8r$ 个激发的一个态中，对所有 $|\theta|\le T$ 同时重建 A、B。两个权重均已写明。\\
+无界距离的射线 & 沿 $d=\lfloor v\theta\rfloor$，除 Hausdorff 维数为零的速度集外，真实 $G_d$ 与初值 $g_0$ 的时间平均绝对偏差趋零。\\
+原第 28 格 & 首次严格负序的时间 $\tau_{28}>103.82982$。迄今逐格认证的负序见证覆盖 $d=1,\ldots,27$。\\
+原第 18 至 35 格 & 在 $\theta=133.5$，整个区间的 $G_d$ 均值小于 $-0.0071179$ nat。此前同一区间在 $\theta=120$ 已有负均值。\\\bottomrule
+\end{tabular}\end{center}
+射线上的时间平均允许稀疏、微弱的负序。上述结果仍容许某些固定格点从来不反转、反复换序或最终稳定。文末给出在固定磁化表述中足以决定一次严格反转的量。
+
+\clearpage\titleline{从远端参照格到单一固定磁化扇区}
+令 $M>d$，在 $N\ge M+1$ 格上取一个 $\ell\ge M$。记 $R=\{0,\ldots,M-1,\ell\}$，$r=|R|=M+1$，$J_R=\sum_{j\in R}n_j$，$A=s_d^+s_\ell^-$。下文 $U_M=e^{-i\theta K_M}$ 只作用在前 $M$ 格。$A,n_d$ 都与 $J_R$ 对易。
+
+\sect{对称初态的动力学局域化}
+设 $\xi$ 为任意归一化的完全对称初态，包括原积态与 $N$ 格等幅 Dicke 态 $D_{N,k}$。两种演化满足
+\[
+ \|(U_N-U_M)\xi\|\le E_M(T),\qquad E_M(T)=\sum_{j\ge M+1}\frac{T^j}{j!},
+ \qquad |\theta|\le T .
+\tag{1}
+\]
+证明：令 $U_0=I$、$b_j(t)=\|(U_j-U_{j-1})\xi\|$。边界场的范数为 $1$，故 $b_1(t)\le|t|$。第 $j,j+1$ 个链长之差只有一条交换键 $h_{j-1}=(I-P_{j-1,j})/2$，它湮灭 $\xi$，且与 $U_{j-1}$ 对易。杜哈梅尔公式给 $b_{j+1}(t)\le\int_0^{|t|}b_j(u)\,\dd u$。逐项求和得到 (1)，界与 $N$ 无关，因而也给出原积态的半线局域极限。
+
+截断演化保持参照格的原方向。因此原积态有精确分解 $\langle U_M^* A U_M\rangle=c_p\langle U_M^*s_d^+ U_M\rangle$。把 $a_p$ 绕 $z$ 轴的全局相位均匀平均，所有守恒总数的期望都保持原值。在 $R$ 上，相位平均态和 $D_{N,k}$ 的约化态都有同一组条件纯态 $D_{r,j}$，而 $j$ 的分布分别为
+\[
+ B_{r,p}(j)=\binom rj p^j(1-p)^{r-j},\qquad
+ H_{N,k,r}(j)=\frac{\binom kj\binom{N-k}{r-j}}{\binom Nr}.
+\]
+两式分别来自积态展开和 Dicke 态在 $R$ 与补集之间的 Schmidt 分解。
+
+\sect{校准后的两点观测}
+若 $k,N-k\ge r$，定义 $W_p(j)=B_{r,p}(j)/H_{N,k,r}(j)$。在前 $M$ 格截断时，$U_M$ 与 $J_R$ 对易。在每个 $j$ 中，乘上 $W_p(j)$ 恰好将超几何权重换成原制备权重。因此在完全相同的 $U_N D_{N,k}$ 中取
+\[
+ \widehat y_p=\langle W_p(J_R)n_d\rangle,\qquad
+ \widehat m_p=\langle W_p(J_R)A\rangle/c_p .
+\tag{2}
+\]
+令 $w_p=\max_jW_p(j)$。对归一化向量用 $|\langle O\rangle_\psi-\langle O\rangle_\phi|\le2\|O\|\,\|\psi-\phi\|$，在有限 Dicke 链和原积态各应用 (1)，得
+\[
+ |\widehat y_p-y_{p,d}|\le2(1+w_p)E_M,\qquad
+ |\widehat m_p-m_{p,d}|\le2(1+w_p/c_p)E_M .\tag{3}
+\]
+(2) 的实部、虚部分别由 $A+A^*$ 与 $(A-A^*)/i$ 获得，每个读数均可连同 $J_R$ 测量。两个倾角使用不同的已知权重。这里的一条轨迹指同一初态和生成元；估计期望值仍需重复测量。
+
+\clearpage\titleline{有限尺寸、熵误差与抽样代价}
+\sect{同一 Dicke 态同时重建两组倾角}
+设 $q=k/N$。由下降阶乘表示，及 $-\log(1-x)\le x/(1-x)$，有
+\[
+ \frac{B_{r,q}(j)}{H_{N,k,r}(j)}\le
+ \exp\!\left(\frac{r(r-1)}{2[\min(k,N-k)-r+1]}\right).
+\]
+以 $N=20r,k=8r$ 得 $q=2/5$。对 $p=1/2,1/4$ 均有 $B_{r,p}(j)/B_{r,q}(j)\le(5/4)^r$，故 $w_p\le(5/4)^r e^{r/14}$。对 $M\ge4T$，首项加几何尾给
+\[
+ E_M\le \frac{T^r}{r!}\frac{1}{1-T/(r+1)}
+ \le\frac43(e/4)^r,\qquad
+ w_p E_M\le\frac43\left(5e^{15/14}/16\right)^r .
+\]
+括号约为 $0.91236$。在 $\theta\asymp d^2$ 的窗内，取 $M\asymp d^2$ 便有 $N=O(d^2)$ 和指数小的 Bloch 坐标误差。单一扇区本身的 Hilbert 空间维数仍为 $\binom Nk$。
+
+将 $(2\Re\widehat m,-2\Im\widehat m,1-2\widehat y)$ 投影到单位 Bloch 球。若 (3) 两项界为 $e_y,e_m$，投影后与真实单格态的迹距离至多 $\delta_p=\sqrt{e_y^2+e_m^2}$。量子比特熵连续性给出
+\[
+ |\widehat G_d-G_d|\le \sum_{p\in\{1/2,1/4\}}2h(\min\{\delta_p,1/2\}).\tag{4}
+\]
+可用 $h(x)\le x[1-\log x]$ 计算极小余量。取 $T=135$，还可显著缩短有限链。$W_p(j+1)/W_p(j)$ 随 $j$ 增长，故用两个端点的精确二项式比值就给出 $w_p$。取 $N=1680,k=768,M=719$，(4) 小于 $1.136\times10^{-6}$ nat。代入原有各自见证时刻，$d=1,\ldots,27$ 的重建排序全部为负。这是从原有严格负值及解析界推得的结果。
+
+\sect{同一轨迹与较低测量方差的取舍}
+若每个倾角各用一条 $N=16r,k=Np$ 的轨迹，则 $w_p\le e^{r/6}$。对真实演化态和 $M\ge4T$，还可证明 $\langle W_p(J_R)^2\rangle<4$。令 $w_j=B_{r,p}(j)/H(j)$。相邻比值的分子、分母分别为 $p(N(1-p)-r+j+1)$、$(1-p)(Np-j)$，差为 $j-p(r-1)$，两者均不小于 $9r/4$。从极小值 $w_{\lceil p(r-1)\rceil}\le1$ 向两端求和，得 $\log w_j\le[(j-rp)^2+1]/(2r)$。对 $J\sim B_{r,p}$ 用 Hoeffding 界积分，$\E_H W^2=\E_B w\le(5/3)e^{1/(2r)}$。截断演化保持此值，真实态对正算符 $W^2$ 的附加误差至多 $w_p^2 E_M\le(4/3)(e^{4/3}/4)^r$，$r\ge2$ 时总和小于 $4$。这也控制 $W(A+A^*)$、$W(A-A^*)/i$ 和 $Wn_d$ 的方差。
+
+两种密度共用 $q=2/5$ 时，尾部计数会被大幅放大。即使在初态，$\E_H W_p^2\ge\exp[rD(\mathrm{Ber}(p)\Vert\mathrm{Ber}(q))]$。因为无放回抽样的指数矩至多 $(1-q+qe^u)^r$（初等对称均值不超过算术均值的相应幂），相对熵的变分式给出 $D(B_{r,p}\Vert H)\ge rD(\mathrm{Ber}(p)\Vert\mathrm{Ber}(q))$，再用 Jensen 即得。此项刻画所用权重的代价。
+
+\clearpage\titleline{真实半无限链上的符号检验}
+\sect{第 28 格何时仍必定保持正序}
+令 $\tau_{28}=\inf\{\theta>0:G_{28}(\theta)<0\}$，空集取 $+\infty$。已有证书覆盖到 $589/6$。本次从 $\theta=100$ 的两个 114 格多体快照反向演化到 $98$，步长 $1/24$，A、B 的最大键维为 72 与 60，每 $1/8$ 记录一次。每次扫描分别累加保留空间失配及正交丢弃的平方和，另计对称分裂误差与开链到半线的局部误差。
+
+在所有可用的新旧节点，对单格熵差作双侧包络，记相邻节点的真实下界为 $g_0',g_1'$，间距为 $b$。若 $G_{28}''\le K$，则对 $0\le x\le b$ 有
+\[
+ G_{28}(t+x)\ge g_0'+(g_1'-g_0')x/b-Kx(b-x)/2 .
+\]
+$K$ 沿用单格熵曲率界，从端点行列式下界扣去 $\|(\det\rho)''\|_\infty b^2/8$，确保它在整格有效。还从两端分别使用 $|\dot G_d|\le1+\sqrt3/2$。本次的 63 个闭区间从 $98$ 连续覆盖到 $5191491/50000$，最小下界大于 $1.68\times10^{-6}$ nat。与前段重叠，故 $\tau_{28}>103.82982$。在 $\theta=133.5$，原数据允许第 28 格的两种瞬时排序，仍缺严格负值。
+
+\sect{第 18 至 35 格在 $\theta=133.5$ 的均值}
+对 $18\le d\le28$ 重读两组多体快照的前 29 格。各格参考 Bloch 向量为 $v_j$，以 $g_j=\nabla\Delta(v_j)$ 构造 $O=\sum g_j\cdot\boldsymbol\sigma_j/11$。在共同参考态 $\phi$ 上用 $2^{-42}$ 整数网格收缩 $O$ 与 $O^2$ 的全部项。对有限链真态在参考态方向及其正交补上分解后，一阶误差由 $2e\sqrt{\Var_\phi O}$ 控制，其余 $e^2$ 项、熵曲率、极修复、读数和半线修正均向上计入。$e$ 是参考纯态与有限链真态的净化距离上界。完整公式和精度预算见复算包。
+
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule
+第 18 至 28 格 & A & B\\\midrule
+多体参考半径上界 & 0.066061779 & 0.033751626\\
+使用全部关联的标准差上界 & 0.233676 & 0.275636\\
+只使用单格态的标准差上界（第 6 页） & 0.650704 & 0.525267\\
+带符号平均熵的上界（nat） & $+0.43640651$ & $-0.55432013$\\\bottomrule\end{tabular}\end{center}
+内侧 11 格的均值上界为 $-0.11791362$，余下 7 格逐格包络的均值上界为 $+0.16698959$。按实际格数加权，得到
+\[
+ \frac1{18}\sum_{d=18}^{35}G_d(133.5)<-0.0071179\ \mathrm{nat}.
+\]
+同一时刻仅把 18 个单格上界相加，所得均值上界为 $+0.01113369$。新负值保证区间内至少一个格点已反转，格点可以位于原先已判负的范围内。将内段梯度固定，用离散自旋流界并在外段扩大单格误差，进一步得到 $|\theta-133.5|\le1/128$ 全窗内的均值上界 $-0.0003588$ nat。
+
+\clearpage\titleline{无界距离上，哪些射线能持续偏离初值？}
+\sect{速度例外集的维数}
+取 $2/3<\beta\le1$，位置随时间为 $d(\theta)=\lfloor v\theta^\beta\rfloor$，速度参数 $v$ 取任何紧区间 $[a,b]\subset(0,\infty)$。若记
+\[
+ \mathcal E_\beta=\left\{v:\limsup_{T\to\infty}\frac1T\int_0^T
+ |G_{\lfloor v\theta^\beta\rfloor}(\theta)-g_0|\,\dd\theta>0\right\},
+ \qquad \dim_{\mathrm H}\mathcal E_\beta\le 2/\beta-2 .\tag{5}
+\]
+特别地，弹道尺度 $\beta=1$ 的例外集维数为零。对其余速度，反转所占时间比例趋于零，因为每次 $G\le0$ 时距 $g_0$ 至少为 $g_0$。这一结论允许某条射线上出现任意多次短暂反转。
+
+证明使用本项目已有的单次制备二阶矩界。写 $q_{p,j}=1-\langle a_p|\rho_{p,j}|a_p\rangle$，则 $\sum_{j\ge1}j^2q_{p,j}(\theta)\le2p\theta^2$。当 $q_{A,j}+q_{B,j}$ 很小时，两组单格态都接近各自的初态。因此对每个 $\epsilon>0$，$|G_j-g_0|\ge\epsilon$ 必须消耗 $q_{A,j}+q_{B,j}\ge c_\epsilon>0$。此处只用量子比特态空间的紧致性与熵连续性。
+
+取一个倍增时间窗 $[T,2T]$。对每个时刻，位于 $aT^\beta/2\le j\le b(2T)^\beta$ 且满足上式的格点数至多 $C_\epsilon T^{2-2\beta}$。在这一窗里，一批速度只要两两相距至少 $2T^{-\beta}$，其对应格点就始终两两不同。若这些速度各自至少有 $\delta T$ 时间偏离初值 $\epsilon$，对时刻积分说明这样的速度数至多 $C_\epsilon\delta^{-1}T^{2-2\beta}$。取极大分离族，就可用同样多个、长度至多 $4T^{-\beta}$ 的区间覆盖全部这些速度。
+
+对 $T=2^n$ 求和，当 $s>(2-2\beta)/\beta$ 时，各覆盖区间长度 $s$ 次幂之和有限，而且尾和趋零。对有理正数 $\epsilon,\delta$ 取可数并即得 (5)。这里也用到了 $|G-g_0|$ 有界：若每个足够晚的倍增窗上偏离比例趋零，则从零开始的平均绝对偏差也趋零。
+
+\sect{下一步的有符号目标}
+在 $\theta$ 与 $d^2$ 同阶的窗口，(5) 的假设 $\beta>2/3$ 已经失效，固定格点也在其范围之外。这正是应该继续求符号的区域。只需在一列 $d\to\infty$ 上找到式 (2) 的两组重建量，使 $\widehat G_d$ 的上界加 (4) 后严格为负。每个负余量可以随 $d$ 改变；用同一固定负余量只是一条更强的充分条件。
+
+一个更便于估计关联的充分条件是 $2|m_{B,d}|>|v_{A,d}|$，其中 $v_A$ 是 A 的 Bloch 向量。令 $H(x)=h((1-x)/2)$。把 B 绕横向 Bloch 轴作两点平均，用 $\Delta$ 的凸性得 $\Delta_B\ge\log2-H(2|m_B|)$；又 $\Delta_A\le\log2-H(|v_A|)$，故 $G_d\le H(2|m_B|)-H(|v_A|)<0$。$s_d^+s_\ell^-$ 的有限链表示给出两项的可计算误差，目前仍缺扩散窗内对真实动力学具有负余量的不等式。
+
+\clearpage\titleline{从单格纯度控制空间平均的方差}
+设任意多比特态的单格 Bloch 向量为 $v_i$，$A_i=g_i\cdot\boldsymbol\sigma_i$，$w_i\ge0,\ \sum_iw_i=1$。对 $S=\sum_iw_iA_i$ 置
+\[
+ c_i=|g_i|\sqrt{1-|v_i|^2},\quad d_i=|g_i\times v_i|^2,\quad
+ C=\sum_iw_ic_i,\quad D=\sum_iw_i^2d_i .
+\]
+则 $V=\Var S$ 满足
+\[
+ V\le C\sqrt V+D,\qquad
+ \sqrt V\le(C+\sqrt{C^2+4D})/2,\qquad V\le C^2+2D .\tag{6}
+\]
+测量除 $i$ 外各格互相对易的 $A_j$，得到第 $i$ 格的条件 Bloch 向量 $u$，其平均为 $v_i$。沿 $e=g_i/|g_i|$ 分解，用 $\E(e\cdot u)^2\le1-\E|u_\perp|^2\le1-|v_{i,\perp}|^2$，故条件均值 $g_i\cdot u$ 的方差至多 $c_i^2$。记 $b_i=\Cov(A_i,S-w_iA_i)$，对其用 Cauchy 不等式并配方，得 $(b_i+w_i c_i^2)^2\le c_i^2(V-w_i^2d_i)$。由于 $\Var A_i=c_i^2+d_i$，有 $\Cov(A_i,S)\le c_i\sqrt V+w_i d_i$。加权求和即为 (6)，零向量情形由连续性覆盖。
+
+对严格混合的单格态，令 $r_i=|v_i|,z_i=v_{i,z}$，熵梯度为 $g_i=(\operatorname{atanh}(r_i)/r_i)v_i-\operatorname{atanh}(z_i)\hat z$（在 $r_i=0$ 取连续值）。由 $|\operatorname{atanh}(z)|\le |z|\operatorname{atanh}(r)/r$ 得 $|g_i|\le\operatorname{atanh}(r_i)$，且
+$d_i=(r_i^2-z_i^2)\operatorname{atanh}^2(z_i)\le1/2$。函数 $f(r)=\sqrt{1-r^2}\operatorname{atanh}r$ 具有 $f''(r)=-\operatorname{atanh}(r)/(1-r^2)^{3/2}\le0$。令 $\bar\lambda=\sum_iw_i(1-r_i)/2$，Jensen 不等式和 (6) 给出
+\[
+ \Var S\le \bar\lambda(1-\bar\lambda)\log^2\!\frac{1-\bar\lambda}{\bar\lambda}
+                  +\sum_i w_i^2 .\tag{7}
+\]
+等权 $R$ 格时末项为 $1/R$。若区间内平均单格小本征值趋零，一阶认证误差随之消失。第 4 页的真实示例表明，在中等纯度时，直接保留格间关联能给出更紧的符号判定。
+
+\sect{锐性与相位信息}
+取概率 $1-\lambda,\lambda$ 混合两个均匀的 $+x$、$-x$ 极化积态。每格 $v=(1-2\lambda)\hat x$，$g=\operatorname{atanh}(1-2\lambda)\hat x$，所有格的 $x$ 测量值完全相同。因此 (7) 的第一项是任意区间长度上的精确方差。更一般，固定相同的单格态 $v$ 与共同的 $g$，选择穿过 $v$、平行于 $g$ 的弦两端作为两个纯积态方向，按均值为 $v$ 混合，方差恰为 $c^2+d/R$；(6) 的上界给 $c^2+2d/R$。所以 $R\to\infty$ 的最坏方差精确等于 $|g|^2(1-|v|^2)$。若权重均不超过 $1/2$，熵梯度的方差还有与单格纯度无关的最优常数 $u_*^2-1\simeq0.43923$，其中 $u_*\tanh u_*=1$。完整证明及 811 个有理区间矩形的校验收在复算包中。
+
+{\small 资料：本项目原稿、距离 1 至 27 的有符号证书、前一增补《远端反转能维持多久？》及本次复算包。量子参照系背景见 S. D. Bartlett、T. Rudolph、R. W. Spekkens，Rev. Mod. Phys. 79, 555 (2007)，DOI 10.1103/RevModPhys.79.555。单格熵连续性见 K. M. R. Audenaert，J. Phys. A 40, 8127 (2007)，DOI 10.1088/1751-8113/40/28/S18。}
+\input{page_final.tex}
+\end{document}

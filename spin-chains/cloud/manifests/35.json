@@ -1,0 +1,42 @@
+{
+ "name": "JSTAT_submission.zip",
+ "public_sha256": "13ae2f3382ed385407b11d9e2537f15444361052bc9fa9b8b63adaa2c61a87fb",
+ "files": {
+  "far.tex": [
+   "records/35/far.tex",
+   "47e166ac0a3ff65351a1aa829b66e5b60791401a2135b58dad0ebbb56ed10314"
+  ],
+  "figures/crossings.pdf": [
+   "records/35/figures/crossings.pdf",
+   "3b4bdb59833a2b732ddb246a6b9a406c36ca3aec641ace9d75b2c76de52fe4a6"
+  ],
+  "figures/late-windows.pdf": [
+   "records/35/figures/late-windows.pdf",
+   "59e20341f65b3388ba7e0c49a3673397adda2e40d9d73e0caad2e1a63d77f366"
+  ],
+  "figures/limits.pdf": [
+   "records/35/figures/limits.pdf",
+   "cecc6207554c733ff840c86ea6735cca6dea1d61d35f1623228b87d52cea5bd0"
+  ],
+  "joint-proof.tex": [
+   "records/35/joint-proof.tex",
+   "765750475f85230a1d9748039435628bc564b1ce37fc33ad7bf5143d2b6e78c3"
+  ],
+  "joint.tex": [
+   "records/35/joint.tex",
+   "24cfdffc09b352f9806846879f5c58fae766791221f734a4c4f765dc8664d4a2"
+  ],
+  "main.tex": [
+   "records/35/main.tex",
+   "c5b1162c5efa371dfff6038d387494fb67a91e739f43f852b1f8444a315ca709"
+  ],
+  "poly.tex": [
+   "records/35/poly.tex",
+   "d9910ec3a668b041f5e8881135307d8155b8df712b7c46915b8afcd9e84cc537"
+  ],
+  "window-proof.tex": [
+   "records/35/window-proof.tex",
+   "6e607df9124a2444f88524ca54c3332c427288f5ccea71c64dccf73a77529567"
+  ]
+ }
+}

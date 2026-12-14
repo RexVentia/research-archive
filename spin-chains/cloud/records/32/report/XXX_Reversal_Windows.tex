@@ -1,0 +1,145 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=21mm,bottom=21mm,left=19.5mm,right=19.5mm,headheight=13pt,headsep=7mm,footskip=9mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\setmathfont{latinmodern-math.otf}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\usepackage{xcolor,graphicx,booktabs,fancyhdr}
+\definecolor{teal}{HTML}{184C52}
+\definecolor{soft}{HTML}{587578}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{soft}半无限铁磁 XXX 链\quad ／\quad 边界淬火与局域对称性恢复}
+\fancyfoot[R]{\small\sffamily\color{soft}原倾角的反转与晚时排序\quad ·\quad 研究进展\qquad\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\newcommand{\pagetitle}[1]{\vspace*{1.5mm}{\sffamily\bfseries\fontsize{19}{25}\selectfont\color{teal}#1\par}\vspace{2.6mm}}
+\newcommand{\sect}[1]{\vspace{2mm}{\sffamily\bfseries\color{teal}\fontsize{12.1}{16}\selectfont #1\par}\vspace{0.5mm}}
+\newcommand{\sourceitem}[1]{{\fontsize{8.4}{12}\selectfont #1\par}}
+\sloppy
+\begin{document}
+\fontsize{10.7}{17.3}\selectfont
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{5pt}
+\pagetitle{半无限 XXX 链的同步反转与首次反转时间}
+
+端场在 \(d=0\)，时间为 \(\theta=Jt\)，哈密顿量为 \(K=n_0+\sum_{j\ge0}(I-P_{j,j+1})/2\)。两组均匀纯自旋制备的激发概率为 \(p_A=1/2,p_B=1/4\)。记 \(\Delta(\rho)=S(\operatorname{diag}_z\rho)-S(\rho)\)、\(G_d=\Delta_{A,d}-\Delta_{B,d}\)。每格初始都有 \(G_d(0)=\log2-h(1/4)>0\)，其中 \(h\) 为二元熵。
+
+\sect{七个连续格点在半个时间单位内一直反序}
+
+对所有 \(124\le\theta\le124.5\) 和每个 \(20\le d\le26\)，均有 \(G_d(\theta)\le-0.00609\) nat。逐步将有限链的状态误差传入单格熵，再加上右边界至观测格的半线误差，最后用曲率界覆盖相邻时间节点之间的全部实数时刻。下表列出同一闭窗上逐格最大值的上界，已向上舍入。
+
+{\centering\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrrr@{}}\toprule 格点 $d$ & 20 & 21 & 22 & 23 & 24 & 25 & 26 \\ \midrule 上界（nat） & $-0.13468$ & $-0.11095$ & $-0.09576$ & $-0.06647$ & $-0.05511$ & $-0.02020$ & $-0.00609$ \\ \bottomrule\end{tabular}\par}
+
+设 \(\tau_{26}=\inf\{\theta>0:G_{26}(\theta)<0\}\)。起点起的逐段严格正序与第一次经过已认证负值的小区间给出
+
+\[94.00825<\tau_{26}<11591/96\simeq120.73958.\]
+
+右界来自已经严格为负的时刻。更晚的整个 \([133,135]\) 上也有 \(G_{26}\le-0.00399\)。在 \(\theta=135\)，另证 \(0.65G_{27}+0.35G_{28}\le-0.00344605\)，故 27、28 至少有一格反序。由统一速度界，同一格在 \([134.999,135.001]\) 内始终保持反序。
+
+\sect{两种候选尺度的实测差别}
+
+对 \(c=\lfloor d^{3/2}\rfloor\) 或 \(c=\lfloor d^2/5\rfloor\)，取 \([\lceil0.96c\rceil,\lfloor1.04c\rfloor]\)。图中每一点都是真实窗均值的上界。落到零下即可定号；落在零上的点仍允许真实均值为负。
+
+{\centering\includegraphics[width=.84\linewidth]{windows.png}\par}
+
+在 \(d=12,\ldots,25\)，以 \(d^{3/2}\) 选出的每个窗均值都能定为负。第 25 格的 \([120,130]\) 给出 \(-0.01694\) nat 的上界。第 26 格的两个全宽候选窗仍未定号。
+
+计算采用标准 IEEE 舍入模型控制张量残差，对空间截断、熵与时间包络作区间或有理数验证。每个结果均指原制备的半无限链。复算入口在第 5 页。
+
+\clearpage
+\pagetitle{相邻格点在移动时间窗里能相差多少}
+
+设 \(e_{p,j}\) 是第 \(j\) 条键处于自旋单态的概率。在这条链上，它也是该键的交换能。两组制备分别满足 \(\sum_j e_{p,j}\le p\)，从淬火开始到任意晚时都成立。
+
+把相邻两格真的互换，再在同一格测量，恰好就测到了邻格的约化态。交换前后全态的重叠等于 \(1-2e_{p,j}\)。另一方面，单格熵不对称度沿纯化态变化的速度至多是其射影角速度的两倍。合在一起得到如下瞬时不等式。它对原两种倾角和半线上的每个时刻都成立。
+
+\[|\Delta_{p,j+1}-\Delta_{p,j}|\le4\arcsin\sqrt{e_{p,j}},\qquad \sum_{j\ge0}|G_{j+1}-G_j|^2\le(5\pi/3)^2.\]
+
+\sect{奇偶排序受到同一个约束}
+
+对每格在 \(I_d=[ad^\beta,bd^\beta]\) 上取真实熵差的均值 \(u_d\)，其中 \(0<a<b\)、\(\beta>0\) 均固定。取偶数 \(R\)，在 \(R\le d<2R\) 把相邻偶格和奇格配对，有
+
+\[\frac{2}{R}\sum_{j=0}^{R/2-1}|u_{R+2j+1}-u_{R+2j}|=O_{a,b,\beta}(R^{-1/2}).\]
+
+每对的两个窗口略有错位，错位只贡献 \(O(R^{-1})\)。因而，如果有固定正比例的偶格均值低于 \(-\gamma\)，\(\gamma>0\) 固定，几乎所有这些偶格的奇数邻格也会反转。孤立的奇偶差异、个别时刻的分叉，仍可存在。
+
+\sect{为什么继续考察两种时间尺度}
+
+记 \(g_0=\log2-h(1/4)>0\)。把上面的角度估计和已有的自旋偏离空间二阶矩界结合，可得
+
+\[\frac1R\sum_{d=R}^{2R-1}|u_d-g_0|^2\le C_{a,b,\beta} R^{2\beta-3}.\]
+
+当 \(\beta<3/2\)，有固定相对宽度的时间窗在空间均方意义下保持初始正序。这个结果排除了在该尺度上有正比例格点的窗均值为负。\(\beta=3/2\) 处上界停止衰减；它与 \(\beta=2\) 都值得用真实时间窗检验。任何一条有限数据曲线都不足以选出渐近指数。
+
+\clearpage
+\pagetitle{用频带集中的时间窗识别真反转}
+
+设 \(r\) 是单格 Bloch 向量的长度，\(z\) 是纵向分量，\(h\) 是自然对数的二元熵。定义 \(F(x)=\log2-h((1+x)/2)\)，则单格熵不对称度等于 \(F(r)-F(z)\)。我们把数值分析中对矩阵熵的切比雪夫逼近 {[}3{]} 和 Slepian、Pollak 的时间与频带集中思路 {[}1{]} 用到同一个动力学问题。
+
+\sect{熵差可以由有限阶多项式控制}
+
+记 \(T_j(\cos v)=\cos(jv)\)。下面的展开在 \([-1,1]\) 上绝对一致收敛。
+
+\[ F(x)=1-\log2+\sum_{k=1}^{\infty}\frac{T_{2k}(x)}{k(4k^2-1)}. \]
+
+以每个 \(F\) 的前 \(m\) 项近似两组制备的熵差，记结果为 \(\widetilde G_{m,d}\)。用 \(|T_j|\le1\) 并对系数尾项作望远镜求和，得到对所有格点和所有时刻同时有效的界
+
+\[ |G_d-\widetilde G_{m,d}|\le\varepsilon_m=\frac{2}{(2m+1)^2}. \]
+
+每份制备至多需要 \(2m\) 个同步副本表示该多项式。原因是 \(T_{2k}(r)\) 只含 \(r^2\) 的前 \(k\) 次幂，而 \(2P_{12}-I\) 在两份同态副本上的均值正好是 \(r^2\)，\(P_{12}\) 为副本交换。{[}2{]} 此处限制多项式阶数；不同表示下测量读出的范数和噪声可以很不一样。
+
+\sect{从有符号的窄频读数回到真实时刻}
+
+取归一化非负权重 \(k\)，令 \(\eta\) 为其落在 \([s-H,s+H]\) 外的质量，定义 \(\widetilde B_{m,d}=\int k(\theta)\widetilde G_{m,d}(\theta)\,d\theta\)。由于 \(|G_d|\le\log2\)，有
+
+\[ \widetilde B_{m,d}+\varepsilon_m+(\log2)\eta<0\quad\Longrightarrow\quad\exists\,\theta\in[s-H,s+H],\ G_d(\theta)<0. \]
+
+取 \(k\propto\operatorname{sinc}^{2n}(2(\theta-s)/H)\)，其中 \(\operatorname{sinc}x=\sin(x)/x\)，角频率截止为 \(4n/H\)，窗外质量至多 \(3\sqrt n\,4^{-n}/(2n-1)\)。在副本哈密顿量的谱表示中，只有总能量差小于等于截止值的两态可以贡献；各自的能量仍可很高。这族检验可捕捉任意给定的严格反转，只须允许调节中心、宽度和阶数。
+
+算例另取 \(k\propto\operatorname{sinc}^6(3(\theta-s)/H)\)，截止为 \(18/H\)。第 25 格的中心取 \(s=125\)、半宽取 \(H=12\)，只保留 \(|E-E'|\le1.5\)、取前 9 个切比雪夫项（每份制备至多 18 个副本）就能见证原熵序反转。程序从真实时间域包住滤波积分，再独立支付多项式和窗外误差。
+
+\clearpage
+\pagetitle{从平均反转到一整段格点同时反转}
+
+在第 20 至 26 格已经看到同一个时间窗里的同步反序。要把这个现象推向任意远，最值得先研究的是一个比逐格定号更容易做空间求和的量。
+
+\sect{一个足以攻克远距离问题的估计}
+
+取 \(R\le d<2R\) 的格点，为每格选中心和半宽均按 \(d^\beta\) 缩放的正权时间窗。用上一页的切比雪夫多项式取 \(m=11\)，以 \(k\propto\operatorname{sinc}^{10}(2(\theta-s)/H)\) 滤波，只涉及副本系统 \(|E-E'|\le20/H\) 的矩阵元。截断和窗外泄漏的预算之和小于 \(0.00430\) nat。若能在一列 \(R\to\infty\) 的区间上证明这个有限量的空间均值低于 \(-0.0045\) nat，原倾角便有任意远处的反转格点。两者之间的裕量还会强制格点成段同步反转。
+
+\textbf{条件定理。} 设各格归一化时间窗的高度至多为 \(\Lambda/|I|\)，\(I\) 是覆盖它们的共同时间区间。若真实窗均值的空间平均 \(\le-\gamma\)，其中 \(\gamma>0\)、\(\Lambda\) 均与 \(R\) 无关，则在 \(I\) 中占固定正比例的时刻，至少有 \(c_{\gamma,\Lambda}\sqrt R\) 个连续格点同时满足 \(G_d<-\gamma/4\)。这一整段在该时刻前后 \(\gamma/[8(1+\sqrt3/2)]\) 内仍全部反序。
+
+原因是计数。先交换时间与空间求和，得到一批时刻，每次至少有正比例的格点低于 \(-\gamma/2\)。若这些格点分散在许多互不相接的负区段，每分开两段，熵差沿链便至少爬升 \(\gamma/4\)。而第二页的平方差预算把这一时刻的总变差限制在 \((5\pi/3)\sqrt R\) 以内。故负区段数只有 \(O(\sqrt R)\)，其中必有一段至少长 \(c\sqrt R\)。复算材料中给出了常数和核截断证明。
+
+\sect{接下来要算的动力学量}
+
+上一轮已将单格态写成两段有标记排斥过程的矩阵 \(R(x,y)\)。取 \(x=i\theta,y=-i\theta\)，令 \(y_d\) 是局域激发概率、\(D_d\) 是局域密度矩阵行列式。代入 \(z_d=1-2y_d\) 和 \(r_d^2=1-4D_d\) 就能逐项生成上述有限多项式。第一项特别直观，正比于两种制备的局域相干模方之差。相干即使持续旋转，先取模方再平均也会保留它的幅度。在 \(\theta=135\)，该项在第 23 至 25 格都严格为负。第 26 格的该项上界仍为正，而同一时刻的完整熵差已经证负。下一步先计算这项在空间求和后的带内贡献，再给其余十项一个保留符号且对 \(R\) 一致的界。现有有限窗与解析界都尚未给出这项估计。若信号随 \(R\) 衰减，可以让 \(m\) 和核的幂次随 \(R\) 增加，并相应追踪裕量。
+
+固定一个格点时，要证无限次换序，需要任意晚处交替出现的正、负见证；要证永久反转，则需对某时刻后的整条时间轴定号。空间预算只给出条件限制。如果存在统一的正数 \(\gamma\)，使充分远的每个固定格点在各自某个时刻后都满足 \(G_d^2\ge\gamma^2\)，最终异号的相邻键总数有限，空间尾部最终同号。原制备是否满足该前提仍未知。
+
+\clearpage
+\pagetitle{两个推导与复算入口}
+
+\sect{为什么有平方反比的截断误差}
+
+取 \(x=\cos v\)。在 \(0<v<\pi\) 内，\(F(\cos v)\) 的导数为 \(-\sin v\,\log\cot(v/2)\)。利用对数的余弦级数，乘积中 \(\sin(2kv)\) 的系数是 \(-1/(2k-1)+1/(2k+1)\)。积分就得到第三页的切比雪夫系数。四项 \(F\) 的尾部误差可由系数的和控制。逐项使用下式，求和后只留下端点。
+
+\[\frac1{k(4k^2-1)}\le\frac18\left(\frac1{(k-1/2)^2}-\frac1{(k+1/2)^2}\right).\]
+
+这个估计只用一个量子比特的谱结构。换到另一条链时，只要仍研究同样的单格熵差，第三页的多项式误差与读数判据均可直接使用。新的动力学输入是该链自身的窄带读数。
+
+\sect{有界单次读出的副本成本}
+
+另一种展开为 \(\Delta=\sum_{m\ge1}(r^{2m}-z^{2m})/[2m(2m-1)]\)。三个副本的全对称投影 \(P_s\) 满足 \(\langle2P_s-I\rangle=r^2\)，读数仅取 \(\pm1\)。按级数系数随机选择阶数后，可给出绝对值一致有界的单次读出。当一致系统偏差至多为 \(\delta\) 时，平均只需 \(O(\log(1/\delta))\) 份副本。这个阶也是必要的。给 \(|+\rangle\) 掺入概率为 \(\epsilon\) 的正交态时，熵差改变 \(h(\epsilon)\)；任何自适应程序在首次碰到掺杂副本前都可耦合为相同记录。取 \(\epsilon=\delta\) 就得到匹配下界。有界读出的均值要达到实验统计精度，仍需另外计算重复次数。
+
+\sect{复算入口}
+
+证据包提供已保存的轨迹、半线误差计算和生成程序。单格闭窗见 \texttt{explicit.py}，七格同步区间见 \texttt{space\_block.py}，首次反转界见 \texttt{prefix26.py} 与 \texttt{dense\_cells.py}。空间预算、切比雪夫尾界、有限副本和同步区段四部分的证明见 \texttt{work/theory.md}。文件名相对压缩包根目录，命令见 README。
+
+{[}1{]} D. Slepian and H. O. Pollak, \emph{Prolate Spheroidal Wave Functions, Fourier Analysis and Uncertainty---I}, Bell System Technical Journal \textbf{40}, 43--63 (1961). DOI 10.1002/j.1538-7305.1961.tb03976.x.
+
+{[}2{]} A. K. Ekert et al., \emph{Direct Estimations of Linear and Nonlinear Functionals of a Quantum State}, Physical Review Letters \textbf{88}, 217901 (2002). DOI 10.1103/PhysRevLett.88.217901.
+
+{[}3{]} T. P. Wihler, B. Bessire and A. Stefanov, \emph{Computing the Entropy of a Large Matrix}, Journal of Physics A \textbf{47}, 245201 (2014). DOI 10.1088/1751-8113/47/24/245201.\end{document}

@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period,singlelinecheck=false]{caption}
+\usepackage[final]{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\raggedbottom
+\newtheoremstyle{results}{7pt}{5pt}{\normalfont}{0pt}{\bfseries}{.}{.55em}{}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dt}{\mathrm{d}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\artanh}{artanh}
+\newcommand{\artlink}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\papertitle}{First crossings and late-time ordering of entanglement asymmetry in locally quenched spin chains}
+\hypersetup{pdftitle={\papertitle},pdfkeywords={quantum quenches, entanglement asymmetry, spin chains, quantum Mpemba effect}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries \papertitle\par}
+% Insert the confirmed author names, affiliations and correspondence on the title page.
+\end{center}
+\begin{abstract}\noindent
+A local quench can reverse the ordering of entanglement asymmetry for two initial states. In a semi-infinite XX chain a single-excitation encoding gives a unique retention threshold $x_*$, exponentially small in the inverse mismatch of the initial squared coherences. For a three-site packet the first and last passages have the same leading time $T$ when the block length $\ell$ grows and $x_*$ vanishes together. The crossover is controlled by $x_*\ell^7$ and connects the inverse seventh- and fifth-root waiting-time laws. At fixed block length, interference gives distinct first- and last-passage prefactors. In the semi-infinite ferromagnetic XXX chain, switching on an end field reverses the one-site ordering at each distance from one to 27 bonds for two fixed uniform tilts. A spatial moment bound limits the number of simultaneous reversals, and local polynomial observables certify a negative gap throughout a time interval 26 bonds from the field. A field in the interior of the infinite line induces at least four crossings two bonds away on either side.
+\end{abstract}
+{\small\noindent\begin{tabular}{@{}l@{\quad}l@{\qquad}l@{}}
+\textbf{Keywords} & Quantum quenches & Entanglement in extended quantum systems\\
+ & Spin chains, ladders and planes & Rigorous results in statistical mechanics
+\end{tabular}\par}
+
+\section{Introduction}\label{sec:intro}
+Consider two preparations of a spin chain that differ in how strongly they break charge symmetry within the same block. After a local quench the initially more asymmetric state may become the more symmetric of the two. If an excitation later returns to the block, this ordering can change again. The first crossing and the time after which the reversed ordering persists therefore depend on different features of the dynamics. We quantify local symmetry breaking by the von Neumann entanglement asymmetry~\cite{ares},
+\begin{equation}
+ \Delta(\rho)=S(\D_Q\rho)-S(\rho),\qquad
+ \D_Q\rho=\sum_m\Pi_m\rho\Pi_m,\qquad S(\rho)=-\Tr\rho\ln\rho ,
+ \label{eq:def}
+\end{equation}
+where \(\Pi_m\) projects onto the sector of block charge \(m\). The asymmetry measures coherence between distinct charge sectors and vanishes precisely when \(\rho\) commutes with the block charge. We use natural logarithms. Throughout, the signed gap is the asymmetry of preparation \(A\) minus that of \(B\). For an initially positive gap, a negative value at any later time establishes a reversal. A permanent reversal requires a strictly negative gap at every sufficiently late finite time, even when both asymmetries tend to zero.
+
+Work on global quenches has identified how charge transport, the initial mixedness and interactions affect local symmetry restoration~\cite{rylands,mixed,heis}. Chalas \emph{et al.} showed that free-fermion preparations can undergo repeated crossings~\cite{chalas}. In a spatially inhomogeneous XX chain, Olivier, Ares and Calabrese found that an interval straddling the interface between two differently tilted halves can exhibit two crossings without a late-time reversal~\cite{olivier}. A boundary quench in a critical Ising chain can also transmit spin-flip asymmetry into the bulk~\cite{fossati}. The present protocols change a bond or a local field and compare the same block in two preparations.
+
+For the XX chain the reduced state depends on the probability that a single excitation remains in the measured block. Qubit coherence orderings and half-line quantum-walk velocities have been studied separately~\cite{liu,zhang,falco}. Here the entropy calculation specifies a unique retention threshold. The propagation calculation then gives the first and last times at which that threshold is passed. We examine how the size of the detector and the finite support of the initial packet affect the wait. In the ferromagnetic XXX chain every site already breaks the symmetry before the field is applied. There we certify the sign of the one-site gap at specified times, for both an end field and a field in the interior of the infinite line. For a three-site encoding we also determine the crossover when the observed block grows and the threshold vanishes together. In the interacting chain the finite-distance results are supplemented by a transport bound on how many sites can reverse simultaneously and by a local-moment test for the sign on a time window.
+
+\section{A unique asymmetry threshold in the semi-infinite XX chain}\label{sec:threshold}
+Set \(\hbar=1\), \(J>0\) and \(\theta=Jt\). The postquench Hamiltonian is
+\begin{equation}
+ H_{\rm XX}=-J\sum_{j\ge1}(\sigma_j^+\sigma_{j+1}^-+\sigma_{j+1}^+\sigma_j^-).
+ \label{eq:h}
+\end{equation}
+Let \(\ket{\Omega}\) denote the vacuum and \(\ket j\) a single excitation at site \(j\). Initially the end site is disconnected from a chain in its vacuum. Switching on bond \((1,2)\) releases the end excitation. All preparations supported on \(\ket{\Omega}\) and \(\ket1\) are stationary before the switch. To study the effect of the initial spatial profile, we also prepare a normalized packet \(\ket w=\sum_{j=1}^M w_j\ket j\) on the first \(M\) sites. Both preparations in a comparison use the same packet and the same postquench Hamiltonian. When \(M>1\), the packet can already evolve under the disconnected Hamiltonian.
+
+In the basis \((\ket{\Omega},\ket w)\), let \(p\) be the excitation probability and \(b\) the off-diagonal entry, with \(u=|b|^2\le p(1-p)\). Let \(P_\ell\) project a one-particle state onto sites \(1,\ldots,\ell\), where \(\ell\ge M\). The retention probability is \(x=x_\ell(\theta)=\|P_\ell e^{-itH_{\rm XX}}w\|^2\). For \(x>0\), the normalized component inside the block and the block vacuum span the support of its density matrix. The zero- and one-excitation states outside the block are orthogonal. Taking their partial trace gives the amplitude-damping channel familiar from spin transmission~\cite{bose}. With \(d=\det\rho_{p,b}(x)\), smaller eigenvalue \(\lambda_-\), and binary entropy \(h\), it gives
+\begin{align}
+ \rho_{p,b}(x)&=\begin{pmatrix}1-px&b\sqrt{x}\\ b^*\sqrt{x}&px\end{pmatrix},
+ & d&=x(p-u-p^2 x), \nonumber\\
+ \Delta_{p,u}(x)&=h(px)-h(\lambda_-),
+ &\lambda_-&=\frac{2d}{1+\sqrt{1-4d}},
+ \qquad h(z)=-z\ln z-(1-z)\ln(1-z).
+ \label{eq:entropy}
+\end{align}
+At \(x=0\) the state is the vacuum. Near \(x=0\), set \(k(p,u)=u-p\ln p+(p-u)\ln(p-u)\). Expanding the smaller eigenvalue and the binary entropy gives
+\begin{equation}
+ \Delta_{p,u}(x)=x\{u\ln(1/x)+k(p,u)\}+O\bigl(x^2[1+\ln(1/x)]\bigr).
+ \label{eq:expansion}
+\end{equation}
+Write \(D(x)=\Delta_{p_A,u_A}(x)-\Delta_{p_B,u_B}(x)\). If \(D(1)>0\) and \(u_A<u_B\), the logarithmic term in Eq.~\eqref{eq:expansion} makes \(D(x)\) negative at all sufficiently small positive \(x\). An exact zero of \(x_\ell\) takes both states to the vacuum. For two logical states of equal purity, the initial asymmetry and \(u\) are both ordered by \(p(1-p)\), since their determinants agree and \(u=p(1-p)-\det\rho\). An initially strictly ordered equal-purity pair thus retains its original order as \(x\downarrow0\).
+
+The initial asymmetry alone also fails to predict the threshold. The pure preparations \(p=0.1\) and \(p=0.9\), both with \(b=0.3\) and \(u=0.09\), have the same initial asymmetry of \(0.325083\) nats. Compared with the same reference state \(p_B=0.5,\ b_B=0.35\), they first cross at retentions \(0.00533374\) and \(0.96382456\), respectively, as \(x\) decreases from one.
+
+For a published example, the two static states in Eq.~(12) of Ref.~\cite{liu} have \((p,u)=(1/5,4/25)\) and \((1/2,1/6)\). Under the same channel their late-time asymmetry ratio tends to \(24/25\) by Eq.~\eqref{eq:expansion}. The stronger result below locates a unique crossing for an entire family of preparations.
+
+\begin{theorem}[Unique threshold]\label{th:entropy}
+Fix \(0<p_A<p_B\le 1/2\) and \(0<u\le p_A(1-p_A)\). Set \(u_A=u,\ u_B=u+\epsilon\), with both states physical. Write \(K_\epsilon=k(p_A,u)-k(p_B,u+\epsilon)\). For all sufficiently small \(\epsilon>0\), \(D(1)>0\), \(K_0>0\), and \(D(x)\) has a unique zero \(x_*\) in \((0,1)\). It is negative below \(x_*\) and positive above. In particular,
+\begin{equation}
+ \ln(1/x_*)=K_\epsilon/\epsilon+o(1),\qquad
+ x_*=\frac{e^{-K_0/\epsilon}}{p_B-u}\,[1+O(\epsilon)].
+ \label{eq:threshold}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For a qubit of occupation \(y\) and squared coherence \(z\), hold \(y\) fixed and integrate the derivative with respect to squared coherence from \(v=0\) to \(v=z\) to obtain
+\[
+ C(y,z)=\int_0^z\frac{2\artanh R}{R}\,\dt v,\qquad
+ R=\sqrt{(1-2y)^2+4v}.
+\]
+The integrand increases strictly with \(R\), with an integrable endpoint at purity one. For \(\epsilon=0\) the two outputs have the same \(z=ux\) and \(p_Ax<p_Bx\le1/2\), hence \(D(x)>0\) for every \(x>0\). Compactness gives a positive lower bound on each \([\delta,1]\), which persists for small \(\epsilon\). Also \(\partial_pk=\ln((p-u)/p)<0\), so \(K_0>0\).
+
+Set \(Y=\ln(1/x)\). Once \(Y\) is large, Eq.~\eqref{eq:expansion} gives
+\begin{equation}
+ G_\epsilon(Y)=D(e^{-Y})e^Y=K_\epsilon-\epsilon Y+R_\epsilon(Y),\quad
+ |R_\epsilon|+|R_\epsilon'|\le C(1+Y)e^{-Y}.
+ \label{eq:affine}
+\end{equation}
+Indeed \(\lambda_-/x=p-u+O(x)\) is analytic near zero with bounded first two derivatives and bounded away from zero uniformly in the two parameter neighborhoods. Substituting this function into \(h(xa)/x=a[\ln(1/x)-\ln a+1]+O(x)\) gives the displayed bound, also after one \(Y\)-derivative. The gap becomes negative as \(Y\to\infty\). Any root must escape every compact interval as \(\epsilon\downarrow0\), hence satisfies \(\epsilon Y\to K_0\). All roots therefore lie between \(K_0/(2\epsilon)\) and \(2K_0/\epsilon\) for small \(\epsilon\). There \(|R_\epsilon'|<\epsilon\), proving uniqueness, and \(R_\epsilon/\epsilon\) is exponentially small. Finally \(K_\epsilon=K_0+\epsilon\ln(p_B-u)+O(\epsilon^2)\).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/crossings.pdf}
+\caption{Asymmetry and retention for \(p_A=0.1,\ p_B=0.5,\ u_A=0.09\) and \(u_B=u_A+\epsilon\). (a) The zero of \(D(x)/x\) locates the crossing as \(x\) decreases from one. (b) For \(\epsilon=0.0325\), dots mark the first crossings of \(x_*=0.00533374\) in a block of \(\ell=32\) sites. The initial packets \(\ket1\) and \((3\ket1-\ket3)/\sqrt{10}\) reach it at \(\theta=69.70381\) and \(29.34576\), respectively.}\label{fig:cross}
+\end{figure}
+
+The isolated threshold also quantifies how difficult it is to resolve a reversal. Write \(\Delta_*=\Delta_{p_A,u}(x_*)\). For fixed \(a>0,\ a\ne1\), the signals at the crossing and at a specified multiplicative offset obey
+\begin{equation}
+ \Delta_*\sim u x_*\ln(1/x_*),\qquad
+ D(a x_*)=a\epsilon x_*\ln a\,[1+o(1)] .
+ \label{eq:signal}
+\end{equation}
+The second statement follows by subtracting \(G_\epsilon(Y_*)=0\) from \(G_\epsilon(Y_*-\ln a)\). The remainder in Eq.~\eqref{eq:affine} is \(o(\epsilon)\) at both arguments. Thus \(D(ax_*)/\Delta_*\sim [a\ln a/(uK_0)]\epsilon^2\). At \(\epsilon=0.01\) the numerical threshold is \(3.69994\times10^{-9}\), with \(\Delta_*=7.47961\times10^{-9}\) nat.
+
+\section{First and last passage through the asymmetry threshold}\label{sec:passages}
+For a threshold \(0<y<1\) define two dimensionless times
+\begin{equation}
+ \theta_{\mathrm f}(\ell,y)=\inf\{\theta\ge0:x_\ell(\theta)<y\},\qquad
+ \theta_{\mathrm{last}}(\ell,y)=\sup\{\theta\ge0:x_\ell(\theta)\ge y\}.
+ \label{eq:ftime}
+\end{equation}
+At \(y=x_*\), the first time marks entry into the reversed ordering. After the last time the ordering remains reversed as long as \(x_\ell>0\). Either definition allows the excitation to return. For the packets considered below we show that \(x_\ell\) remains positive at every finite time if the block contains both the packet and the first two sites.
+
+\subsection{Ballistic limit for a large block}
+Define \(W(k)=\sum_j w_j\sin(jk)\), normalized by \((2/\pi)\int_0^\pi |W|^2\dt k=1\). A particle has dispersion \(-2J\cos k\). The weak limit of position divided by \(2\theta\) is the pushforward of the sine spectral measure by the normalized speed \(\sin k\) \cite[Eqs.~(28)--(29)]{falco}. Its distribution function on \([0,1]\) is
+\begin{equation}
+ F_w(s)=\frac2\pi\int_{\sin k\le s}|W(k)|^2\,\dt k,\qquad
+ \lim_{\ell\to\infty}\frac{\theta_{\mathrm f}(\ell,y)}{\ell}
+ =\lim_{\ell\to\infty}\frac{\theta_{\mathrm{last}}(\ell,y)}{\ell}
+ =\frac{1}{2F_w^{-1}(y)}=:\mathcal T_w(y).
+ \label{eq:ball}
+\end{equation}
+For a nonzero finite sine polynomial \(F_w\) is continuous and strictly increasing. Weak convergence to a continuous distribution implies uniform convergence of distribution functions. Thus along every sequence \(\theta\to\infty\) with \(\ell/(2\theta)\to s\), retention tends to \(F_w(s)\), extended by 1 above 1. This also covers \(s=0,\infty\). At bounded times the family of evolved packets is compact in the one-particle Hilbert space, giving \(x_\ell\to1\) uniformly on each bounded time interval. These facts trap both passages between any two scaled times strictly bracketing \(1/[2F_w^{-1}(y)]\).
+
+Choose integer \(r\ge0\) and \(W_r(k)=N_r\sin^{2r+1}k\), where \(N_r^2=\pi/[2\mathrm B(2r+3/2,1/2)]\). This packet is supported on the odd sites through \(2r+1\). For \(r=0\) it is \(\ket1\), and for \(r=1\) it is \((3\ket1-\ket3)/\sqrt{10}\). Changing variables to \(\sin^2k\) gives the regularized incomplete beta function
+\begin{align}
+ F_r(s)&=I_{s^2}(\nu/2,1/2)\sim C_\nu s^\nu,\qquad
+ \nu=4r+3,\quad C_\nu=\frac{2}{\nu\,\mathrm B(\nu/2,1/2)},\nonumber\\
+ \mathcal T_r(x_*)&\sim\tfrac12(C_\nu/x_*)^{1/\nu},\qquad
+ \lim_{\epsilon\downarrow0}\epsilon\ln\mathcal T_r(x_*)=K_0/\nu .
+ \label{eq:bscale}
+\end{align}
+For the preparations in Fig.~\ref{fig:cross}, \(K_0=0.2031884461\). At \(\epsilon=0.01\), \(\mathcal T_0=242.94\) and \(\mathcal T_1=6.7153\). Coding changes the wait at fixed \(x_*\), while Eq.~\eqref{eq:signal} fixes the entropy signal for both encodings. In fact \(\mathcal T_r(x_*)^\nu\Delta_*/\ln[\mathcal T_r(x_*)]\to u C_\nu\nu/2^\nu\).
+
+\subsection{Fixed block and oscillatory returns}
+A growing block collects a continuum of velocities. A block of fixed length samples finitely many sites, each of which receives late-time amplitudes from both band edges. Their relative phase sets the lower and upper envelopes of the retention probability. These envelopes determine the first and last threshold passages, respectively.
+\begin{theorem}[Fixed-block first and last passage]\label{th:fixed}
+Take \(W_r\) as above and fix \(\ell\ge\max(2,2r+1)\). Let \(S_o=\sum_{j\le\ell,\ j\ {\rm odd}}j^2\) and \(S_e=\sum_{j\le\ell,\ j\ {\rm even}}j^2\), over positive site indices. Define
+\[
+ q=2r+3,\qquad
+ A_r=\frac{4N_r^2\Gamma(r+3/2)^2}{\pi^2},\qquad
+ L=A_r\min(S_o,S_e),\quad U=A_r\max(S_o,S_e).
+\]
+As \(y\downarrow0\), the first and last threshold passages satisfy
+\begin{equation}
+ \theta_{\mathrm f}(\ell,y)\sim (L/y)^{1/q},\qquad
+ \theta_{\mathrm{last}}(\ell,y)\sim (U/y)^{1/q}.
+ \label{eq:fixed}
+\end{equation}
+At \(y=x_*(\epsilon)\), both \(\epsilon\ln\theta_{\mathrm f}\) and \(\epsilon\ln\theta_{\mathrm{last}}\) tend to \(K_0/q\). At every finite time \(x_\ell>0\), and both preparations converge locally to the vacuum as \(\theta\to\infty\).
+\end{theorem}
+\begin{proof}
+The exact amplitude at a fixed site is
+\[
+ \psi_j(\theta)=\frac{2N_r}{\pi}\int_0^\pi\sin(jk)\sin^{2r+1}k\,
+                       e^{2i\theta\cos k}\,\dt k .
+\]
+Near \(k=0\) the amplitude factor is \(j k^{2r+2}+O(k^{2r+4})\). The other endpoint contributes the same factor times \((-1)^{j+1}\) and conjugates the phase. In a smooth cutoff near zero one may use \(v=2\sin(k/2)\), for which \(2\theta\cos k=2\theta-\theta v^2\) exactly. The leading endpoint integral has coefficient \(\Gamma(r+3/2)e^{-i(2r+3)\pi/4}/2\). The next even power contributes one additional inverse power of \(\theta\). Repeated integration by parts applies away from the endpoints. Writing \(\phi=2\theta-q\pi/4\), we obtain
+\begin{align}
+ \psi_j(\theta)&=\frac{j N_r\Gamma(r+3/2)}{\pi\theta^{q/2}}
+       [e^{i\phi}+(-1)^{j+1}e^{-i\phi}]+O_{r,j}(\theta^{-q/2-1}),\nonumber\\
+ x_\ell(\theta)&=A_r\theta^{-q}
+       [S_o\cos^2\phi+S_e\sin^2\phi]+O_{r,\ell}(\theta^{-q-1}).
+ \label{eq:osc}
+\end{align}
+
+It remains to exclude a common zero at a finite time, since such a zero could determine every first passage. Set \(z=2\theta,\ n=r+1\). Poisson's integral \cite[\S\,10.9]{dlmf} gives \(\psi_1=c_r z^{-n}J_n(z)\) with \(c_r\ne0\). Since \(\sin(2k)=2\cos k\sin k\), \(\psi_2=(2/i)\dt\psi_1/\dt z=2i c_r z^{-n}J_{n+1}(z)\). Consecutive Bessel functions have no common positive zero, also by uniqueness for the Bessel differential equation and its derivative recurrence \cite[\S\S\,10.6, 10.21]{dlmf}. Hence \(x_\ell>0\) for every \(\theta>0\), and \(x_\ell(0)=1\). Every compact time interval has a positive retention minimum.
+
+For any fixed \(\delta>0\) small enough, the large-time lower envelope in Eq.~\eqref{eq:osc} excludes a first passage before \((1-\delta)(L/y)^{1/q}\) for all small \(y\). A minimizing phase recurs with bounded spacing \(\pi/2\) in \(\theta\), so a passage occurs by \((1+\delta)(L/y)^{1/q}\). Similarly the upper envelope excludes any return after \((1+\delta)(U/y)^{1/q}\). A maximizing phase after \((1-\delta)(U/y)^{1/q}\) and within a bounded distance of that time still has retention above \(y\). Sending \(\delta\downarrow0\) proves both limits.
+\end{proof}
+
+For the three-site packet (\(r=1\)), the fixed-block retention decays with a fifth-power envelope, while the cumulative ballistic weight vanishes as the seventh power of the speed. For \(\ell=3\) we find \(L=72/(5\pi)\) and \(U=36/\pi\). The limiting last-to-first time ratio is \((5/2)^{1/5}=1.201124\). At \(\epsilon=0.005\) the numerical passage times, \(3838.6152\) and \(4607.5627\), give \(1.200319\). A one-site detector illustrates why Theorem~\ref{th:fixed} needs at least two sites. For \(r=0,\ell=1\) the exact retention is \(x_1=[J_1(2\theta)/\theta]^2\). As \(y\downarrow0\) the first passage approaches \(j_{1,1}/2\simeq1.91585\), half the first positive zero of \(J_1\).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/limits.pdf}
+\caption{Velocity weights and fixed-block returns. (a) The exact cumulative speed distributions for \(r=0,1\) approach \(C_\nu s^\nu\) (dotted) at small \(s\). (b) For \(r=1,\ell=3\), two periods of the exact Bessel result are plotted against the limiting curve from Eq.~\eqref{eq:osc} (dotted). The abscissa is \(\phi_{\rm red}/\pi\), where \(2\theta-5\pi/4=n\pi+\phi_{\rm red}\) and \(n\) counts half-periods of the phase. At \(n=1024\) the scaled retentions at the predicted extrema are \(4.58373\) and \(11.45910\). Their limiting values are \(4.58366\) and \(11.45916\).}\label{fig:limits}
+\end{figure}
+
+\input{joint.tex}
+
+\subsection{Releasing a single site on the infinite line}\label{sec:bulkxx}
+Place the excitation at site 0 of \(\mathbb Z\). Initially both adjacent bonds are disconnected. At \(\theta=0\) restore the two bonds, with the same exchange strength as in Eq.~\eqref{eq:h}. On the block \([-m,m]\) with fixed integer \(m\ge1\), the amplitude-damping channel and its threshold \(x_*\) are unchanged. Fourier inversion gives \(\psi_j=i^j J_j(2\theta)\), and hence \(x_m^{\mathbb Z}=\sum_{j=-m}^m J_j(2\theta)^2\). Let \(n_e,n_o\) count the even and odd sites of this block, and write \(\beta=2\theta-\pi/4\). The fixed-order expansion of \(J_j\) \cite[\S\,10.17]{dlmf} gives
+\[
+ x_m^{\mathbb Z}(\theta)=\frac{n_e\cos^2\beta+n_o\sin^2\beta}{\pi\theta}+O_m(\theta^{-2}),\qquad
+ \{n_e,n_o\}=\{m,m+1\}.
+\]
+The block contains sites 0 and 1, and \(J_0,J_1\) have no common positive zero. The envelope argument of Theorem~\ref{th:fixed} now gives, as \(y\downarrow0\),
+\[
+ \theta_{\mathrm f}^{\mathbb Z}(m,y)\sim \frac{m}{\pi y},\qquad
+ \theta_{\mathrm{last}}^{\mathbb Z}(m,y)\sim\frac{m+1}{\pi y}.
+\]
+At \(y=x_*\), both \(\epsilon\ln\theta_{\mathrm f}^{\mathbb Z}\) and \(\epsilon\ln\theta_{\mathrm{last}}^{\mathbb Z}\) tend to \(K_0\) as \(\epsilon\downarrow0\). For single-site injection at an end, both limits are \(K_0/3\) when the fixed block contains at least two sites. The end-site sine transform vanishes at both zero-velocity band edges. An interior point source has constant Fourier weight there. The slow modes prolong retention in the interior. If the block is enlarged first, the arcsine velocity distribution \cite{konno} gives \(\lim_{m\to\infty}\theta_{\alpha}^{\mathbb Z}(m,y)/m=1/[2\sin(\pi y/2)]\ (\alpha=\mathrm f,\mathrm{last})\), consistent with the same inverse-threshold power.
+
+
+\section{Fastest first passage at fixed preparation range}\label{sec:optimum}
+The exponent achievable by an \(\epsilon\)-independent packet supported on the first \(M\) sites follows from a polynomial degree bound. Write \(W(k)=\sin k\,P(\cos k)\), with \(\deg P\le M-1\). If the zero multiplicities at \(+1,-1\) are \(r_+,r_-\), the two endpoints contribute positive terms of order \(s^{4r_++3}\) and \(s^{4r_-+3}\). Since \(r_++r_-\le M-1\),
+\begin{equation}
+ \nu_{\max}=4\left\lfloor(M-1)/2\right\rfloor+3 .
+ \label{eq:max}
+\end{equation}
+Equality is attained by \(P(z)=(1-z^2)^{\lfloor(M-1)/2\rfloor}\). At a fixed threshold, optimizing the whole distribution can further reduce the waiting time. For \(a=\arcsin s\), define
+\begin{equation}
+ B_{mn}(s)=\frac{2[1+(-1)^{m+n}]}{\pi}\int_0^a\sin(mk)\sin(nk)\,\dt k .
+ \label{eq:gram}
+\end{equation}
+Then \(F_w(s)=w^\dagger B(s)w\). The smallest eigenvalue increases strictly from 0 to 1 because every nonzero sine polynomial has positive mass in every open band. Thus \(\lambda_{\min}B(s)=y\) has one solution and the fastest ballistic coefficient is \(1/(2s)\). This is spectral concentration with a band fixed by the entropy threshold \cite{slepian}. Related work optimized a velocity moment-generating function with the same support constraint \cite{liuchen}. There is an exact parity consequence. In \(z=\cos k\) the slow band is \(|z|\ge\sqrt{1-s^2}\) with weight \(\sqrt{1-z^2}\). Even and odd parts of \(P\) are orthogonal on the band and on its complement. Every odd polynomial is \(zQ(z)\) with \(Q\) even and of lower degree. Reweighting the \(|Q|^2\) measure by \(z^2\) increases its high-\(|z|\) fraction, since the indicator of that set and \(z^2\) are comonotone. Thus an optimal \(P\) can be even, and increasing \(M\) from \(2m-1\) to \(2m\) gives the same optimum in the ballistic limit.
+
+At fixed \(\ell\), let \(U_{\ell M}\) be the first \(\ell\) rows and \(M\) columns of the one-particle propagator. Its elements are \(i^{j-m}J_{j-m}(2\theta)-i^{j+m}J_{j+m}(2\theta)\). The variational principle gives
+\begin{equation}
+ \inf_{\|w\|=1}\theta_{\rm f}(\ell,y;w)=
+ \inf\{\theta\ge0:\lambda_{\min}(U_{\ell M}^\dagger U_{\ell M})<y\}.
+ \label{eq:finiteopt}
+\end{equation}
+This uses the same singular-value principle as optimal spin-transfer encoding \cite{haselgrove}. In Table~\ref{tab:opt} the ballistic parity degeneracy is lifted at finite length. For example, at \(\ell=32,\ M=3\) an optimal vector is \((0.895354,0.064903i,-0.440600)\) to the precision shown. The fixed code of Fig.~\ref{fig:cross} and the finite-length optimum reach the same entropy threshold.
+
+\begin{table}[htbp]\centering
+\caption{Optimal boundary encodings at \(p_A=0.1,\ p_B=0.5,\ u=0.09,\ \epsilon=0.0325\). \(M\) is the number of sites available for preparation. The ballistic time per site and the two finite-block times are each minimized over their own packet. Finite-block entries are numerical estimates of \(\theta_{\rm f}=Jt_{\rm f}\).}\label{tab:opt}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+ \(M\)&\(\nu_{\max}\)&\(\min_w\mathcal T_w\)&\(\min_w \theta_{\rm f}\) (\(\ell=32\))&\(\min_w \theta_{\rm f}\) (\(\ell=128\))\\\midrule
+1&3&2.16236&69.703810&277.675303\\
+2&3&2.16236&69.685932&277.670297\\
+3&7&0.76767&25.093625&98.442125\\
+4&7&0.76767&25.010655&98.420754\\
+5&11&0.60997&18.987958&77.845024\\\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Finite-time reversals in the interacting XXX chain}\label{sec:interacting}
+\subsection{A field at the end of a half-line}
+In the XX example each site outside the initial packet starts in the vacuum for both preparations. To compare two states whose local asymmetries differ before the disturbance arrives, consider the ferromagnetic XXX chain. Its uniformly tilted product states \(\ket{a_p}^{\otimes N}\), with \(\ket{a_p}=\sqrt{1-p}\ket0+\sqrt p\ket1\), are ground states of the exchange Hamiltonian. We take \(p_A=1/2\) and \(p_B=1/4\) and turn on a longitudinal field at site 1. The open XXX chain with a diagonal end field belongs to a Bethe-solvable family~\cite{cao}. A tilted state populates many charge sectors, and the one-site density matrix depends on their time-dependent coherences. We obtain finite-time sign bounds directly from the dynamics. The postquench Hamiltonian in units of \(J\) is
+\begin{equation}
+ K_N=n_1+\sum_{j=1}^{N-1}h_j,\qquad n_1=(\ket1\!\bra1)_1,\qquad
+ h_j=\tfrac12(I-\mathrm{SWAP}_{j,j+1})
+     =\tfrac14-\mathbf S_j\cdot\mathbf S_{j+1}.
+ \label{eq:xxx}
+\end{equation}
+Here \(n_1\) acts solely at the first site. All exchange terms annihilate the initial state, and \(\langle K_N\rangle=p\) for all times. At distance \(d\) bonds from the field, let \(G_d(\theta)\) denote the difference of one-site asymmetries. Initially \(G_d(0)=\ln2-h(1/4)=0.130812\ldots\) nat at every site.
+
+\begin{theorem}[Half-line sign reversals]\label{th:xxx}
+In the half-line limit of Eq.~\eqref{eq:xxx}, \(G_1(5/2)<0<G_1(7/2)\), \(G_2(5/2)<0\), and \(G_3(7/2)<0\). Sites at distances one, two and three therefore each undergo a reversal. Site \(d=1\) crosses back in \(5/2<\theta<7/2\).
+\end{theorem}
+\begin{proof}
+For fixed \(p\), embed every \(N\)-site solution \(\Psi_N(\theta)\) in the same infinite product space by appending unperturbed \(\ket{a_p}\)'s. Write \(\Psi_0\) for the unevolved product and \(\delta_n=\|\Psi_n-\Psi_{n-1}\|\). Duhamel's formula gives \(\delta_1(\theta)\le\sqrt p\,\theta\) since \(\|n_1a_p\|=\sqrt p\). For \(n\ge2\) the two Hamiltonians differ by \(h_{n-1}\). This projector kills \(\Psi_{n-2}\), whose last two affected spins are both \(\ket{a_p}\). Its norm is one, hence
+\begin{align}
+ \delta_n(\theta)&\le\int_0^\theta\|h_{n-1}\Psi_{n-1}(s)\|\,\dt s
+ \le\int_0^\theta\delta_{n-1}(s)\,\dt s,\nonumber\\
+ \|\Psi_\infty(\theta)-\Psi_N(\theta)\|
+ &\le\sqrt p\sum_{n=N+1}^\infty\frac{\theta^n}{n!}
+ \le \frac{\sqrt p\,\theta^{N+1}}{(N+1)!\,[1-\theta/(N+2)]}
+ \quad(0\le\theta<N+2).
+ \label{eq:tail}
+\end{align}
+The telescoping series constructs the half-line solution uniformly on compact time intervals. The one-site trace distance, with the factor \(1/2\), is bounded by the same norm difference. For any two qubits at trace distance at most \(\delta\le1/2\), both the state entropy and the dephased-state entropy differ by at most \(h(\delta)\) \cite{aud}. Thus each asymmetry incurs at most \(2h(\delta)\) error. For the two preparations, the corresponding bounds add. Applying these estimates to the exact rational enclosures described in Appendix~\ref{app:cert} gives Table~\ref{tab:sign}. Continuity in time and the initial positive gap complete the proof.
+\end{proof}
+
+\begin{table}[htbp]\centering
+\caption{Intervals for the half-line gap \(G_d\) (nats) at site \(j=d+1\), where the longitudinal field acts at \(j=1\). Endpoints are rounded outwards and include both finite-volume and numerical errors.}\label{tab:sign}
+\begin{tabular}{@{}rcc@{}}\toprule
+ \(d\)&\(\theta=5/2\)&\(\theta=7/2\)\\\midrule
+ 1&\([-0.04250,-0.04243]\)&\([+0.02380,+0.03090]\)\\
+ 2&\([-0.05850,-0.05842]\)&\([-0.14757,-0.14048]\)\\
+ 3&\([+0.10352,+0.10360]\)&\([-0.02251,-0.01541]\)\\\bottomrule
+\end{tabular}
+\end{table}
+
+For context, finite-chain propagation at \(N=18\) gives first detected crossings \(\theta=4.587971,\ 1.316780,\ 4.741917,\ 9.391131,\ 13.904950\) for \(d=0,1,4,7,8\), respectively. These are finite-time numerical estimates. The proof above transfers signs at specified times to the half-line. The nonmonotone change of the first crossing from \(d=0\) to \(d=1\) also shows why it cannot, by itself, define a propagation speed.
+
+Energy conservation also bounds the spatial variation of the local spin. For a bond with singlet weight \(s_j=\langle h_j\rangle\), the operator \(\mathbf n\cdot(\mathbf S_j-\mathbf S_{j+1})\) is odd under exchange and has norm one. Cauchy--Schwarz bounds its expectation by \(2\sqrt{s_j(1-s_j)}\). Choosing \(\mathbf n\) along each mean-spin difference and summing gives \(\sum_j|\langle\mathbf S_j\rangle-\langle\mathbf S_{j+1}\rangle|^2\le4\sum_j s_j\le4p\). For any \(a>0\) at most \(4p/a^2\) bonds can have a mean-spin jump of magnitude at least \(a\) at the same time. A rotation spread over many bonds costs little in this bound, leaving the asymptotic sign of \(G_d\) undetermined.
+
+\subsection{Moving the field from an end to the interior}\label{sec:bulkxxx}
+Keep the two tilted preparations and field strength in Eq.~\eqref{eq:xxx}. For both geometries relabel the field site as 0. On the full line the Hamiltonian is \(K_{\mathbb Z}=n_0+\sum_{j\in\mathbb Z}h_j\). The exchange is present on every bond throughout, and only \(n_0\) is switched on. Reflection makes the one-site gap equal at \(+d\) and \(-d\). The half-line begins at 0 and has only the positive branch.
+
+\begin{theorem}[Finite-time crossings on both infinite geometries]\label{th:both}
+On the full line each site at distance \(d=2,3,4,5\) undergoes a reversal. At each of the sites \(\pm2\) there are at least four distinct sign changes before \(\theta=13/2\). On the half-line every distance \(1\le d\le8\) has a strict negative witness. In particular, both \(d=6\) and \(d=7\) have at least three distinct sign changes by \(\theta=13\).
+\end{theorem}
+\begin{proof}
+Appendix~\ref{app:bulk} bounds the distance between a finite polynomial and the exact infinite-chain state by integrating the residual in the full Hilbert space. The squared-norm weights and all entropy enclosures are rationally bounded. Table~\ref{tab:bulk} gives the resulting signs at \(d=2\). The initial gap is positive. Four disjoint open time intervals with opposite endpoint signs follow, even if unobserved additional crossings occur between samples. At \(\theta=5/2\), \(G_1^{\mathbb Z}\in[0.10161,0.10163]\), whereas the half-line has \(G_1<0\). The removal of the end can therefore change the observed ordering even at the same time and distance.
+
+\begin{table}[htbp]\centering\small
+\caption{Single-site asymmetry gaps on the infinite line (nats). The central column brackets the gap two bonds from the field. The last column gives additional sites with a negative gap. All endpoints are rounded outwards.}\label{tab:bulk}
+\begin{tabular}{@{}rcc@{}}\toprule
+\(\theta\)&\(G_2^{\mathbb Z}(\theta)\)&Other sites\\\midrule
+\(0\)&\([+0.13081,+0.13082]\)&same for every site\\
+\(5/2\)&\([-0.03160,-0.03159]\)&\textemdash\\
+\(7/2\)&\([-0.04032,-0.04031]\)&\(G_3\in[-0.01942,-0.01941]\)\\
+\(9/2\)&\([+0.00977,+0.00978]\)&\textemdash\\
+\(11/2\)&\([-0.00689,-0.00657]\)&\(G_4\in[-0.07839,-0.07808]\)\\
+\(13/2\)&\([+0.00731,+0.01543]\)&\(G_5\in[-0.03022,-0.02209]\)\\\bottomrule
+\end{tabular}
+\end{table}
+On the half-line, sites four and five bonds away have negative gaps at \(5\) and \(13/2\), respectively. At distances six, seven and eight the corresponding negative samples occur at \(17/2\), \(10\) and \(29/2\). For example, \(-0.04350<G_8(29/2)<-0.02771\). At \(d=6\) the signs at \(17/2,10,11\) are \(-,+,-\). At \(d=7\) the same signs occur at \(10,23/2,13\). Combining these with the initial ordering and Theorem~\ref{th:xxx} proves the half-line statements.
+\end{proof}
+
+\subsection{A lower bound on the earliest reversal at large distance}\label{sec:cone}
+For either geometry define \(\tau_d=\inf\{\theta\ge0:G_d(\theta)<0\}\), with \(\inf\varnothing=+\infty\). In the units of Eq.~\eqref{eq:xxx},
+\begin{equation}
+ \liminf_{d\to\infty}\frac{\tau_d}{d}\ \ge\ 1 .\label{eq:cone}
+\end{equation}
+Rotate the local basis so that \(\ket{a_p}\) is its vacuum. In each basis configuration let \(R\) be the largest occupied positive site, or 0 if there is none. First work on an arbitrary finite interval containing the field. The Hamiltonian has the form \(B+T+T^\dagger\), where \(B\) preserves \(R\) and \(T\) raises it by one. The raising move transfers the rightmost defect across one bond with matrix element \(-1/2\). Its destinations are distinct, including for the move from 0 to 1. Thus \(\|T\|\le1/2\). The field at 0 preserves \(R\). The norm of the imaginary part of \(e^{\mu R} K e^{-\mu R}\) is bounded by \(2\|T\|\sinh\mu\). Differentiating the squared norm of the weighted state from its initial value 1 gives, for all \(\mu>0\) and \(d\ge1\),
+\[
+ \big\|e^{\mu R}\Psi(\theta)\big\|\le e^{|\theta|\sinh\mu},\qquad
+ \tfrac12\big\|\rho_{p,d}(\theta)-\ket{a_p}\!\bra{a_p}\big\|_1
+ \le \sqrt{\Pr(R\ge d)}\le e^{-\mu d+|\theta|\sinh\mu}.
+\]
+Here the probability of a defect at site \(d\) is at most \(\Pr(R\ge d)\), and trace distance to a pure state is bounded by the square root of the probability of its orthogonal complement. These bounds are volume independent. Fix \(0<c<1\) and choose \(\mu\) so that \(c\sinh\mu<\mu\). Uniformly for \(0\le\theta\le cd\), the right-hand side decays exponentially in \(d\). Once it is at most \(1/2\), entropy continuity bounds the change in the gap by four times its binary entropy. The positive initial gap then proves Eq.~\eqref{eq:cone}. In particular, infinitely far from a quench of bounded duration the initial ordering is retained. The speed bound leaves open which sites actually cross and how often they do so at late times.
+
+\input{far.tex}
+\input{poly.tex}
+
+\section{Discussion}\label{sec:discussion}
+For the XX chain, the threshold and the time needed to reach it have different origins. The threshold follows from the reduced-state entropy in Eq.~\eqref{eq:expansion}. Close to coherence degeneracy the mismatch must be multiplied by a large logarithm before it can offset the difference of the constant terms. This balance makes the retention threshold exponentially small. The initial wave packet then fixes the weight carried by slow modes, and the block length determines what part of that weight reaches the detector. For the three-site packet, enlarging the block first gives a leading term \(K_0/(7\epsilon)\) in the logarithm of the waiting time per site. At fixed block size the logarithm of the waiting time has leading term \(K_0/(5\epsilon)\). The chain is already infinite in both calculations. Equation~\eqref{eq:joint-three} connects these limits along simultaneous paths and gives the full leading time at the crossover.
+
+The signal size imposes a separate constraint on an observation. In a block of 32 sites, the one- and three-site packets first cross the same threshold at \(\theta=69.70\) and \(29.35\), respectively (Fig.~\ref{fig:cross}). To compare the signals after the crossing, fix the retention at \(x=x_*/2\). Equation~\eqref{eq:entropy} then gives \(D=-1.28230\times10^{-11}\) nats for \(\epsilon=0.01\) and \(D=-5.68270\times10^{-5}\) nats for \(\epsilon=0.0325\). At the threshold itself \(D=0\). With independent shots and unit single-shot variance, direct estimation of a signal of order \(10^{-11}\) requires of order \(10^{22}\) shots at fixed signal-to-noise ratio.
+
+A calibrated channel allows a different measurement. Detecting a block excitation is a Bernoulli trial of success probability \(px\). Dividing the observed frequency by a known \(p\) gives an unbiased estimate of \(x\), with variance \(x(1-px)/(Np)\) for \(N\) independent shots. To locate \(x=ax_*\), with fixed \(0<a<1\), relative to a known threshold therefore requires of order \(1/(px_*)\) shots at fixed signal-to-noise ratio. Direct entropy measurements also test the channel model. Their feasibility at moderate mismatch depends on the estimator and on the uncertainty of the particular instrument.
+
+The entropy used in the measurement matters. The trapped-ion experiment of Joshi \emph{et al.} used randomized measurements to estimate a second R\'enyi asymmetry \cite{joshi}. For the reduced state in Eq.~\eqref{eq:entropy} this observable is
+\[
+ \Delta^{(2)}_{p,u}(x)=\ln\frac{\Tr\rho^2}{\Tr[(\D_Q\rho)^2]}
+ =\ln\!\left(1+\frac{2ux}{1-2px+2p^2x^2}\right).
+\]
+For the family in Theorem~\ref{th:entropy}, \(p_Ax<p_Bx\le1/2\) and \(u_A<u_B\). On this interval the denominator decreases with \(px\). Consequently \(\Delta_A^{(2)}<\Delta_B^{(2)}\) throughout \(0<x\le1\). For this pair the purity-based and von Neumann measures already order the initial states differently. Only the von Neumann ordering subsequently reverses.
+
+The interacting chain answers a question left open by a single excitation spreading into vacuum. A site that is asymmetric before the quench can reverse its ordering after a field is switched on several bonds away. The four sign changes at two bonds from an interior field occur on the infinite line, where a reflection from a distant chain end is absent. The propagation bound \eqref{eq:cone} limits how early a distant site can reverse. The estimates in Eqs.~\eqref{eq:mass} and~\eqref{eq:four} address complementary parts of the long-distance problem. A negative $B_\beta$ on one window for each of an unbounded sequence of spatial shells would prove reversals at unbounded distances. Reaching every sufficiently distant site requires a window for each site or a bound that controls exceptional sites. At a fixed site the issue is temporal. Even at the field, a vanishing time average of the complex coherence allows a nonvanishing rotating coherence. A proof of permanent ordering needs control of the instantaneous magnitudes of the two preparations, or a direct late-time comparison of their entropies.
+
+\appendix
+\section{Numerical checks in the XX chain}\label{app:xx}
+To verify the example \((p_A,p_B,u_A,u_B)=(0.1,0.5,0.09,0.1225)\) for every \(0<x\le1\), set \(Y=\ln(1/x)\), \(a_0=p-u\), and \(a(x)=\lambda_-/x\). Its determinant identity implies \(a=a_0+x(a^2-p^2)\). Since \(0\le\lambda_-\le px\), \(a_0-p^2 x\le a\le a_0\). For \(x\le10^{-4}\) both preparations give \(a>0.0099\) and \(|\ln a|<5\). The inequality \(|h(z)-z[\ln(1/z)+1]|\le z^2\) holds on \(0\le z\le1/2\) by the convergent logarithm series. The mean-value theorem for \(a[Y-\ln a+1]\) then bounds the absolute remainder in Eq.~\eqref{eq:affine} by \(x(Y+7)\) for the pair. At the cutoff, \(K_\epsilon-\epsilon Y+x(Y+7)<-0.12\), and this upper bound decreases as \(Y\) increases.
+
+For the remaining interval we bounded each \(h(px)\) by monotonicity, and \(h(\lambda_-)\) using the endpoint and vertex extrema of the quadratic determinant. Rational endpoints and outward 45-decimal interval arithmetic give \(D<0\) on 2,314 subintervals covering \([10^{-4},0.00533373]\) and \(D>0\) on 2,197 covering \([0.00533374,1]\). Between the inner endpoints the two signs differ and \(0.03021<D'(x)<0.03022\). Evaluating Eq.~\eqref{eq:entropy} at 90-decimal working precision yields \(x_*=0.00533373550614\ldots\). This numerical certificate proves uniqueness for the illustrated nonasymptotic \(\epsilon\).
+
+For Table~\ref{tab:opt}, adaptive subdivision excludes earlier passages up to \(10^{-6}\) before the reported root at floating-point precision. For any fixed unit \(w\), \(|x_\ell''|\le4\) follows from the double commutator, since \(\|H_{\rm XX}/J\|\le2\) in the one-particle space and \(\|[H_{\rm XX}/J,P_\ell]\|=1\). On a time cell of width \(b-a\), the smaller of the endpoint minima minus \((b-a)^2/2\) bounds the retention throughout, also after minimization over \(w\). At each reported crossing, a fixed minimizing vector changes sign in its retention gap on the two sides. A 1,024-site independent sine-transform propagation reproduces the threshold for all ten entries to within \(2\times10^{-15}\). These transport times are numerical estimates. For Fig.~\ref{fig:limits}(b) we checked the three-site closed form independently against direct sine quadrature and the image propagator at five times for each of \(r=0,1\). Their absolute probability differences were below \(2\times10^{-13}\).
+
+The first and last passages at \(\ell=3,\ r=1\) can be evaluated without subtracting neighboring Bessel functions of almost equal magnitude. Differentiate Poisson's integral twice. With \(z=2\theta\) and \(f=2N_1\Gamma(5/2)/(\sqrt\pi\,\theta^2)\), this gives
+\[
+ (\psi_1,\psi_2,\psi_3)=f\left(J_2(z),\,2iJ_3(z),\,3J_2(z)-\frac{20}{z}J_3(z)\right).
+\]
+Since \(|J_n(z)|\le1\) for integer \(n\), \(x_3(\theta)<76/\theta^4\) for \(\theta\ge10\). The search therefore ends at \(\max(10,(76/y)^{1/4})\). Mesh widths \(1/64\) and \(1/128\) give matching roots at the quoted precision. Nearby periods are also checked for grazing extrema.
+
+\section{A reproducible sign enclosure for the XXX chain}\label{app:cert}
+Use \(N=14\) and a Taylor polynomial of degree \(m=192\) for \(e^{-i\theta K_N}\). Self-adjointness and \(\|K_N\|\le N\) bound the error on a unit vector by \(\eta=(N\theta)^{m+1}/(m+1)!\) via the integral remainder. Normalizing the polynomial vector introduces at most another \(\eta\) in norm. Thus a valid trace-distance input for each preparation is the right side of Eq.~\eqref{eq:tail} plus \(2\eta\).
+
+The finite calculation can be performed with integers. A bit string of weight \(k\) initially has amplitude \(p^{k/2}(1-p)^{(N-k)/2}\), constant inside its conserved charge sector. Strip this factor and start from the all-ones vector. The matrix \(2K_N\) has integer entries. At \(\theta=a/b\) the real and imaginary parts of the Taylor vector after removing the initial weights have common denominator \((2b)^m m!\). For \(p=1/2,1/4\), the diagonal entries and modulus squared of the off-diagonal entry of a normalized one-site marginal are rational. For the off-diagonal sum, pairing strings differing only at the measured bit gives a common factor \(\sqrt{p(1-p)}\) times rational sector weights. Squaring its modulus removes the square root.
+
+Enclose the Bloch-vector length on a \(10^{-32}\) rational grid using integer square roots. Bound the binary entropies by monotonicity on \([0,1/2]\). For a positive logarithm argument, reduce to \(v\in[1,2]\) by a power of two and set \(z=(v-1)/(v+1)\). Truncating \(2\sum_{k\ge0}z^{2k+1}/(2k+1)\) after 40 terms leaves a nonnegative remainder bounded by \(2z^{81}/[81(1-z^2)]\). The same formula encloses \(\ln 2\). The six gap intervals then follow using rational arithmetic and outward rounding. Including the volume error, the absolute half-line gap uncertainty relative to the normalized polynomial value is below \(0.00003154\) nat at \(\theta=5/2\) and \(0.00354398\) nat at \(\theta=7/2\). An independent floating-point sparse matrix exponential of the full 14-spin problem falls inside all six printed finite-polynomial intervals.
+
+\section{A residual certificate on finite defect configurations}\label{app:bulk}
+With field site 0, rotate to \(\ket{a_p},\ket{b_p}=-\sqrt p\ket0+\sqrt{1-p}\ket1\). A configuration \(C\) is the finite set of sites carrying \(\ket{b_p}\). The initial vector is the empty configuration. Exchange swaps adjacent unequal spins, with hopping amplitude \(-1/2\), and adds \(1/2\) to the diagonal per unequal bond. The field in this basis has diagonal \((p,1-p)\) and off-diagonal \(s=\sqrt{p(1-p)}\). In the sector of \(k\) defects exchange is a bounded self-adjoint graph Laplacian of norm at most \(2k\), by its row sums in absolute value. The direct sum of these operators is self-adjoint on its natural domain. The field is a bounded perturbation. This constructs the dynamics in the Hilbert space of square-summable amplitudes on finite defect configurations. Equivalently, the estimates below hold for all finite intervals with endpoints beyond the last residual configurations and hence in their thermodynamic limit.
+
+Grade configurations by \(L(C)=\sum_{j\in C}(1+|j|)\). A nondiagonal action changes \(L\) by exactly one. Let \(P\) retain \(L\le L_0\). Every omitted component of \(KP\) lies on the single shell \(L=L_0+1\). Set \(S_{CC}=(2s)^{|C|}\). The sparse matrix \(M=8S^{-1}KS\), restricted to the columns of \(P\), is integer valued for both preparations. In one column, creating a defect at 0 has coefficient 4, annihilating it has coefficient \(16p(1-p)\), and hopping has coefficient \(-4\). Write \(M_{\rm in}=PMP\), \(M_{\rm out}=(1-P)MP\). All required columns, including the exterior rows, are enumerated directly.
+
+On each time step of length \(b=1/4\), use \(v\in[0,1]\) and a polynomial \(W(v)=S\sum_{k=0}^m z_k v^k/Q\), with complex integer vectors \(z_k\), grid \(Q=2^{46}\) and degree \(m=14\). Initialize with \(Q\) on the empty set. At each subsequent step sum the previous integer coefficients for the new constant term. Round down the real and imaginary components of \(-ib M_{\rm in} z_{k-1}/(8k)\) to obtain \(z_k\). Unitarity bounds the step error increment by \(\int_0^1\|W'(v)+ibKW(v)\|\,\dt v\). If \(D=\operatorname{rank}P\) and \(k_{\max}\) is the largest retained particle count, an explicit upper bound is
+\begin{equation}
+ \frac{m\sqrt{2D}}{Q}+
+ \frac{b}{8Q}\sum_{k=0}^m\frac{\|M_{\rm out}z_k\|_2}{k+1}+
+ \frac{b(2k_{\max}+1)\|z_m\|_2}{Q(m+1)}.\label{eq:defect}
+\end{equation}
+For the first term the \(k\)-th coefficient error in the recurrence is multiplied by \(k v^{k-1}\), whose integral is one. The second term integrates every exterior coefficient. The last bounds the interior degree-\(m\) residual using \(\|PKP\|\le2k_{\max}+1\). In each norm we used \(\|S\|\le1\). Integer square roots with upward rounding bound the norms. Step errors add by unitarity. If their sum is \(E_p\), normalizing the endpoint costs at most another \(E_p\). The uncertainty in the gap is at most \(2h(2E_{1/2})+2h(2E_{1/4})\) in the range used.
+
+For the normalized endpoint let \(q\) be the defect probability at the measured site and let \(2s c\) be its rotated-basis coherence. Put \(w=4p(1-p)\). The physical occupation is \(p(1-q)+(1-p)q+w\mathop{\rm Re}c\) and the squared Bloch length is \((1-2q)^2+4w|c|^2\). The diagonal sums use weights \(w^{|C|}\). Pairing a configuration without the measured bit with the configuration carrying it gives \(c\) with the same rational weights. Thus both quantities are rational. Appendix~\ref{app:cert} encloses their square roots and entropies.
+
+On the line \(L_0=30\) retains 42,921 configurations. On the half-line \(L_0=52\) retains 40,262. Both have \(k_{\max}=9\). At the largest reported times the respective gap uncertainties are below \(0.004056\) nat at \(13/2\) and \(0.007887\) nat at \(29/2\). The companion tables give every bound before the short outward rounding in the text. Independent 19-site propagations in the unrotated basis, on \([-9,9]\) and \([0,18]\), give values inside all 25 full-line and all 15 half-line enclosures, respectively. The error guarantee follows from Eq.~\eqref{eq:defect}.
+
+
+\input{joint-proof.tex}
+\input{window-proof.tex}
+
+\section*{Acknowledgments}
+OpenAI ChatGPT (Codex) assisted with mathematical derivations, the implementation of the numerical algorithms, figure preparation and editing of the manuscript. The propagation formulas, rational enclosures and independent numerical cross-checks used in this work are described in Appendices~\ref{app:xx}--\ref{app:window}.
+
+\section*{Data and code availability}
+The supplementary archive contains the Python programs, input parameters and numerical tables used to reproduce the figures, threshold checks and infinite-chain sign enclosures. It includes a 27-site witness index, the finite-volume and rounding budgets for the far-site enclosures, the joint XX asymptotic checks, and the exact-moment and interpolation checks for Eqs.~\eqref{eq:witness} and~\eqref{eq:four}. The two numerical pipelines use the error models specified in Appendix~\ref{app:window}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{ares} Ares F, Murciano S and Calabrese P, Entanglement asymmetry as a probe of symmetry breaking, 2023 \emph{Nat. Commun.} \textbf{14} \artlink{10.1038/s41467-023-37747-8}{2036}.
+
+\bibitem{rylands} Rylands C, Klobas K, Ares F, Calabrese P, Murciano S and Bertini B, Microscopic origin of the quantum Mpemba effect in integrable systems, 2024 \emph{Phys. Rev. Lett.} \textbf{133} \artlink{10.1103/PhysRevLett.133.010401}{010401}.
+
+\bibitem{mixed} Ares F, Vitale V and Murciano S, Quantum Mpemba effect in free-fermionic mixed states, 2025 \emph{Phys. Rev. B} \textbf{111} \artlink{10.1103/PhysRevB.111.104312}{104312}.
+
+\bibitem{heis} Rylands C, Vernier E and Calabrese P, Dynamical symmetry restoration in the Heisenberg spin chain, 2024 \emph{J. Stat. Mech.} \artlink{10.1088/1742-5468/ad97b3}{123102}.
+
+\bibitem{chalas} Chalas K, Ares F, Rylands C and Calabrese P, Multiple crossings during dynamical symmetry restoration and implications for the quantum Mpemba effect, 2024 \emph{J. Stat. Mech.} \artlink{10.1088/1742-5468/ad769c}{103101}.
+
+\bibitem{olivier} Olivier M, Ares F and Calabrese P, Entanglement asymmetry and the quantum Mpemba effect in inhomogeneous quenches, 2026 \preprint{2611.32934}.
+
+\bibitem{fossati} Fossati M, Rylands C, Grosfeld E, Sela E and Calabrese P, Boundary quenches in \((1+1)\)-dimensional conformal field theory, 2026 \preprint{2607.19166}.
+
+\bibitem{liu} Liu C L, Yu X-D, Xu G F and Tong D M, Ordering states with coherence measures, 2016 \emph{Quantum Inf. Process.} \textbf{15} \artlink{10.1007/s11128-016-1398-5}{4189--4201}.
+
+\bibitem{zhang} Zhang F-G and Li Y-M, Sufficient conditions of the same state order induced by coherence, 2018 \emph{Commun. Theor. Phys.} \textbf{70} \artlink{10.1088/0253-6102/70/2/137}{137--144}.
+
+\bibitem{falco} de Falco D and Tamascelli D, Speed and entropy of an interacting continuous time quantum walk, 2006 \emph{J. Phys. A: Math. Gen.} \textbf{39} \artlink{10.1088/0305-4470/39/20/016}{5873}.
+
+\bibitem{bose} Bose S, Quantum communication through an unmodulated spin chain, 2003 \emph{Phys. Rev. Lett.} \textbf{91} \artlink{10.1103/PhysRevLett.91.207901}{207901}.
+
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, Chapter 10, Bessel Functions, \url{https://dlmf.nist.gov/10}.
+
+\bibitem{konno} Konno N, Limit theorem for continuous-time quantum walk on the line, 2005 \emph{Phys. Rev. E} \textbf{72} \artlink{10.1103/PhysRevE.72.026113}{026113}.
+
+\bibitem{slepian} Slepian D, Prolate spheroidal wave functions, Fourier analysis, and uncertainty---V: The discrete case, 1978 \emph{Bell Syst. Tech. J.} \textbf{57} \artlink{10.1002/j.1538-7305.1978.tb02104.x}{1371--1430}.
+
+\bibitem{liuchen} Liu K and Chen D, Maximal-velocity deficit under a finite-support constraint in a hard-wall half-line continuous-time quantum walk, 2026 \emph{Phys. Rev. A} \textbf{114} \artlink{10.1103/dyyr-z1k8}{032434}.
+
+\bibitem{haselgrove} Haselgrove H L, Optimal state encoding for quantum walks and quantum communication over spin systems, 2005 \emph{Phys. Rev. A} \textbf{72} \artlink{10.1103/PhysRevA.72.062326}{062326}.
+
+\bibitem{cao} Cao J, Yang W-L, Shi K and Wang Y, Off-diagonal Bethe ansatz solution of the XXX spin chain with arbitrary boundary conditions, 2013 \emph{Nucl. Phys. B} \textbf{875} \artlink{10.1016/j.nuclphysb.2013.06.022}{152--165}.
+
+\bibitem{aud} Audenaert K M R, A sharp continuity estimate for the von Neumann entropy, 2007 \emph{J. Phys. A: Math. Theor.} \textbf{40} \artlink{10.1088/1751-8113/40/28/S18}{8127--8136}.
+
+\bibitem{joshi} Joshi L Kh \emph{et al.}, Observing the quantum Mpemba effect in quantum simulations, 2024 \emph{Phys. Rev. Lett.} \textbf{133} \artlink{10.1103/PhysRevLett.133.010402}{010402}.
+\end{thebibliography}
+\end{document}

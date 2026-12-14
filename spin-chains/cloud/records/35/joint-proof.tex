@@ -1,0 +1,14 @@
+\section{Uniform band-edge expansion and inversion}\label{app:joint}
+
+The sine expansion gives $\psi_j=(i\pi)^{-1}\int_{-\pi}^{\pi} W(k)e^{i\lambda\cos k+ijk}\,\mathrm dk$. Put $A=\ell/\lambda$, $a=j/\lambda$. For $A\le1/4$ the two stationary points of $f_a(k)=\cos k+ak$ are $\kappa=\arcsin a$ and $\pi-\kappa$. Their curvatures stay away from zero. Away from them repeated integration by parts gives arbitrary inverse powers of $\lambda$. In a signed Morse coordinate $v$ at the first point, $f_a(k)=f_a(\kappa)-v^2/2$ and $k=a+v+O((|a|+|v|)^3)$. This follows from the signed square root of the phase difference and its odd symmetry under $(a,v)\mapsto(-a,-v)$. The localized amplitude $W(k)\partial_vk$ starts with $c_0(a+v)^m$, and its first correction has total degree at least $m+2$.
+
+After removing the phase and the Gaussian factor $\sqrt{2\pi/\lambda}$, the first contribution is $c_0P_j+R_j$, $P_j=\lambda^{-m/2}H_m(j/\sqrt\lambda)$. Its conjugate polynomial at the second edge is multiplied by $c_\pi$ itself. The Gaussian coefficient of the $2n$th derivative is $(-i)^n/(2^nn!)$. Keeping $0\le n\le r$ gives
+
+\[
+ |R_j|\le C_w\{A^2(a^m+\lambda^{-r}a)+\lambda^{-r-1}\},\qquad
+ Q=A^m+\lambda^{-r}A .
+\]
+
+Indeed the differentiated Taylor remainders are $O_w(a^{m-2n+2})$, and the smooth localized amplitudes have uniformly bounded derivatives on the compact parameter interval. The bound also holds at an edge with zero leading coefficient. The squared diagonal sum is comparable to $\ell Q^2$. After rescaling to $j/\ell\in[0,1]$ this follows from the nonzero linear and highest coefficients of $H_m$ at the two limiting scales and strict positivity of its squared integral at intermediate scales. The bounds $|P_j|=O(Q)$ and $|\partial_j P_j|=O(Q/\ell)$ make the sum-to-integral error $O(Q^2)$. The cross term has phase derivative $2\arcsin(j/\lambda)-\pi$, monotone and uniformly separated from $2\pi\mathbb Z$. Its phase factors have bounded partial sums (telescope consecutive phases and use bounded variation of the inverse difference). Summation by parts against $P_j^2$ then costs $O(Q^2)$. Since $Q\ge\ell\lambda^{-r-1}$, Cauchy--Schwarz controls the remaining terms by a relative $O_w(A^2+1/\ell)$. Restoring the Gaussian factors yields Eq.~\eqref{eq:joint-general}.
+
+Finally $B_\ell$ decreases strictly from infinity to zero. For each fixed $h>1$, $B_\ell(hT)\le h^{-m-1/2}y$ and $B_\ell(T/h)\ge h^{m+1/2}y$. The leading monomial at fixed $T/\ell$ implies $T/\ell\to\infty$ as $y\to0$. The relative error excludes late returns above $y$ after $hT$ and early hits before $T/h$ on sequences with $\theta/\ell\to\infty$. For bounded $\theta/\ell$, the ballistic limit used in Eq.~\eqref{eq:ball} gives positive retention along unbounded-time subsequences, since a nonzero sine polynomial has positive mass in every open edge interval. At bounded times compactness gives $x_\ell\to1$. Let $h\downarrow1$ to obtain both passages.

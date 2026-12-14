@@ -1,0 +1,9 @@
+Hamiltonian K according to work/theory.md, boundary site d=0, theta=135.
+Rows give rigorous enclosures of the computed upper bounds of the nonnegative normalized weighted sum of G_d, not a lower bound on its true value.
+sources ext130 new sites 27 28 29 weights [65, 35, 0] tail 0.0007107209303735104 upper enclosure [-0.0036842667637924245, -0.003446051302245454]
+sources ext130 new sites 27 28 29 weights [56, 28, 16] tail 0.0007816454680800931 upper enclosure [-0.006086981990697559, -0.005852327951979179]
+sources ext130 new sites 27 28 29 weights [100, 0, 0] tail 0.0006287670047265595 upper enclosure [0.008730721604570897, 0.008986176012057884]
+sources ext130 new sites 28 29 30 weights [53, 39, 8] tail 0.0010441855803989969 upper enclosure [0.028115203134523935, 0.028349930007414852]
+sources fast110 back135 sites 27 28 29 weights [51, 37, 12] tail 0.0008905010820066828 upper enclosure [0.002178011728512218, 0.002411880388520898]
+Final line (fast110,back135) corresponds to theta=134. Other rows correspond to theta=135.
+At theta=135 the pair gives 0.65 G27+0.35 G28 <= -0.00344605. Hence a single member of {27,28}, chosen at theta=135, stays negative throughout [134.999,135.001] by the common individual speed bound 1+sqrt(3)/2.

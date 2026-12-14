@@ -1,0 +1,24 @@
+\subsection{Growing the block as the threshold tends to zero}\label{sec:joint}
+
+For the packet $(3\ket1-\ket3)/\sqrt{10}$ the two waiting-time laws can be connected without specifying which limit is taken first. Write $y$ for the retention threshold and let $T$ be the unique positive solution of
+
+\begin{equation}
+ y=\frac{\ell^7}{140\pi T^7}+\frac{3\ell^3}{5\pi T^5}.
+ \label{eq:joint-three}
+\end{equation}
+
+As $\ell\to\infty$ and $y\downarrow0$, both $\theta_{\mathrm f}/T$ and $\theta_{\mathrm{last}}/T$ tend to one. The dimensionless combination $y\ell^7$ selects the regime. If it diverges, $T\sim\ell(140\pi y)^{-1/7}$. If it tends to zero, $T\sim(3\ell^3/(5\pi y))^{1/5}$. At a finite positive limit $b$, $T/\ell^2\to s$, where $b=1/(140\pi s^7)+3/(5\pi s^5)$. For a detector of fixed finite length the two oscillatory prefactors in Theorem~\ref{th:fixed} still apply. Spatial averaging over a growing number of sites suppresses their difference.
+
+\begin{theorem}[Joint passage law]\label{th:joint}
+Let $w$ be any fixed normalized packet of finite support, possibly complex. Let $m=2r+1$ be the smaller vanishing order of $W(k)$ and $W(\pi-k)$ at $k=0$, and let $c_0,c_\pi$ denote their coefficients of $k^m$ (zero at an edge of higher order). Set $\lambda=2\theta$ and define
+
+\begin{align}
+ H_m(z)&=\sum_{n=0}^{r}\frac{m!(-i)^n z^{m-2n}}{2^n n!(m-2n)!},\nonumber\\
+ B_\ell(\theta)&=\frac{2(|c_0|^2+|c_\pi|^2)}{\pi\lambda^{m+1/2}}
+     \int_0^{\ell/\sqrt\lambda}|H_m(z)|^2\,\mathrm dz .
+ \label{eq:joint-general}
+\end{align}
+
+Uniformly as $\ell\to\infty$ and $\ell/\lambda\to0$, $x_\ell/B_\ell=1+O_w((\ell/\lambda)^2+\ell^{-1})$. For any $y\downarrow0$ and $\ell\to\infty$, the solution of $B_\ell(T)=y$ gives $\theta_{\mathrm f}\sim\theta_{\mathrm{last}}\sim T$.
+\end{theorem}
+The proof in Appendix~\ref{app:joint} keeps both stationary points. In the three-site example $c_0=c_\pi=\sqrt{8/5}$ and $|H_3(z)|^2=z^6+9z^2$. These two powers give the two terms of Eq.~\eqref{eq:joint-three}.

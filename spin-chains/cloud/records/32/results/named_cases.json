@@ -1,0 +1,38 @@
+[
+  {
+    "A": "new",
+    "B": "new",
+    "theta": "483/4",
+    "d": 26,
+    "halfwidth": "1/2048",
+    "pieces": 900,
+    "claimed_upper": "-0.00127"
+  },
+  {
+    "A": "fast110",
+    "B": "new",
+    "theta": "497/4",
+    "d": 26,
+    "halfwidth": "1/2048",
+    "pieces": 1100,
+    "claimed_upper": "-0.00408"
+  },
+  {
+    "A": "dense120",
+    "B": "dense120",
+    "theta": "497/4",
+    "d": 26,
+    "halfwidth": "1/2048",
+    "pieces": 1100,
+    "claimed_upper": "-0.00408"
+  },
+  {
+    "A": "120bridge",
+    "B": "new",
+    "theta": "261/2",
+    "d": 26,
+    "halfwidth": "1/2048",
+    "pieces": 1100,
+    "claimed_upper": "-0.00042"
+  }
+]

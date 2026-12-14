@@ -1,0 +1,2 @@
+Direct matrix power series agrees exactly at lengths 2,3,4,5 and degrees 2 through 7.
+All four 114-site coefficient bounds are certified by integer matrix arithmetic.

@@ -1,0 +1,170 @@
+{
+ "name": "Fixed_Tilt_XXX_Proofs.zip",
+ "public_sha256": "5d0bbf8f5d78f64339d03d47e0711b221cb9edb748dea5f364446a8a6cef93a8",
+ "files": {
+  "Fixed_Tilt_XXX.tex": [
+   "records/10/Fixed_Tilt_XXX.tex",
+   "e9f4ac7d753e8685aa9614a7a0740326092d4db8732035d07ee71c33eccbd3d4"
+  ],
+  "README.md": [
+   "records/10/README.md",
+   "c44b7a80cff0443c611b43218d434c0cd40aa6a609fd7ec1f83fc348fa73e4d5"
+  ],
+  "figures/fixed_signs.png": [
+   "records/10/figures/fixed_signs.png",
+   "b2c20ff4a5eb5900e9ec81d74e69843bd62aaa95126617f69308f63476323241"
+  ],
+  "figures/fixed_signs.py": [
+   "records/10/figures/fixed_signs.py",
+   "238019d69536e87cc03d680747b0c78a5f22b472bd9f67cfc8b7481b468887f9"
+  ],
+  "figures/xxx_negative_front.png": [
+   "records/10/figures/xxx_negative_front.png",
+   "e7faf03d45dd9b7e337932fd9d690ac3d4e6a751dc00ff45180e557357db5757"
+  ],
+  "fixed_sites/README.md": [
+   "records/10/fixed_sites/README.md",
+   "ff4c2a6e3a308fbf5496300dde2c86688873bb2059aa045e5ba2a76311bad203"
+  ],
+  "fixed_sites/fixed_site_signs.csv": [
+   "records/10/fixed_sites/fixed_site_signs.csv",
+   "27296c05e6bbf79418b302689fb337ecee1bfb724da2d9107369713b5e190385"
+  ],
+  "fixed_sites/probe.py": [
+   "records/08/field/sharp_probe.py",
+   "8beb78b9e3fc993ea8760a18d1d4451efc137ff0d75683a8757a43e618fa1a4a"
+  ],
+  "fixed_sites/run.py": [
+   "records/10/fixed_sites/run.py",
+   "f622533f06e9a81e8cb9fffc298ddb737af34dd4e78211db0938fd2f98f8bb22"
+  ],
+  "fixed_sites/sharp_kernel.py": [
+   "records/10/fixed_sites/sharp_kernel.py",
+   "8a81efb45e4be1f7ebf914154398cef98783c2ebf283e9114a81b5c2ec5626ca"
+  ],
+  "fixed_sites/verify_signs.py": [
+   "records/10/fixed_sites/verify_signs.py",
+   "fb70da0810c7e010d9da54b48ac3a9590ab702fc02d36dcef0ae736e100f0aa0"
+  ],
+  "fixed_sites/xxx_certificate.py": [
+   "records/08/field/xxx_certificate.py",
+   "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+  ],
+  "moment/check_current.py": [
+   "records/10/moment/check_current.py",
+   "ac2ab2358eda462ba07d961676d1688926c1a5033266366e77a23c3b9155f18d"
+  ],
+  "moment/finite_current_check.csv": [
+   "records/10/moment/finite_current_check.csv",
+   "b4b243c1c15dedcd3c564a76b762f1ccf4d292d2d8f5e69ec06efa62c0178cf4"
+  ],
+  "moment/moment-proof.md": [
+   "records/10/moment/moment-proof.md",
+   "5ad77a72342a789b59fcdffdf44725383499d61d112a957982098fd639b7f28e"
+  ],
+  "moment/nonrevival-proof.md": [
+   "records/10/moment/nonrevival-proof.md",
+   "62c307d4b360e20ddbe6605b0eec67131e1d00c402df85d78cf2d0e6edfce8e1"
+  ],
+  "moment/verify_gap.py": [
+   "records/10/moment/verify_gap.py",
+   "ebfe4f3965fa681fbb03fc019ab48ceb1ea3de4dd5e37d9bbe093863ec07060a"
+  ],
+  "numerics/README.md": [
+   "records/10/numerics/README.md",
+   "df0cdcbb1a504cf70ceefbcd1cebd59df190fd5eeffc7ae7dab6532a23543d6e"
+  ],
+  "numerics/best_gap.csv.gz": [
+   "records/10/numerics/best_gap.csv.gz",
+   "2d606b4d9b42546cb4d3f2e49345357e02eca0b36229786e531e6ba0549cf31b"
+  ],
+  "numerics/best_radius.csv": [
+   "records/10/numerics/best_radius.csv",
+   "270121243f95bb25c1a3d1aad3fbf0b35057a526977990907e8cd91164524263"
+  ],
+  "numerics/numerical_summary.txt": [
+   "records/10/numerics/numerical_summary.txt",
+   "c4673c3037eda4f8c8de0de016d1a82a51aa09a50d81b97043cf342781ba0dba"
+  ],
+  "numerics/profile_report.py": [
+   "records/10/numerics/profile_report.py",
+   "e07c70b2c2b0fece0052d5bdb0cb9046d0f494b9baeedf3dbe2b0f337f39a2c8"
+  ],
+  "numerics/radii_all.csv.gz": [
+   "records/10/numerics/radii_all.csv.gz",
+   "37ca464cb7b659a4e311e25d383fea1487f2db19ea887e1c0f8bcf29305e387d"
+  ],
+  "numerics/ray_samples.csv": [
+   "records/10/numerics/ray_samples.csv",
+   "c8ad4abb8bbc501805d1ba1dc6545208ac2fce0108092a4430d067332ab7d5cb"
+  ],
+  "numerics/space_time_plot.py": [
+   "records/10/numerics/space_time_plot.py",
+   "310196dc425406890d0346a83877df6f8bccb034a07066034872bce4e9db8db5"
+  ],
+  "numerics/spin_sweep.py": [
+   "records/10/numerics/spin_sweep.py",
+   "aa547414bbee40f9e9ce3fa2d55e03c224c7bb9c98ffd8c8b007ac2fdff3570f"
+  ],
+  "numerics/xxx_negative_front.png": [
+   "records/10/figures/xxx_negative_front.png",
+   "e7faf03d45dd9b7e337932fd9d690ac3d4e6a751dc00ff45180e557357db5757"
+  ],
+  "period/field_period.py": [
+   "records/10/period/field_period.py",
+   "943b3e4e607ba01bcbeeb9b4821b2843a7dffef404ccfd783910530f9bb77bf2"
+  ],
+  "period/period_bounds.csv": [
+   "records/10/period/period_bounds.csv",
+   "b531412ea41b492165b366fb711cff0cf95bb28e57aa9239da2397ada6fbfe72"
+  ],
+  "period/sharp_kernel.py": [
+   "records/08/field/sharp_kernel.py",
+   "87fc9a11edb5d1bf525f4869db63b998bfaa33499de504e6ac7d0352ed29b61a"
+  ],
+  "period/xxx_certificate.py": [
+   "records/08/field/xxx_certificate.py",
+   "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+  ],
+  "spectral/check_ssep.py": [
+   "records/10/spectral/check_ssep.py",
+   "4bb00a91d6d06e820d42bda44b993b9624801c38fdf0387fa63983186692c209"
+  ],
+  "spectral/spectral.md": [
+   "records/10/spectral/spectral.md",
+   "bd4abb76bfce8efb862f39630824a5f4ed96167c99d1c2144fd795ee7a9b4573"
+  ],
+  "spectral/ssep.csv": [
+   "records/10/spectral/ssep.csv",
+   "4cbb8541d6948297cfdc41bdbd1c2e3bb8ff2a459788475c67dda9632e00df9d"
+  ],
+  "windows/check_moments.py": [
+   "records/10/windows/check_moments.py",
+   "8b36c7d473aadad9e56566fd8b09f7e1c9116cb7ad179f8150153b6fac69e384"
+  ],
+  "windows/constants.csv": [
+   "records/10/windows/constants.csv",
+   "c17a76e94efe59fd635ae3334f24f2e294bed880e880c1189807e4b71213bb6d"
+  ],
+  "windows/constants.py": [
+   "records/10/windows/constants.py",
+   "899233b01b7d7993bc9d90ce32d6cbb27e292ebbefc0d726fb1326b6c836480b"
+  ],
+  "windows/depletion.csv": [
+   "records/10/windows/depletion.csv",
+   "3a68855478043a70851914cde8b417046fbe178f1fe425f8912a11918bd71122"
+  ],
+  "windows/moment-check.csv": [
+   "records/10/windows/moment-check.csv",
+   "96a949f6e749a6b7daae0633f9870c10ea757a9da4a4770443262e072b867c12"
+  ],
+  "windows/nonlinear-window.md": [
+   "records/10/windows/nonlinear-window.md",
+   "526c23afc04b6c5a07fde64690fe50124da172b2c52049a9b76a160f811397d4"
+  ],
+  "windows/spectator-correlation.md": [
+   "records/10/windows/spectator-correlation.md",
+   "83670d3776c1b5d36897dcd8e300a8350d18ce4677bfa2758c16c96b816b234d"
+  ]
+ }
+}

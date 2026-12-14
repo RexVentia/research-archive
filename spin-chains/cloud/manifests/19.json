@@ -1,0 +1,346 @@
+{
+ "name": "Proofs_and_Sources.zip",
+ "public_sha256": "a7f8cdac858d5815d3f09a9c8ff25d5f897df206489035c85f7a99371573a29b",
+ "files": {
+  "README.md": [
+   "records/19/README.md",
+   "212e96f9d6d0b00e6f744dfa53b9756922c6b32e0be5a1f0b49d44bdbf59d346"
+  ],
+  "horizon-front/D12_h025_full_p25.csv.gz": [
+   "records/14/horizon-front/D12_h025_full_p25.csv.gz",
+   "c0c602d6e2cb50c408c1c1ba44fe6d8f5da57fc68f36144d71732404d2026090"
+  ],
+  "horizon-front/D12_h025_full_p50.csv.gz": [
+   "records/14/horizon-front/D12_h025_full_p50.csv.gz",
+   "47a26a2946c83b9fe01eb2e59e3fe7eb09090be89fb1758c82f93aa4cb425bed"
+  ],
+  "horizon-front/D12_h05_p25.csv.gz": [
+   "records/14/horizon-front/D12_h05_p25.csv.gz",
+   "fa62aa50fcea8733ca7e1611e80c111dfb1e8ac0b2bdb97d0a5a0f409faf6219"
+  ],
+  "horizon-front/D12_h05_p50.csv.gz": [
+   "records/14/horizon-front/D12_h05_p50.csv.gz",
+   "355fe505b03bc5ae1f41745c613eef92b84ee7f298c1be793d2402136d26044d"
+  ],
+  "horizon-front/D12_h1over3_p25.csv.gz": [
+   "records/14/horizon-front/D12_h1over3_p25.csv.gz",
+   "cb6d846ecfdc26165bd718d841db9945fc67a06f7466ae7c71fb3aa2f12ba0a1"
+  ],
+  "horizon-front/D12_h1over3_p50.csv.gz": [
+   "records/14/horizon-front/D12_h1over3_p50.csv.gz",
+   "f732fdbeba4bf866937f78a758a83085d5b59d92e0917f123a6b2d2fc21091f7"
+  ],
+  "horizon-front/D16_h025_p25.csv.gz": [
+   "records/14/horizon-front/D16_h025_p25.csv.gz",
+   "302a4d2f235d431482f5d710de1117a4ac32bd3d76bd22300430510503527814"
+  ],
+  "horizon-front/D16_h025_p50.csv.gz": [
+   "records/14/horizon-front/D16_h025_p50.csv.gz",
+   "3c95e4b897810a03051a070546e1625f803fbec662bb0614d09a926b9f0242e2"
+  ],
+  "horizon-front/D16_h1over3_full_p25.csv.gz": [
+   "records/14/horizon-front/D16_h1over3_full_p25.csv.gz",
+   "a5212820b99afec2b608ee54a9d02f51e945615743c9ec0076ece6a64d5895fd"
+  ],
+  "horizon-front/D16_h1over3_full_p50.csv.gz": [
+   "records/14/horizon-front/D16_h1over3_full_p50.csv.gz",
+   "9a3afd0536f92194ba15a259fc6154ec5b7e710384f6a5846f3a62fb1e80f0ea"
+  ],
+  "horizon-front/D20_h1over3_p25.csv.gz": [
+   "records/14/horizon-front/D20_h1over3_p25.csv.gz",
+   "9c35f423092b084dd786d7db941bcae0b346dfedf651b19f95ff1f7b9c092779"
+  ],
+  "horizon-front/D20_h1over3_p50.csv.gz": [
+   "records/14/horizon-front/D20_h1over3_p50.csv.gz",
+   "7726e4be4af0c1a3429fc50c9257421a0436937d1a6bbd6ea09029134facbad4"
+  ],
+  "horizon-front/D24_h05_p25.csv.gz": [
+   "records/14/horizon-front/D24_h05_p25.csv.gz",
+   "7f10844b000781f4616c5954fe72f128d1d2750f0f49e705ce01f8038f52e1e1"
+  ],
+  "horizon-front/D24_h05_p50.csv.gz": [
+   "records/14/horizon-front/D24_h05_p50.csv.gz",
+   "93365ace507983ae739459f743993688a093acf466932d7f3d13403d3a286712"
+  ],
+  "horizon-front/D8_h025_p25.csv.gz": [
+   "records/14/horizon-front/D8_h025_p25.csv.gz",
+   "c3efeb8d40631f63cee8debc62923c785f6befa1caf2e08f9f6cf37aec8f173a"
+  ],
+  "horizon-front/D8_h025_p50.csv.gz": [
+   "records/14/horizon-front/D8_h025_p50.csv.gz",
+   "41ef263f1ee6b0661020b1dfa5f8582d94a6872076c9841e6c594f6bb9ccf0ff"
+  ],
+  "horizon-front/D8_h05_p25.csv.gz": [
+   "records/14/horizon-front/D8_h05_p25.csv.gz",
+   "f130966d21bd9f026d31a9da0f09e9eb16208f7f00cea29fc35cee92363f7217"
+  ],
+  "horizon-front/D8_h05_p50.csv.gz": [
+   "records/14/horizon-front/D8_h05_p50.csv.gz",
+   "9bc1f08e6f37c149480da7829a9f59bae1aeaff8fbc146a21854a4de68c71243"
+  ],
+  "new-round/entropy/outer_2.csv": [
+   "records/16/new-round/entropy/outer_2.csv",
+   "a3956596d6d7667cc0f75c381df82f03ba4737335f1e542f911f7643f7e09282"
+  ],
+  "new-round/entropy/outer_4.csv": [
+   "records/16/new-round/entropy/outer_4.csv",
+   "1eabe09afbe8410f926264c96f0a718bb62b7fe99f5d4238b2003ea3008356b4"
+  ],
+  "new-round/entropy/xxx_certificate.py": [
+   "records/08/field/xxx_certificate.py",
+   "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+  ],
+  "new-round/purity/collision.md": [
+   "records/16/new-round/purity/collision.md",
+   "4759c836bf9f5254116d0f6103c5d9ca26cbb5658bb6074b25f97258d383982d"
+  ],
+  "new-round/purity/collision_tail.csv": [
+   "records/16/new-round/purity/collision_tail.csv",
+   "1eab52ae945459b8be74d170a155974d4dbd95790597382527be0050e12c1f0c"
+  ],
+  "new-round/purity/mixedness_coefficients.csv": [
+   "records/16/new-round/purity/mixedness_coefficients.csv",
+   "7c0db14d9e2444ecc1c74d8c622b66bd82b3241e04c3182ff9c1d82c66f05ded"
+  ],
+  "new-round/purity/verify_mixedness.py": [
+   "records/16/new-round/purity/verify_mixedness.py",
+   "85baa4f56b023b03e4f9652704a8b4c5af8b1c5886365f2a53e6b912cd1fd3fd"
+  ],
+  "new-round/purity/verify_tail.py": [
+   "records/16/new-round/purity/verify_tail.py",
+   "827c7815e1ec1c4ce2a189fd6f90b032002a0e1da5874b7e9d601fbb8d06181c"
+  ],
+  "shortpaper-audit/arbitrary-field.md": [
+   "records/19/shortpaper-audit/arbitrary-field.md",
+   "e84322045c25973f06da3e7f0b2b6489077e3735f398eea7fe3ccc46f144b9ec"
+  ],
+  "shortpaper-audit/check-zero-mode.py": [
+   "records/19/shortpaper-audit/check-zero-mode.py",
+   "42dd3cd506619a5eca1c636cdcf73889cd0df452c70e8f06e1dc9c9bd7125616"
+  ],
+  "shortpaper-audit/finite-pulse.md": [
+   "records/19/shortpaper-audit/finite-pulse.md",
+   "7acc2605b23e6834fee1be9e214f7407358bd032400f4ba176ca481f34c5f842"
+  ],
+  "shortpaper-audit/ramp-certified.csv": [
+   "records/19/shortpaper-audit/ramp-certified.csv",
+   "b4288ff263152cb585b06fa4ab45c593bc03fc9e01b85c49a5a9b4729bb4c444"
+  ],
+  "shortpaper-audit/verify-ramp.py": [
+   "records/19/shortpaper-audit/verify-ramp.py",
+   "03f6446ffbebed2e7ee1087e411fbc526e032ca63dabe7fbe9fe5af7ab29203c"
+  ],
+  "shortpaper-audit/verify-zero-mode.py": [
+   "records/19/shortpaper-audit/verify-zero-mode.py",
+   "c9fc656ad438e9855ab0ee3fa52e86b42d8062496e706d28886904fab5801fbf"
+  ],
+  "shortpaper-audit/zero-mode-certified.csv": [
+   "records/19/shortpaper-audit/zero-mode-certified.csv",
+   "321e81c6da268a8974ea55277c720093aabb4293b5d254a6d05b74b1be47e054"
+  ],
+  "shortpaper-audit/zero-mode-numerics.csv": [
+   "records/19/shortpaper-audit/zero-mode-numerics.csv",
+   "812e5222ae74d004593fb389b7584872d38245f943ceee8bfaafc40ea62e2583"
+  ],
+  "shortpaper-criterion/all-exterior-speeds.md": [
+   "records/19/shortpaper-criterion/all-exterior-speeds.md",
+   "983beb8ca1c4081b0202299dfde7ea5e2867e35be3197efdd0daebf081056407"
+  ],
+  "shortpaper-criterion/check_detuning.py": [
+   "records/19/shortpaper-criterion/check_detuning.py",
+   "fa33afc7ba1452fe9317930e80011e6180d7dd8e3a1eaca18ead8e6e9338f6da"
+  ],
+  "shortpaper-criterion/check_signed_tail.py": [
+   "records/19/shortpaper-criterion/check_signed_tail.py",
+   "38e8644b3385d42c0c8a679d28e74f467f0fcd483e56b8a3bf499984ecfeb81a"
+  ],
+  "shortpaper-criterion/configuration-path-reference.csv": [
+   "records/12/challenge-exact/fixed_time.csv",
+   "ec7a7bf326270d659c0bd532e09c63993029a1c7d27389d1fa973c16d146a77d"
+  ],
+  "shortpaper-criterion/detuning-scale.csv": [
+   "records/19/shortpaper-criterion/detuning-scale.csv",
+   "0211b264d0fd0894c7770500b0a01edec1ccd185c54b2b189ae5c54612d872a4"
+  ],
+  "shortpaper-criterion/strict-examples.csv": [
+   "records/19/shortpaper-criterion/strict-examples.csv",
+   "8dc34fa07af0a7a66d57c434d897c285603f68d34651b451a61aae21c01be006"
+  ],
+  "shortpaper-criterion/subleading-check.csv": [
+   "records/19/shortpaper-criterion/subleading-check.csv",
+   "d5237c9be2abcd11b1b6e762fc39dbcf197248afa7331df1b112495b24f914d9"
+  ],
+  "shortpaper-criterion/tilt-derivative.md": [
+   "records/19/shortpaper-criterion/tilt-derivative.md",
+   "a92ae72372860d92edc997540236db512eb16dc73ea1e53e21221226767b245a"
+  ],
+  "shortpaper-criterion/verify_strict_examples.py": [
+   "records/19/shortpaper-criterion/verify_strict_examples.py",
+   "e80537c361c589220d058f7df74394640b490e8b65c161be3708e4a2836cf9d5"
+  ],
+  "shortpaper-criterion/wavefront.md": [
+   "records/19/shortpaper-criterion/wavefront.md",
+   "95337fae6b315ada7ce3baa4ee63a7105e92127ec7d9af93117f3402e19efe77"
+  ],
+  "shortpaper-criterion/xxx_certificate.py": [
+   "records/08/field/xxx_certificate.py",
+   "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+  ],
+  "shortpaper-d15/README.md": [
+   "records/19/shortpaper-d15/README.md",
+   "37d36cc1123e51df8376cc547bdff0607682a7157a142cb200bd6802c5c560d1"
+  ],
+  "shortpaper-d15/bell_sites.csv": [
+   "records/19/shortpaper-d15/bell_sites.csv",
+   "61d360995c35a870d0077db61896b1637587c63a06418fe87b4f9f7fe4b62176"
+  ],
+  "shortpaper-d15/bell_sites.py": [
+   "records/19/shortpaper-d15/bell_sites.py",
+   "a58d85845b314e2349f0cc0c2c114427711e0f06741ffd5b01cede9c78a650b0"
+  ],
+  "shortpaper-d15/certificates.csv": [
+   "records/19/shortpaper-d15/certificates.csv",
+   "11bc9e9acbcb6c99a1859e3942fc6213bc783e72d471588b6d324859d08fef1a"
+  ],
+  "shortpaper-d15/combined_signs.csv": [
+   "records/19/shortpaper-d15/combined_signs.csv",
+   "6d67660353fe4c67f8e87289bac984026e9273826b669ca0f53a15620522953d"
+  ],
+  "shortpaper-d15/decide.py": [
+   "records/19/shortpaper-d15/decide.py",
+   "83ea68f805d4826adf2a1a6653112086eac465105af3477e21220d96ba609335"
+  ],
+  "shortpaper-d15/finish.py": [
+   "records/19/shortpaper-d15/finish.py",
+   "a80a892360d2c31b8a2d65d25ea78dfa27d2ac1a12aa25d3b098b7f273bb23b5"
+  ],
+  "shortpaper-d15/local_bounds.py": [
+   "records/19/shortpaper-d15/local_bounds.py",
+   "381cfa5abffa99f3e867a8d2d8a22c33549b56d5ea5d60d53a08c9db3099ae19"
+  ],
+  "shortpaper-d15/nodes_133_143.csv": [
+   "records/19/shortpaper-d15/nodes_133_143.csv",
+   "17181941cb9473bccb049c6f5af1006edaaf04badc3f12087faf5330f0c4803e"
+  ],
+  "shortpaper-d15/nodes_144_150.csv": [
+   "records/19/shortpaper-d15/nodes_144_150.csv",
+   "61af2ddefe27d7412f5d8490dd9d648700cbd12513e687c0b0868b0a91e4758f"
+  ],
+  "shortpaper-d15/nodes_80_132.csv": [
+   "records/19/shortpaper-d15/nodes_80_132.csv",
+   "6a2d61c6a3bb4cb339bbea866af55a36e59f7aa387d220e1aa6e4432f78856d8"
+  ],
+  "shortpaper-d15/run_1_70_112_32.csv": [
+   "records/19/shortpaper-d15/run_1_70_112_32.csv",
+   "11bc1b3a078a6f0e9681452027172e091e4b58054311ee6fbf7584c76a578f55"
+  ],
+  "shortpaper-d15/run_1_92_136_36.csv": [
+   "records/19/shortpaper-d15/run_1_92_136_36.csv",
+   "53391337139c8c6056d11f7de0910bc74272d03cb0c887a6b331c4142e3b943c"
+  ],
+  "shortpaper-d15/run_2_70_112_32.csv": [
+   "records/19/shortpaper-d15/run_2_70_112_32.csv",
+   "ac1336592216fca65c23e62b0a92f76d9dc3045b9a66bc4ff653990748bd0d5a"
+  ],
+  "shortpaper-d15/run_2_92_136_36.csv": [
+   "records/19/shortpaper-d15/run_2_92_136_36.csv",
+   "29cb4a60300c96cfbc46d9b339ac4d3b8cc1a709b625f3670b44a313494f0b7d"
+  ],
+  "shortpaper-d15/scan_nodes.py": [
+   "records/19/shortpaper-d15/scan_nodes.py",
+   "c4ab715d8062ec7337edb88de231989d97d469172e5df4d4e261525f9afa6bde"
+  ],
+  "shortpaper-d15/shared_window.csv": [
+   "records/19/shortpaper-d15/shared_window.csv",
+   "08864ea56e0e5f30ee81e1d4116bbaecbd07c0632fde483c4cba9992a00e46ac"
+  ],
+  "shortpaper-d15/shared_window.py": [
+   "records/19/shortpaper-d15/shared_window.py",
+   "0272b0bd8748984ff2a9a307cda0528e318577ec2902b21f5123834a21f7a042"
+  ],
+  "shortpaper-d15/summarize.py": [
+   "records/19/shortpaper-d15/summarize.py",
+   "142e33a3a478127ce2c3f06ba4cb16a149002c24408336fd15785c8ee4b69cc3"
+  ],
+  "shortpaper-d15/sweep.py": [
+   "records/19/shortpaper-d15/sweep.py",
+   "4585368b18fc8af1c618162ed142c4a7188b80cb0d43f0d10c38fc281efc1ba6"
+  ],
+  "shortpaper-d15/sweep_long.py": [
+   "records/19/shortpaper-d15/sweep_long.py",
+   "a9c90ea29e03eeb541502c03be2b3f4ed6484555ade9ba477468d961abc89954"
+  ],
+  "shortpaper-d15/windows.py": [
+   "records/19/shortpaper-d15/windows.py",
+   "593b4beadc6b42d1529bc7ef2b45103bce9bb82db4ae9e874b83abeec6e3a172"
+  ],
+  "shortpaper-late/actual-gap.md": [
+   "records/19/shortpaper-late/actual-gap.md",
+   "d0317eaa6b47c8e09b96cc9b99d7884572f6eaea430bb2ef7eaa6fb1dd560581"
+  ],
+  "shortpaper-late/fixed_sign_repeats.csv": [
+   "records/19/shortpaper-late/fixed_sign_repeats.csv",
+   "ae66c546142028c4167db2fd4966e34827a46f107aa033e2ea36d7ee866eb9dc"
+  ],
+  "shortpaper-late/fixed_sign_repeats.py": [
+   "records/19/shortpaper-late/fixed_sign_repeats.py",
+   "a5c8e23f20841318addae5737fe3b2b4a7a2418cf24e58c007a7ba2d84929636"
+  ],
+  "shortpaper-late/logarithmic-recrossing.md": [
+   "records/19/shortpaper-late/logarithmic-recrossing.md",
+   "cfc5fcdadb744d4602c2a15d66c35476c46204c70138d8d7ea842b7768b101f9"
+  ],
+  "shortpaper-ray/numerical_shells.csv.gz": [
+   "records/19/shortpaper-ray/numerical_shells.csv.gz",
+   "f4b80d114f1455966d0eb26b8a01e2ef7666e6427fd9285d246ed784e4f10c81"
+  ],
+  "shortpaper-ray/results.md": [
+   "records/19/shortpaper-ray/results.md",
+   "557c718e0618228ad328e8f90aecd8e47ac834eef821e2fac65fb8fe95442c10"
+  ],
+  "shortpaper-ray/rigorous_shell_cells.csv": [
+   "records/19/shortpaper-ray/rigorous_shell_cells.csv",
+   "e99c005b1dc570d9da370bbf70cc4c0de9352b6bb1b854fdba08e758be5f1b8d"
+  ],
+  "shortpaper-ray/verify.py": [
+   "records/19/shortpaper-ray/verify.py",
+   "1399c2ea3b0564b909b6d49a04087859e7050cd1f76b84be94142f967c8c491e"
+  ],
+  "shortpaper/Boundary_Entanglement.tex": [
+   "records/19/shortpaper/Boundary_Entanglement.tex",
+   "7230ade775e33e1367836fc1533a770e1e8496483b498cdf530ad1bc19a03995"
+  ],
+  "shortpaper/Challenge_Progress.tex": [
+   "records/19/shortpaper/Challenge_Progress.tex",
+   "191b81a347d881f5ba0f36be544011be2277b0fcdf16946a0fe6746172427fea"
+  ],
+  "shortpaper/notes/bell-interval.md": [
+   "records/19/shortpaper/notes/bell-interval.md",
+   "a53b4bbd92180fbe84b9866e49665c4882ac7e5b836d848719e792997dd00ddd"
+  ],
+  "shortpaper/notes/check_weak_coherence.py": [
+   "records/19/shortpaper/notes/check_weak_coherence.py",
+   "f7f290743b88ab0367e4a902d15b7fd295f42eea51ede3971f72653ff2ce5cc8"
+  ],
+  "shortpaper/notes/early-radius.md": [
+   "records/19/shortpaper/notes/early-radius.md",
+   "d4ec0b2f3d3b79091ca27186bb3a42ee1fa3be30dd9bb758e25d288e968af723"
+  ],
+  "shortpaper/notes/uniform-protocol.md": [
+   "records/19/shortpaper/notes/uniform-protocol.md",
+   "491f0c93c507f11204cc4e5d814c713105e011c816cd49886d9eeea462c91f24"
+  ],
+  "shortpaper/notes/weak-coherence.md": [
+   "records/19/shortpaper/notes/weak-coherence.md",
+   "031416c2fdb8a44c2a31c8126ec58cf72789e5a0d1507a5ece8ae7d46034423a"
+  ],
+  "shortpaper/notes/weak-contrast.csv": [
+   "records/19/shortpaper/notes/weak-contrast.csv",
+   "997a4d6d58d64e411d8081efec1927a3beb53a315d2356145cb18f46ac37b9fd"
+  ],
+  "shortpaper/verified_distances.tex": [
+   "records/19/shortpaper/verified_distances.tex",
+   "163c34d26526c13c4c422a0a3e61c1785265fba8a750c1b2ba5114e81610f8c3"
+  ]
+ }
+}

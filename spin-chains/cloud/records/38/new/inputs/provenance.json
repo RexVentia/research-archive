@@ -1,0 +1,14 @@
+{
+  "1": {
+    "archived_full_checkpoint": "checkpoint_1_120.npz",
+    "full_sha256": "d3fe45cdd5b66c3e2118922d5af303390938c487ce690e71adefeb285cbe292c",
+    "prefix_sha256": "49d042783acfe9f234d42c67e63067ab9fa40bd97cd6af3cdcd673b0caada784",
+    "saved_sites": "0..35"
+  },
+  "2": {
+    "archived_full_checkpoint": "checkpoint_2_120.npz",
+    "full_sha256": "934d8ec10ff78a17dfc4070eed86b048d3a39df4272cbc09b727c97bf5db2ae3",
+    "prefix_sha256": "096f424178d4840dca136cd24d36fe166714200c218e5aac6701dadafaacddf0",
+    "saved_sites": "0..35"
+  }
+}

@@ -1,0 +1,35 @@
+\subsection{Finite-distance reversals and their spatial density}\label{sec:far}
+
+Return to the half-line, with distance $d=0$ at the field. Keep the original two uniform tilts. Each distance $1\le d\le27$ has a time at which $G_d<0$. Table~\ref{tab:far} separates a simultaneous spatial interval, negative means and a pointwise sign. Two disjoint negative intervals at $d=27$ do not establish an intervening positive sign. Positive lower bounds on the entire early-time prefix and a strict negative upper bound at its later witness give
+
+\begin{equation}
+ 94.00825<\tau_{26}<11591/96,\qquad
+ 94.0245<\tau_{27}<37907/288 .
+ \label{eq:far-first}
+\end{equation}
+
+\begin{table}[htbp]\centering\small
+\caption{Upper bounds on the half-line entropy gap (nats). A supremum covers every real time and every site indicated. Means use uniform time weight.}\label{tab:far}
+\begin{tabular}{@{}cllr@{}}\toprule
+$d$ & $\theta=Jt$ & Quantity & Upper bound\\\midrule
+
+20--26 & $[124,124.5]$ & supremum & $-0.00609$\\
+26 & $[127,137]$ & mean & $-0.00842$\\
+26 & $[130,140]$ & mean & $-0.00413$\\
+26 & $[133,135]$ & supremum, polynomial test & $-0.00245$\\
+27 & $[132,132.25]$ & supremum & $-0.00168$\\
+27 & $[134.5,135]$ & supremum & $-0.00113$\\
+27 & $135$ & value at one time & $-0.00781$\\\bottomrule
+\end{tabular}\end{table}
+
+The 27 entries can be checked individually in the supplement. The largest distances use finite-chain tensor evolution with accumulated gate and projection residuals, separate readout and rounding allowances, and a bound on the disturbance returning from the omitted part of the half-line. Appendix~\ref{app:window} gives the additional real-time estimates behind the polynomial test. Neither of the two mean windows at $d=26$ selects a propagation exponent: centers proportional to $d^{3/2}$ and to $d^2$ both pass at this distance.
+
+There is an independent constraint at every distance and time. Write $q_{p,d}=1-\langle a_p|\rho_{p,d}|a_p\rangle$. For exchange energy $e_j=\langle h_j\rangle$, the defect current across bond $j$ obeys $|I_j|\le\sqrt{2e_jq_{p,j+1}}$. Indeed the environment vectors $v,w$ for local configurations 10 and 01 in the tilted basis satisfy $e_j=\|v-w\|^2/2$ and $|I_j|=|\operatorname{Im}\langle v-w,w\rangle|$. Energy conservation gives $\sum_j e_j\le p$. Differentiating $M_p=\sum_d d^2q_{p,d}$ gives $|M_p'|\le2\sqrt{2pM_p}$, since $(2j+1)^2\le4(j+1)^2$. Integrating from zero on a finite chain, then taking limits of positive partial sums, gives $M_p\le2p\theta^2$.
+
+A nonpositive entropy gap requires $q_{A,d}+q_{B,d}>0.01830500$. For a budget $a+b\le0.01830500$, convexity under averaging a half-turn about A's initial axis gives $\Delta_A\ge\ln2-h(a)$. The greatest B occupation in its Bloch-ball section is $1/4+b/2+\sqrt{3b(1-b)}/2<1/2$, so the binary entropy there bounds $\Delta_B$ above. Rational subdivision of the budget into 6,521 cells gives a strictly positive difference throughout (data and verifier in the supplement). Multiplication by $d^2$ and summation therefore give
+
+\begin{equation}
+ \sum_{\{d:G_d(\theta)\le0\}} d^2\le82\,\theta^2 . \label{eq:mass}
+\end{equation}
+
+If at least $\alpha R$ sites in $[R,2R)$ reverse at the same time, $|\theta|\ge\sqrt{\alpha/82}\,R^{3/2}$. This leaves room for isolated sites to reverse much earlier and for different sites to reverse at different times.

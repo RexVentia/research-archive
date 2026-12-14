@@ -1,0 +1,214 @@
+{
+ "name": "Spin_Chain_Proofs_and_Data.zip",
+ "public_sha256": "a52d48987821b935eb8edb431e24c96850c93a4787270a15047aa7f5ff741672",
+ "files": {
+  "README.md": [
+   "records/08/README.md",
+   "e1f01d174881214870443932ce8556b70bd6653ee9a7021f150eb39a34828440"
+  ],
+  "Spin_Chain_Extensions.tex": [
+   "records/08/Spin_Chain_Extensions.tex",
+   "7621d037cc9819a085e534028f776cf73a683e5a1c67f7cbccf2b9c120d468b8"
+  ],
+  "average/check.py": [
+   "records/08/average/check.py",
+   "2bdfbed42085db600b65ba78c77ef6346506a41b8afa06ae93e75e5ee6a09a1a"
+  ],
+  "average/linear_response.csv": [
+   "records/08/average/linear_response.csv",
+   "b36a108fe4b007e6233bd2441ee43cdccbb49943676f5e3499855b711ab76712"
+  ],
+  "average/ward-and-impurity.md": [
+   "records/08/average/ward-and-impurity.md",
+   "7ee8b1dfe8ee023fad8672b10eedfc20cf6f0bd5a56ee067c4d9594a733fc982"
+  ],
+  "bond/bounds.csv": [
+   "records/08/bond/bounds.csv",
+   "cab849f1691a4d6ca66fc100a1f228bc5b2197971da0f69ee14c090dc2eb8f2b"
+  ],
+  "bond/end_link.py": [
+   "records/08/bond/end_link.py",
+   "5a977cc42463ab44a8505feade4e492940b7377ac552876e78e45f7fd21c8497"
+  ],
+  "crossover/check_dispersion.py": [
+   "records/08/crossover/check_dispersion.py",
+   "7b6191898393b8fbb3046c74dd39843843bd3aad64f5a05f43ef2a0642ff6a53"
+  ],
+  "crossover/check_joint.py": [
+   "records/08/crossover/check_joint.py",
+   "1c0ec5f5cf3d72300031570c98ff698c8fc5d44d47b172c630211fd10f265f41"
+  ],
+  "crossover/dispersion_checks.csv": [
+   "records/08/crossover/dispersion_checks.csv",
+   "1d6ce8288a3e1a03361703674282acab2a9eebe98aa48d57930605c198cfaef2"
+  ],
+  "crossover/joint-proof.md": [
+   "records/08/crossover/joint-proof.md",
+   "4bac45632348385feefe57ff4d296452ee0d9490f87427aa96f7268ba67d46ec"
+  ],
+  "crossover/joint_checks.csv": [
+   "records/08/crossover/joint_checks.csv",
+   "016a3e464ca3446218a1d5723fe9901b4b34f65906630e4419e8300b6f8c8ac3"
+  ],
+  "field/README.md": [
+   "records/08/field/README.md",
+   "b5e45a85d910875baf79e6d09c8a0b87dd7f5a8cbb455b6420fabe09f3cb49dc"
+  ],
+  "field/far_probe.py": [
+   "records/08/field/far_probe.py",
+   "c853f5d641cb1059f6315ce90e3a2b274968a4d46b179c9d2fdd0145f3caf4e9"
+  ],
+  "field/halfline_d10.csv": [
+   "records/08/field/halfline_d10.csv",
+   "eb53a59ba57cc351dd1d47b4d6a0eaf3069bc66786f3b475a003553f4e3e6073"
+  ],
+  "field/halfline_d11.csv": [
+   "records/08/field/halfline_d11.csv",
+   "ee9552ecae85fbb74edf0c1861da076df90fe7cf270c27426273798bee7f37b2"
+  ],
+  "field/halfline_d12.csv": [
+   "records/08/field/halfline_d12.csv",
+   "f82c2bf76c9f66e2e57e10f3d29a3f67961e989f31ff7501c4f9421f0d619fe8"
+  ],
+  "field/halfline_d9.csv": [
+   "records/08/field/halfline_d9.csv",
+   "dc8850678c435859deede7de3ad8e8fc217bba61d9155373976386b1da555f3b"
+  ],
+  "field/scan.py": [
+   "records/08/field/scan.py",
+   "bc3a01640ed0d9a39e82fae474855d624a2dcad3481f43c9d1f88aac02d874c8"
+  ],
+  "field/sharp_kernel.py": [
+   "records/08/field/sharp_kernel.py",
+   "87fc9a11edb5d1bf525f4869db63b998bfaa33499de504e6ac7d0352ed29b61a"
+  ],
+  "field/sharp_probe.py": [
+   "records/08/field/sharp_probe.py",
+   "8beb78b9e3fc993ea8760a18d1d4451efc137ff0d75683a8757a43e618fa1a4a"
+  ],
+  "field/tebd_N38_D8_step1over16.csv": [
+   "records/08/field/tebd_N38_D8_step1over16.csv",
+   "d552d4209a963c518ca71aa6201cfb1c56c8fb5b46352c5337ce9ed64297010c"
+  ],
+  "field/tebd_N42_D16_step1over32.csv": [
+   "records/08/field/tebd_N42_D16_step1over32.csv",
+   "f374cb9890a3e2faddb2c2d6d1080598267a2abf438a51ecb23fb53d245b2904"
+  ],
+  "field/tebd_check.py": [
+   "records/08/field/tebd_check.py",
+   "f4d791fa7246af7545071ee76c62a4b429053632c6fb7b6e06696751190e9c1d"
+  ],
+  "field/xxx_bulk_certificate.py": [
+   "records/08/field/xxx_bulk_certificate.py",
+   "029a799c580c32a97ddc557a40e35204a5f0bc62d2e0a318521a1feb4b98d153"
+  ],
+  "field/xxx_certificate.py": [
+   "records/08/field/xxx_certificate.py",
+   "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+  ],
+  "figures/summary.pdf": [
+   "records/08/figures/summary.pdf",
+   "e659dc6a990b4c5a4bcc85906ba705fa3e5dc113f158d7209d89002736e66db6"
+  ],
+  "figures/summary_plot.py": [
+   "records/08/figures/summary_plot.py",
+   "179739a2621e580e3255880003b7ac74cdbd19cb2eafa1ce4890bd0e2f7fefa9"
+  ],
+  "laguerre/check_laguerre.py": [
+   "records/08/laguerre/check_laguerre.py",
+   "8fb8af3e4dd48915958a2c4a83b650ef60f2d5a8fdff40ca84091ad46b22b8a0"
+  ],
+  "laguerre/laguerre-proof.md": [
+   "records/08/laguerre/laguerre-proof.md",
+   "508573fe2ac25823eec4402d32c7c0461ef061f2ba67388d938ca9eb8dbec837"
+  ],
+  "laguerre/quartic_edge.csv": [
+   "records/08/laguerre/quartic_edge.csv",
+   "54c51fc30937c41e84a1bc5b949d65b045a614667fe1b68fd19751f066ff24df"
+  ],
+  "laguerre/quartic_edge.py": [
+   "records/08/laguerre/quartic_edge.py",
+   "3b1ba9f6f20198563ec9720da7aa365c82de41e8fcd244762e2bfd43b97911bd"
+  ],
+  "laguerre/uniform_limit_checks.csv": [
+   "records/08/laguerre/uniform_limit_checks.csv",
+   "3dcfde8621ef63dec4a695122aeae01e38b76ea31247d66a1489dfebeff7ac95"
+  ],
+  "pair/certify_signs.py": [
+   "records/08/pair/certify_signs.py",
+   "99a51200024e92b24c9e123b55ec2c2ae3acbbea40bbed9f6e9144af361eff26"
+  ],
+  "pair/check.py": [
+   "records/08/pair/check.py",
+   "a19a3b8d6310e963e849a56233a445edb17f27827cc2292045721f93409aca85"
+  ],
+  "pair/check_gap.py": [
+   "records/08/pair/check_gap.py",
+   "c64ae34997801f0d026d1227d4aedf32f9b301b9fa22317af3fd82d85db02292"
+  ],
+  "pair/criterion.md": [
+   "records/08/pair/criterion.md",
+   "6203ca309919d7c59dd5a1a387996ce822dedb47a528eea9497a0c920523e569"
+  ],
+  "pair/gap_two_site.csv": [
+   "records/08/pair/gap_two_site.csv",
+   "0f5076399bef19fd86a66b7f4ae889f02ee9aeee1b9eed21676e59cca283b38a"
+  ],
+  "pair/numerical_check.csv": [
+   "records/08/pair/numerical_check.csv",
+   "a66a818c58557bf856f8f6e8c39c23b063b714cfd8135db32a33b8e1ba88ff92"
+  ],
+  "pair/sign_certificate.csv": [
+   "records/08/pair/sign_certificate.csv",
+   "8052016997587c145ace8fa7f3f2ef83d50d30bb508aa8ebfb4ca22726afbff2"
+  ],
+  "pair/spectral_vs_finite.csv": [
+   "records/08/pair/spectral_vs_finite.csv",
+   "7510f291df202254651577e33817400dd5f13b79453c354c1a7fac1514cd1536"
+  ],
+  "renyi/RESULTS.md": [
+   "records/08/renyi/RESULTS.md",
+   "594474b3c983403dd3b6f88cf1d1a8331a77ca2a040fcf213392cf48a8d06144"
+  ],
+  "renyi/check.py": [
+   "records/08/renyi/check.py",
+   "e2429713e6a25796547d5e3fc1fe18acf1b2a08900ba3ce7ce34e1b27a4de60f"
+  ],
+  "renyi/count_roots.py": [
+   "records/08/renyi/count_roots.py",
+   "d4560b38f99d530c2b1401902ab43849e6bb1a640828c60420144d1ab3023d15"
+  ],
+  "renyi/double_scaling.csv": [
+   "records/08/renyi/double_scaling.csv",
+   "324dffc3fe792835f718c0653579fc4358f8da7b45691a63504052e3f6274873"
+  ],
+  "renyi/fixed_index.csv": [
+   "records/08/renyi/fixed_index.csv",
+   "b6381631e0d72d65bec51df6e4047e667153e2e7c306aa93ff9ed0cb64c347ea"
+  ],
+  "renyi/indices.csv": [
+   "records/08/renyi/indices.csv",
+   "97538cd1f0835d90899fd2e4796f2437bdbdaa7159430694ec052ffd1ca4e48e"
+  ],
+  "renyi/qutrit_check.csv": [
+   "records/08/renyi/qutrit_check.csv",
+   "289fbb92df7560329e49a9ee1b54e9dab0b423ddd4384404bba885b3ea64ca78"
+  ],
+  "renyi/qutrit_check.py": [
+   "records/08/renyi/qutrit_check.py",
+   "868893129b7d09ca9dfa8b4615ec72943cef90160cd424f9930c2dc14fbcaa74"
+  ],
+  "renyi/reentrant_certificate.csv": [
+   "records/08/renyi/reentrant_certificate.csv",
+   "9ff3e4707eb723ad356611cf9bb6adca73a8dc2c8759633614de0845b0d03833"
+  ],
+  "renyi/reentrant_certificate.py": [
+   "records/08/renyi/reentrant_certificate.py",
+   "60e386c52e10a4075d3c65a41ba2a3e4ef4fdfa8efa215dd85c9fea0ed55cf8e"
+  ],
+  "renyi/root_count_certificate.csv": [
+   "records/08/renyi/root_count_certificate.csv",
+   "0213aee1ef7041eb908f13068ade001b65f7b5bfbb7ffd49806b9db72dab01e8"
+  ]
+ }
+}

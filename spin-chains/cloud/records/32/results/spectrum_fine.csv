@@ -1,0 +1,4 @@
+d,center,halfwidth,max_energy_difference,nodes,leakage_upper,filtered_G_upper,sufficient_order,sufficient_chebyshev_order
+26,265/2,5/2,36/5,161,0.0009526679,0.0008828,0,0
+26,132,3,6,173,0.0009526679,0.00112148,0,0
+26,497/4,3/4,24,49,0.0009526679,-0.00272748,242,22

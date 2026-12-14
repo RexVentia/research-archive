@@ -1,0 +1,234 @@
+{
+ "name": "XXX_Far_Field_Evidence.zip",
+ "public_sha256": "73eea6193dee30341bd5a58936808c4cffa3fb6aeca4a26db950502f255819b8",
+ "files": {
+  "README.md": [
+   "records/14/README.md",
+   "b70e0d87da9bba5383b13b84d444ac9450a3a39c3cdeb9d0bc1c52d177dd9b93"
+  ],
+  "XXX_Far_Field.tex": [
+   "records/14/XXX_Far_Field.tex",
+   "b6ce6cfcc00b861aa29328c556a4786d591a2e78bc728cbd3d2de4f1a64517e9"
+  ],
+  "challenge-bridge/kernels/sharp_kernel.py": [
+   "records/08/field/sharp_kernel.py",
+   "87fc9a11edb5d1bf525f4869db63b998bfaa33499de504e6ac7d0352ed29b61a"
+  ],
+  "challenge-bridge/kernels/xxx_certificate.py": [
+   "records/08/field/xxx_certificate.py",
+   "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+  ],
+  "challenge-ray/split_kernel.py": [
+   "records/12/challenge-ray/split_kernel.py",
+   "1e4fc28b0f2b7ef6e379f585da69da8a426b5115a7f7edec758f09e8a6a310b5"
+  ],
+  "challenge-ray/xxx_certificate.py": [
+   "records/08/field/xxx_certificate.py",
+   "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+  ],
+  "check_mixing.py": [
+   "records/14/check_mixing.py",
+   "e12589a7733f59f0f2c98f701a9cd9098f5aa86173f6ad09b38663c42f845cb3"
+  ],
+  "common_negative_times.csv": [
+   "records/14/common_negative_times.csv",
+   "27058ec05ea1ee4a1bccda7826015bf74df0e2a835e6c3d9b66c4a81a659b430"
+  ],
+  "common_signs.py": [
+   "records/14/common_signs.py",
+   "7731af9a8378fa946b4f7ab881c1033cf607e78b16a58b83f752c314a78bf5ac"
+  ],
+  "constant/README.md": [
+   "records/14/constant/README.md",
+   "d5718a69a6f1e2ecf46b23bc386e7d47c20a070772cf4cdd1deb310b6dbbfd66"
+  ],
+  "constant/lattice_check.cpp": [
+   "records/14/constant/lattice_check.cpp",
+   "2c4101f4c21b5a4cfd48ab4f9c3ed88dc4278a641d70131b911a4ec07bf609bb"
+  ],
+  "constant/lattice_checks.csv": [
+   "records/14/constant/lattice_checks.csv",
+   "4ca366ba10b72589b1ed7a7faf9ae22716e30a74f01fd721101ed091bba55a5f"
+  ],
+  "constant/root_certificate.txt": [
+   "records/14/constant/root_certificate.txt",
+   "a96b99bdcaefd62f79c38cadf53f31d9dc97800801401682358b52d2fe713492"
+  ],
+  "constant/verify_root.cpp": [
+   "records/14/constant/verify_root.cpp",
+   "8057e28d062f6da181a148f0e7b5653be73200a2ea8e75fc81b7f6298fad76a9"
+  ],
+  "derived_quantities.py": [
+   "records/14/derived_quantities.py",
+   "3747b6fd81129de00be4a10d597e8eb30c550d270705f682cd99c82c054a2ca5"
+  ],
+  "engineered-front.md": [
+   "records/14/engineered-front.md",
+   "3a41cbec95c87ee88f8a5f51bc2b1f1434ade9f0c584749f4ab042530ee36c90"
+  ],
+  "figures/original.pdf": [
+   "records/14/figures/original.pdf",
+   "6af2e88a6cceeb488a2dccb7ebd305d0b45f2ae356a9dc7ff7a45230c1ad08e9"
+  ],
+  "figures/spectra.pdf": [
+   "records/14/figures/spectra.pdf",
+   "58501817173e283c58fb5345c5a239a58f83c6ab38d81e527f5a7da84a6628c6"
+  ],
+  "horizon-boundary/continuum.csv": [
+   "records/14/horizon-boundary/continuum.csv",
+   "db29dc6fb8a23ec56771bd5fee2a8633b8b155af832249a8b99fc47ae39d012a"
+  ],
+  "horizon-boundary/continuum_check.py": [
+   "records/14/horizon-boundary/continuum_check.py",
+   "890d2977df639502029b85237b7bee9127f79bbaa7aaac3c8c349eeda5369985"
+  ],
+  "horizon-boundary/matrix-elements.csv": [
+   "records/14/horizon-boundary/matrix-elements.csv",
+   "e0615d9a2c59e47fd98a89ae0262ce4f297802b6a4662ce34997fd3aa5a0e521"
+  ],
+  "horizon-boundary/strings.py": [
+   "records/14/horizon-boundary/strings.py",
+   "1bd5bf18320c67274dd787bf77ade31b75c115d29aac9f35f90230d5549dde16"
+  ],
+  "horizon-front/D12_h025_full_p25.csv.gz": [
+   "records/14/horizon-front/D12_h025_full_p25.csv.gz",
+   "c0c602d6e2cb50c408c1c1ba44fe6d8f5da57fc68f36144d71732404d2026090"
+  ],
+  "horizon-front/D12_h025_full_p50.csv.gz": [
+   "records/14/horizon-front/D12_h025_full_p50.csv.gz",
+   "47a26a2946c83b9fe01eb2e59e3fe7eb09090be89fb1758c82f93aa4cb425bed"
+  ],
+  "horizon-front/D12_h05_p25.csv.gz": [
+   "records/14/horizon-front/D12_h05_p25.csv.gz",
+   "fa62aa50fcea8733ca7e1611e80c111dfb1e8ac0b2bdb97d0a5a0f409faf6219"
+  ],
+  "horizon-front/D12_h05_p50.csv.gz": [
+   "records/14/horizon-front/D12_h05_p50.csv.gz",
+   "355fe505b03bc5ae1f41745c613eef92b84ee7f298c1be793d2402136d26044d"
+  ],
+  "horizon-front/D12_h1over3_p25.csv.gz": [
+   "records/14/horizon-front/D12_h1over3_p25.csv.gz",
+   "cb6d846ecfdc26165bd718d841db9945fc67a06f7466ae7c71fb3aa2f12ba0a1"
+  ],
+  "horizon-front/D12_h1over3_p50.csv.gz": [
+   "records/14/horizon-front/D12_h1over3_p50.csv.gz",
+   "f732fdbeba4bf866937f78a758a83085d5b59d92e0917f123a6b2d2fc21091f7"
+  ],
+  "horizon-front/D16_h025_p25.csv.gz": [
+   "records/14/horizon-front/D16_h025_p25.csv.gz",
+   "302a4d2f235d431482f5d710de1117a4ac32bd3d76bd22300430510503527814"
+  ],
+  "horizon-front/D16_h025_p50.csv.gz": [
+   "records/14/horizon-front/D16_h025_p50.csv.gz",
+   "3c95e4b897810a03051a070546e1625f803fbec662bb0614d09a926b9f0242e2"
+  ],
+  "horizon-front/D16_h1over3_full_p25.csv.gz": [
+   "records/14/horizon-front/D16_h1over3_full_p25.csv.gz",
+   "a5212820b99afec2b608ee54a9d02f51e945615743c9ec0076ece6a64d5895fd"
+  ],
+  "horizon-front/D16_h1over3_full_p50.csv.gz": [
+   "records/14/horizon-front/D16_h1over3_full_p50.csv.gz",
+   "9a3afd0536f92194ba15a259fc6154ec5b7e710384f6a5846f3a62fb1e80f0ea"
+  ],
+  "horizon-front/D20_h1over3_p25.csv.gz": [
+   "records/14/horizon-front/D20_h1over3_p25.csv.gz",
+   "9c35f423092b084dd786d7db941bcae0b346dfedf651b19f95ff1f7b9c092779"
+  ],
+  "horizon-front/D20_h1over3_p50.csv.gz": [
+   "records/14/horizon-front/D20_h1over3_p50.csv.gz",
+   "7726e4be4af0c1a3429fc50c9257421a0436937d1a6bbd6ea09029134facbad4"
+  ],
+  "horizon-front/D24_h05_p25.csv.gz": [
+   "records/14/horizon-front/D24_h05_p25.csv.gz",
+   "7f10844b000781f4616c5954fe72f128d1d2750f0f49e705ce01f8038f52e1e1"
+  ],
+  "horizon-front/D24_h05_p50.csv.gz": [
+   "records/14/horizon-front/D24_h05_p50.csv.gz",
+   "93365ace507983ae739459f743993688a093acf466932d7f3d13403d3a286712"
+  ],
+  "horizon-front/D8_h025_p25.csv.gz": [
+   "records/14/horizon-front/D8_h025_p25.csv.gz",
+   "c3efeb8d40631f63cee8debc62923c785f6befa1caf2e08f9f6cf37aec8f173a"
+  ],
+  "horizon-front/D8_h025_p50.csv.gz": [
+   "records/14/horizon-front/D8_h025_p50.csv.gz",
+   "41ef263f1ee6b0661020b1dfa5f8582d94a6872076c9841e6c594f6bb9ccf0ff"
+  ],
+  "horizon-front/D8_h05_p25.csv.gz": [
+   "records/14/horizon-front/D8_h05_p25.csv.gz",
+   "f130966d21bd9f026d31a9da0f09e9eb16208f7f00cea29fc35cee92363f7217"
+  ],
+  "horizon-front/D8_h05_p50.csv.gz": [
+   "records/14/horizon-front/D8_h05_p50.csv.gz",
+   "9bc1f08e6f37c149480da7829a9f59bae1aeaff8fbc146a21854a4de68c71243"
+  ],
+  "horizon-front/build.sh": [
+   "records/14/horizon-front/build.sh",
+   "072202f3ed91cedda8fd098618b6cefb3362d0f085f911cf644c15642d50e851"
+  ],
+  "horizon-front/spin.cpp": [
+   "records/14/horizon-front/spin.cpp",
+   "ce01905ed8155ab3dc0a174ab17c365dad98f07ea8267e7ac594afd3990b7d9e"
+  ],
+  "horizon-replicas/README.md": [
+   "records/14/horizon-replicas/README.md",
+   "1a2c536dd81b4db1e351c1fb9b3dab9714839b9b155fd4eed839bd3fbef4ab14"
+  ],
+  "horizon-replicas/certify_window.py": [
+   "records/14/horizon-replicas/certify_window.py",
+   "5665e833b1b99965d9c73a1a07ad08e3adca27ff87f9cb708445f0937c9d333f"
+  ],
+  "horizon-replicas/window_certificate.csv": [
+   "records/14/horizon-replicas/window_certificate.csv",
+   "1b8e1cad009322390f5e096cb3102d60aaebe52e1a6e7014b58911dabdfd1230"
+  ],
+  "horizon-tilt/bell_check.py": [
+   "records/14/horizon-tilt/bell_check.py",
+   "cfc6c52e102f870a0fc58a76353b6143b63977405d4d84808d9c8b3b223b184e"
+  ],
+  "horizon-tilt/certified_bell.csv": [
+   "records/14/horizon-tilt/certified_bell.csv",
+   "89040dcc25128ef15cc2b3a1f89acf2aa620eb1a8ac72a0d8272b56e8598a65a"
+  ],
+  "horizon-witness/dicke_checks.csv": [
+   "records/14/horizon-witness/dicke_checks.csv",
+   "8865f589bb88b3d747da8efd6d5db0e2ee842e82fddea5c331c2bebf8e9f1d4a"
+  ],
+  "horizon-witness/dicke_checks.py": [
+   "records/14/horizon-witness/dicke_checks.py",
+   "9719bf20f8f32653082644a87cd7d734f44041876e59364a7a110ba8aabe6e46"
+  ],
+  "horizon-witness/single-copy-and-sectors.md": [
+   "records/14/horizon-witness/single-copy-and-sectors.md",
+   "178794d8e2498878497592078d2929bf44bf5e85553529f674a9baefe23a2fec"
+  ],
+  "make_figures.py": [
+   "records/14/make_figures.py",
+   "ba5dec8d616493c015d9b38baae703343749ccecfe02a2459e8780fefd2fa372"
+  ],
+  "original-mixing.md": [
+   "records/14/original-mixing.md",
+   "094ce4c2a228a4a034ca8078ab2ed9f5bfe4492aeffb9849240657f57313c302"
+  ],
+  "original_d2_windows.csv": [
+   "records/14/original_d2_windows.csv",
+   "478450c1852a2b368387073477d8c3ccb29482cf71893c78cef43112d5f97cfb"
+  ],
+  "scattering_checks.csv": [
+   "records/14/scattering_checks.csv",
+   "e4b9c646b5661aedf7bd7ca95d6ec02f320ffca0a9ee14b6bb1c8c213c36c357"
+  ],
+  "tower/bare_spectrum.md": [
+   "records/14/tower/bare_spectrum.md",
+   "a2d1a63d1b5fe8c3715f333938c1a6f86a551896d0791c744e44a34d4aaf668a"
+  ],
+  "tower/bare_weight.csv": [
+   "records/14/tower/bare_weight.csv",
+   "2f579cad16cf5dc0860b621fce53b755c3b17838ed03abe3fec149820d14f6ac"
+  ],
+  "tower/tower_mass.py": [
+   "records/14/tower/tower_mass.py",
+   "cf1ed74b153a245e3d5bb789d917f121a400c8aa9549b1f2be6f4d791e643675"
+  ]
+ }
+}

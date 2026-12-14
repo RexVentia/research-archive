@@ -1,0 +1,209 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=21mm,bottom=21mm,left=19.5mm,right=19.5mm,headheight=13pt,headsep=7mm,footskip=9mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\setmathfont{latinmodern-math.otf}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.6pt
+\usepackage{xcolor,graphicx,booktabs,fancyhdr}
+\definecolor{teal}{HTML}{184C52}
+\definecolor{soft}{HTML}{587578}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{soft}半无限铁磁 XXX 链\quad ／\quad 边界淬火与局域对称性恢复}
+\fancyfoot[R]{\small\sffamily\color{soft}原倾角的反转与晚时排序\quad ·\quad 研究进展\qquad\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\newcommand{\pagetitle}[1]{\vspace*{1.5mm}{\sffamily\bfseries\fontsize{19}{25}\selectfont\color{teal}#1\par}\vspace{2.6mm}}
+\newcommand{\sect}[1]{\par\vspace{2mm}{\sffamily\bfseries\color{teal}\fontsize{12.1}{16}\selectfont #1\par}\vspace{0.5mm}}
+\newcommand{\sourceitem}[1]{{\fontsize{8.4}{12}\selectfont #1\par}}
+\sloppy
+\begin{document}
+\fontsize{10.7}{17.3}\selectfont
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{5pt}
+\pagetitle{第 27 格的反转与半无限链的边界束缚态}
+{\small\sffamily 研究札记\quad 2026 年 12 月 1 日\qquad 时间 $\theta=Jt$，场点 $d=0$，熵的单位为 nat。}
+
+半无限铁磁 XXX 链的生成元是 $K=n_0+\sum_{j\ge0}h_j$，$h_j=(I-P_{j,j+1})/2$，$P$ 交换相邻自旋。原稿的两条轨道各从均匀积态 $a_p^{\otimes\infty}$ 出发，$a_p=\sqrt{1-p}\,|0\rangle+\sqrt p\,|1\rangle$，$p_A=1/2$，$p_B=1/4$。沿场轴去相干，记
+\[
+ \Delta(\rho)=S(\operatorname{diag}_z\rho)-S(\rho),\qquad G_d=\Delta(\rho_{A,d})-\Delta(\rho_{B,d}).
+\]
+每格初始的 $G_d=\log 2-h(1/4)>0$，$h$ 是自然对数的二元熵。负号表示初始相干熵较大的 A 已降至 B 之下。
+
+\sect{原来两组倾角的半线证书}
+{\centering\small\setlength{\tabcolsep}{8pt}\begin{tabular}{@{}crlr@{}}\toprule 格点 & 时间 $\theta$ & 控制的量 & 经向上舍入的界 \\ \midrule
+27 & $[132,132.25]$ & 全窗内的最大 $G_{27}$ & $-0.00168$ \\
+27 & $[134.5,135]$ & 全窗内的最大 $G_{27}$ & $-0.00113$ \\
+27 & $135$ & 瞬时 $G_{27}$ & $-0.00781$ \\
+26 & $[127,137]$ & 全窗平均 $G_{26}$ & $-0.00842$ \\
+26 & $[130,140]$ & 全窗平均 $G_{26}$ & $-0.00413$ \\ \bottomrule\end{tabular}\par}
+两个第 27 格负窗中间的符号尚未定出，因而不能据此计作两次反转。记 $\tau_{27}=\inf\{\theta>0:G_{27}(\theta)<0\}$。连续正序的前缀与最早取得严格负号的子格给出
+\[
+\boxed{\;94.0245<\tau_{27}<37907/288\simeq131.62153.\;}
+\]
+{\centering\includegraphics[width=.89\linewidth]{d27.png}\par}
+{\small 图中折线给出每个实时间子格内真实熵差的上界。绿色底纹标出表中的两个负窗。上界经过零点时，真实曲线可以仍然为负。}
+
+第 26 格两窗沿用前次指定的中心 $\lfloor d^{3/2}\rfloor$ 与 $\lfloor d^2/5\rfloor$，窗宽各取中心的 $\pm4\%$ 并向内取整。两种选择在该格都通过，因而该项观测不能区分两种时间尺度。原倾角的任意远处反转及固定格的最终瞬时排序仍待证明。
+
+\clearpage
+\pagetitle{把时间分裂误差缩到足以判定一个格点}
+近似轨迹使用 114 格开链与对称扫过全链的投影门。沿用逐门张量残差、读出误差和半线右端回波界，重算对称门乘积的离散化误差。以下的范数计算舍弃整体相位。令 $v$ 是单步时间，$S(v)$ 是一次对称扫描，$F(v)=S'(v)S(v)^{-1}+iK_N$。
+
+\sect{先合并相消的算符，再估范数}
+将各个投影记作 $P_0=n_0$、$P_j=h_{j-1}$。对一个锚点 $j$ 的两次出现，展开前缀共轭。写 $4P_i=g_i$，以整数 Pauli 词 $X^aZ^b$ 为基，系数按 $8^k k!$ 放大。若 $V_m$ 是已放大的 $m$ 阶系数，下一共轭中的 $r$ 次对易子产生 $\binom{m+r}{r}\operatorname{ad}_{g_i}^r V_m$；共同复相位在同阶完全相同。两次出现相加后的总分母为 $8^{k+1}k!$。先依词逐项求和，再按词支撑的最左格分组。连通性给每组长度至多 $k+2$。各组保磁化，且为厄米或反厄米矩阵。若整数块为 $M$，$\|M\|\le\|M^4\|_\infty^{1/4}$。四次幂全用整数，开根向上。114 格各组的范数之和给出
+\[
+ \|[v^4]F\|<2.464,\quad \|[v^5]F\|<0.046,\quad
+ \|[v^6]F\|<0.520,\quad \|[v^7]F\|<0.014 .
+\]
+远离边界的锚点按平移生成；两端距离不够的锚点分别展开。八阶起沿用正项连通级数上界。单独把每个对易子先取模，会失去上式的大部分抵消。
+
+\sect{低阶误差随真实状态而变}
+以 $f=n_0,b=h_0$ 记 $D=-3(f+b)/2+6fbf$。二次系数是 $\pm i(Q+D)/8$，$Q$ 与 $K_N$ 对易。两格矩阵给出 $D^2=9(n_0+n_1)/8$。故在单步内部，可用
+\[
+ M=\sqrt{\operatorname{Var}_{a_p}(Q)}+\sqrt{9\langle n_0+n_1\rangle/8}
+\]
+界定去掉标量后的 $Q+D$。初态的荷均值与二阶矩分别为 $p(4p-1)/2$、$5p/4-p^2+2p^3$。原有误差界先包住两格占据，$\|i[K_N,n_0+n_1]\|=1/2$ 再覆盖相邻读数间的实时间。整体相位的三次校正仅从 $F$ 的二次项减去标量。三次项仍用 $1/4$ 界定。逐步积分 $\|(S^\dagger e^{-ivK_N})'a_p(\theta)\|$，在同一真实轨道上作望远镜求和。
+
+在 $\theta=135$，A、B 的全态半径分别至少缩小 $0.00699678,0.00675059$，缩至 $0.05265490,0.02642333$ 以下。将有限链保真度球冠传到单格，再加入右端回波。两端与 $G''$ 下界构成二次上包络，每步进一步分 12 个实区间求最大值。第 26 格两窗分别有 217、211 个时间节点。基础张量证据沿用 IEEE binary64 舍入模型，新增系数、球冠与时间包络用整数或有理区间计算。早时段正下界用反向曲率界；补充材料列出各段端点。
+
+\clearpage
+\pagetitle{把熵的定号化成两个低阶可观测量}
+对任一单格态记 $y=\rho_{11}$，$s=(1-2y)^2$，$u=4|\rho_{01}|^2$，于是 $s+u\le1$。从两个本征值直接积分得到
+\[
+ \Delta(s,u)=\frac12\int_0^1\frac1{x^2}\log\frac{1-sx^2}{1-(s+u)x^2}\,dx .
+\]
+端点奇性可积，取连续极限即可包含纯态。令 $W(\lambda)=u_A(1-\lambda s_B)-u_B(1-\lambda s_A)$，$W_0=W(0)$，$W_1=W(1)$。两态对数之差内的分子与分母相减恰为 $x^2 W(x^2)$，所以 $W_0,W_1\le0$ 且至少一个严格即可得 $G<0$。在此区间上还有 $G\le W_0/3+W_1/6$，由 $\log(1+z)\le z$ 及分母至多 1 即得。
+
+\sect{原制备上整段成立的资源排序}
+若两态的 $s<1$，上述端点条件等价于 A 的 $u$ 与 $u/(1-s)$ 都不大于 B 的对应量。这正是单比特的严格非相干操作从 B 转换至 A 的充要条件 [1]。对每个 $d=18,\ldots,24$，遍历 $[133,135]$ 内步长 $1/24$ 的中心并覆盖两侧各 $1/48$，有
+\[
+ u_A-u_B\le-0.02531,\qquad
+ \frac{u_A}{1-s_A}-\frac{u_B}{1-s_B}\le-0.06863.
+\]
+因而在每格、每时刻，每种在严格非相干操作下单调的相干量都满足 $C(A)\le C(B)$。相对熵在此严格反序。各格、各时刻的转换操作可不同。
+
+\sect{一条适合取长窗极限的四副本判据}
+令 $U=W(1/3)$，$V=W(1)$，则 $U,V\le0$ 且至少一项严格，同样保证 $G<0$。证明如下。写 $\lambda=x^2$，$P=(1-s_A\lambda)(1-(s_B+u_B)\lambda)$，$R=(1-s_B\lambda)(1-(s_A+u_A)\lambda)$。有
+\[
+ G=\tfrac12\int_0^1 W(x^2)H(x^2)\,dx,\quad
+ H(\lambda)=\int_0^1\frac{dz}{(1-z)R+zP}.
+\]
+$H$ 正且非减。在混合态中按 $H(x^2)$ 归一化后的 $x^2$ 均值至少为 $1/3$（同向函数的积分不等式），至多为 1。于是线性 $W$ 的加权平均由 $U,V$ 控制。若分子分母在端点同时为零，则 $W_1=0$，此时由 $W(x^2)=(1-x^2)W_0$ 直接定号。其余端点至多有可积的对数奇性。若 $U=0,V<0$ 且 $H$ 为常数会使平均为零；$V<0$ 已要求至少一态有相干，此时 $H$ 严格递增，仍得严格负号。
+
+在任意正的归一化时空窗口上，任选常数 $\beta>0$。若
+\[
+ B_\beta=\overline{U+\beta V}+\sqrt{\overline{(U-\beta V)^2}}<0 ,
+\]
+则窗内至少一处 $G<0$。这是 $2\max(U,\beta V)=U+\beta V+|U-\beta V|$ 与 Cauchy 不等式的推论。因为 $\max(U,\beta V)\ge-\min(1,\beta)$，反序点占该窗权重至少 $-B_\beta/[2\min(1,\beta)]$。$U,V$ 每项对单组制备最多二次，平方后每组至多四份独立副本。原制备第 25 格在整个 $[133,135]$ 上计算得到的矩区间给 $B_{0.9}\le-0.00986$；第 26 格的这项充分检验尚未定号。若无穷多个空间壳层满足严格不等式，即得无界距离反转。若在同一个格点的依次向晚的时间窗中，交换 A、B 后能交替通过，则得无穷次换序。
+\clearpage
+\pagetitle{弱相干极限中，哪一个量决定熵排序}
+相干模方趋于零时，若对角占据也趋近纯态，熵对相干模方的导数可以发散。两条轨道可能在不同速率下靠近这个边界。定义
+\[
+ f(s)=\frac{\operatorname{atanh}\sqrt s}{2\sqrt s}
+   =\frac12\int_0^1\frac{dt}{1-st^2},\qquad L=u f(s).
+\]
+$f(0)=1/2$。若 $0<y<1$，则 $L=|\rho_{01}|^2/\operatorname{LM}(y,1-y)$，其中 $\operatorname{LM}(a,b)=(a-b)/(\log a-\log b)$ 是对数平均；$a=b$ 时取共同值。对角态取 $L=0$，包括两个纯极点。对任意 $u>0$，有一致且可达到的上界
+\[
+ L\le\Delta\le\mathcal R(u)L,\qquad
+ \mathcal R(u)=\frac{(1-2q)h(q)}{q(1-q)\log((1-q)/q)},\qquad q=\frac{1-\sqrt{1-u}}2 .
+\]
+端点取连续值。$\mathcal R$ 从 1 单调增到 $2\log2$，且
+\[
+ \lim_{u\downarrow0}(\mathcal R(u)-1)\log(1/u)=1.
+\]
+故 $\Delta/L\to1$ 对所有允许的占据一致。只观测复相干的时间均值，仍会受到相位抵消的影响。
+
+\sect{为何临近纯态的对角占据也被包括}
+对本征值公式求导得到 $\Delta=\int_s^{s+u}f(w)\,dw$。写 $P=2f$。对积分核应用 Cauchy 不等式，$PP''\ge2(P')^2$。所以 $\log f$ 凸，固定 $v$ 时 $f(s+v)/f(s)$ 随 $s$ 增加。固定 $u$ 的比值 $\Delta/L$ 因而在 $s=1-u$ 取最大，在 $s=0$ 取最小。前者是纯态，直接代入即上式；后者为 $2[\log2-h((1+\sqrt u)/2)]/u$。
+
+同一不等式还表明 $1/P$ 凹。恒等式
+\[
+ g(s)=(1-s)P'(s)/P(s)=\tfrac12\bigl[1+(1/P(s)-1)/s\bigr]
+\]
+表明 $g$ 非增。对 $0\le v<1$，$\log[f(s+(1-s)v)/f(s)]$ 对 $s$ 的导数是 $[g(s+(1-s)v)-g(s)]/(1-s)\le0$。按 $v$ 积分，得到 $\mathcal R(1-s)$ 随 $s$ 非增。最后 $q\sim u/4$、$h(q)=q\log(1/q)+q+O(q^2)$ 给出上面的对数收敛率。
+
+\sect{固定格点的最终符号}
+对某固定 $d$，若晚时 $u_A,u_B\to0$、$L_B>0$ 且 $\limsup L_A/L_B<1$，则该格从某时起严格反序。若比值在两列趋于无穷的时刻分别低于 $1-\delta$ 和高于 $1+\delta$，同一格出现无穷次换序。零相干的时刻可直接用 $\mathcal R(u_A)L_A<L_B$ 或相反方向的严格不等式处理。原均匀制备的这两个带权衰减量还没有晚时比较估计。
+
+\clearpage
+\pagetitle{同一相互作用链上，所有格点可以同步换序}
+以全 $|1\rangle$ 铁磁态为背景，$m$ 个空穴的位置为 $0\le x_1<\cdots<x_m$。设 $g_1=x_1$、$g_j=x_j-x_{j-1}-1$。归一化的边界束缚态可以写作
+\[
+ b_m(x)=N_m\prod_{j=1}^m\left(\frac{2j-1}{2m+1}\right)^{g_j},\quad
+ N_m=\prod_{j=1}^m\sqrt{1-\left(\frac{2j-1}{2m+1}\right)^2},\quad
+ K b_m=E_m b_m,\quad E_m=\frac1{2m+1}.
+\]
+$m=0$ 时取空乘积。每个间隙独立取非负整数，所以归一化为几何级数的积。在位置坐标中，每移动第 $j$ 个空穴一步的振幅比是 $z_j=(2j-1)/(2j+1)$。相邻时，$z_j+z_{j+1}^{-1}=2$ 恰好抵消两条被禁止的跳跃；最左空穴触边时，$-1-1/2+1/(2z_1)=0$ 抵消场势与被禁止的左跳。多重接触的修正逐项相加。体方程的能量 $1+\tfrac12\sum_j(2-z_j-z_j^{-1})$ 按上述递推望远镜相消，化为 $E_m$。
+
+取正实数 $a,b,c$，$a^2+b^2+c^2=1$，制备 $\Psi_\pm=a b_0+b b_1\pm c b_2$。在任何格点，两态沿场方向的占据相同且与时间无关。单格翻转只连接相邻空穴数，两个非零矩阵元为
+\[
+ F_{01}(d)=N_1 3^{-d},\qquad
+ F_{12}(d)=N_1N_2\left[\tfrac{15}{8}(3/5)^d-\tfrac{35}{24}(1/15)^d\right]>0 .
+\]
+第二式对另外一个空穴分别在 $d$ 左、右的配置求和即可。两个频率分别为 $2/3$ 和 $2/15$，故单格非对角元的模方之差为
+\[
+ |C_+|^2-|C_-|^2=4ab^2c F_{01}(d)F_{12}(d)\cos(8\theta/15).
+\]
+固定对角占据时，相干熵严格随模方增加。因此每个 $d\ge0$ 上真实熵差的符号均为 $\operatorname{sgn}\cos(8\theta/15)$，零点 $15\pi/16+15\pi k/8$，$k=0,1,\ldots$。这一对制备在每个固定格点上无穷次换序，也在任意远处换序。
+
+\sect{远端信号与原制备的区别}
+在 $b_2$ 中第 $d$ 格为空穴的概率是 $N_2^2[(25/8)(9/25)^d-(25/16)(1/25)^d]$。所以在 $\Psi_\pm$ 中，总空穴概率 $q_d\asymp(9/25)^d$，且 $|C_\pm|^2/q_d\to b^2$，对时间一致。两态及其中间模方对应的较小本征值都为 $(1-b^2+o(1))q_d$。熵对 $|C|^2$ 的导数因而为 $d\log(25/9)+O(1)$。真实熵差的远端振幅具有 $d\,5^{-d}$ 的量级。两态从一开始就有指数小的空间尾部。在此例每格的 $s$ 对两态相同且恒定；取 $\beta_d=(1-s/3)/(1-s)$，便有 $U=\beta_dV$，四副本检验中的平方余项严格为零。
+
+原来的倾角积态在长度 $N$ 上投到至多两个空穴的概率是 $\sum_{j=0}^2\binom Nj(1-p)^jp^{N-j}\to0$。把束缚态的拍频移回原制备，需要对原制备的局域谱贡献另作估计。
+
+\sect{固定远端倾角与总能量，还能排除这种振荡吗}
+任给有限多个格点与有限多个非零裕量的正、负拍频时刻，可以构造另一对制备，在这些读数上保持全部指定符号，同时各自远端严格等于原来的均匀倾角，总能量也分别恰为 $1/2,1/4$。取 $a=b=1/8,c=\sqrt{62}/8$，两束缚态叠加的能量同为 $103/480<1/4$。把各扇区截到前 $M$ 格再分别归一，能量趋于该值，因为有限空穴数扇区上的 $K$ 有界。留下长的全 $|1\rangle$ 缓冲段，再用 $L$ 条键均匀转过角度 $\vartheta$ 接上 $a_p$，成本 $L[1-\cos(\vartheta/L)]/4$ 趋零。然后在更远的均匀区旋转单个自旋，其两条键的总附加能量可连续取遍 $[0,1]$，恰能补足目标。对所给有限观测区域与时间，由准局域性及截断态的范数收敛，误差可小于所有读数的最小裕量。这个结论的制备依赖所给观测集合。这排除了仅由上述两个宏观量决定的统一稳定时间；每个制备各自的最终排序仍待确定。
+
+\clearpage
+\pagetitle{用集券概率排除整族显式边界束缚态}
+在全 $|1\rangle$ 背景中，以 $\Omega_{p,N}=a_p^{\otimes N}\otimes|1\rangle^{\otimes\infty}$ 逼近原均匀初态。设 $\Pi$ 投到第 5 页的全部 $b_m$ 的闭线性张成，$w_{p,N}=\|\Pi\Omega_{p,N}\|^2$。这里的 $m$ 可以和 $N$ 一起增长。存在与 $p$ 无关的显式多项式量级因子 $C(N)$，使得
+\[
+ w_{1/2,N}\le C(N)e^{-0.00824N},\qquad
+ w_{1/4,N}\le C(N)e^{-0.04651N}.
+\]
+\sect{为什么会出现集齐优惠券的概率}
+令 $r_j=(2j-1)/(2m+1)$，$q=1-p$。因 $b_m\ge0$，$\|b_m\|_1^2=\prod_j(1+r_j)/(1-r_j)=\binom{2m}{m}$。把振幅本身按总和归一，间隙变为独立的几何随机变量。当还差 $k=m-j+1$ 类券时，下一次成功概率 $1-r_j=k/(m+1/2)$。这等同于每次独立抽一张券，各类券的概率均为 $1/(m+1/2)$，其余概率给空券。记 $T_m$ 为集齐全部 $m$ 类所需的次数，则恰有
+\[
+ \langle b_m|\Omega_{p,N}\rangle
+  =p^{(N-m)/2}q^{m/2}\sqrt{\binom{2m}{m}}\;\Pr(T_m\le N),\quad 0\le m\le N .
+\]
+其中 $T_0=0$。对平方振幅的空间分布，间隙成功概率变为 $1-r_j^2$。等价于每轮抽两张、最多记下一种此前未见的券。保留两张的全部新类能更快集齐。因此 $b_m$ 的全部空穴落在前 $N$ 格的概率不超过 $\Pr(T_m\le2N)$。普通集券问题的概率背景见 [5]。
+\sect{指数界及它对真实动力学的含义}
+令总抽数先服从均值为 $2N$ 的泊松分布，再对总数恰为 $2N$ 作条件化。各类券在条件化前的计数独立，故普通集券概率至多为 $C_0(N)\exp[-m e^{-2N/(m+1/2)}]$，其中 $C_0(N)=\tfrac43(4\sqrt{2N}+1)$。这个因子来自泊松众数 $2N$ 的概率下界，取均值两侧两个标准差用 Chebyshev 不等式即得。Cauchy 不等式再给每个扇区的投影权重至多为原制备的二项质量乘上述空间概率。对 $m$ 求和，$C(N)=(N+1)C_0(N)$，可取指数
+\[
+ c(q)=\min_{0\le s\le1}\{D(s\Vert q)+g(s)\},\qquad g(s)=s e^{-2/s},\quad g(0)=0 .
+\]
+$D$ 是伯努利相对熵。凸函数 $g$ 在 $\xi$ 处的切线斜率记作 $a$，则 $c(q)\ge g(\xi)-\xi a-\log(1-q+q e^{-a})$。对 $q=1/2,3/4$ 分别取 $\xi=0.48,0.71$，区间运算得到页首常数。投影与 $K$ 对易，所以在任意时刻、任意格点，删去整族后重新归一化，单格迹距离至多为 $\sqrt{w_{p,N}}$，相干熵变化至多 $2\arcsin\sqrt{w_{p,N}}$。取 $N\to\infty$，每个固定局域时空读数都回到原均匀制备。随 $N$ 一起移动的观测点还须另控制备截断误差。
+
+全 $|0\rangle$ 背景的另一族显式粒子态也可排除。$m\ge2$ 时取间隙因子 $(2j-3)/(2m-1)$，能量为 $1+1/(2m-1)$；它们满足同样的接触条件，端场换成排斥势。舍去第一个非负间隙后，余下平方分布就是上述 $m-1$ 类集券问题。此时二项密度为 $q=p$，指数仍可取 $c(p)$（多一个统一常数因子，因为 $0\le g'\le1$）。对 $p=1/4$ 可取 $0.0000830$。两种逼近分别排除各自这族显式本征态；其余多体谱的局域矩阵元仍待估计。
+
+
+\clearpage
+\pagetitle{边界上的一个动力学恒等式与下一步}
+在 $N$ 格开链中令 $a_{-1}=n_0$，$a_j=h_j$，$0\le j\le N-2$，定义能流算符 $J_N=i\sum_{j=-1}^{N-3}[a_j,a_{j+1}]$。厄米对易子满足
+\[
+ i[K_N,J_N]=n_0(1-n_1)-\tfrac12(h_0+h_{N-2}),\qquad
+ |\langle J_N\rangle|\le 2\langle K_N\rangle .
+\]
+展开时三条相邻投影的交叉项由 Jacobi 恒等式成对抵消。对一对投影 $a,b$，剩余 $-[a+b,[a,b]]=2(aba-bab)$。体内 $h_jh_{j+1}h_j=h_j/4$，体项相消至两端。场键上 $2n_0h_0n_0=n_0(1-n_1)$、$h_0n_0h_0=h_0/2$，得到第一式；第二式逐键用 Cauchy 不等式。原倾角在任一有界时间窗上取半线极限，远端未受场影响的键能趋零（局域性 [3]）。由 $\langle K_N\rangle=p$，对任意 $T>0$、起点 $s\ge0$ 得
+\[
+ \left|\frac1T\int_s^{s+T}\!\bigl(\langle n_0(1-n_1)\rangle_\theta
+               -\tfrac12\langle h_0\rangle_\theta\bigr)d\theta\right|\le\frac{4p}{T}.
+\]
+这个关系把边界单态概率的长窗均值转化为一个可沿场轴直接测量的有向相邻占据。配合原有单键定理，若这些窗口上的有向占据均值趋零，每个固定格点在同窗的平均相干模方也趋零。两组的相对衰减率还须另证。
+
+\sect{下一步具体要估什么}
+若目标是任意远处出现反转，优先估第 3 页的 $U,V$。取壳层 $R\le d<2R$ 和相对宽度固定的时间窗，把 $-\overline{U+V}$ 与 $\sqrt{\overline{(U-V)^2}}$ 在相同正核下比较。若无穷多个壳层获得严格余量，就有无界距离的真实反转。若要逐格断言，则需要每格各自的窗口，或可排除空间异常格点的额外估计。
+
+若目标是固定格点是否最终稳定，第 4 页给出了加权相干模方的比较对象。第 5 页给出持久拍频，第 6 页又排除了这族显式边界模对原制备的贡献。接下来可将估计集中到余下的多体谱，检验其在局域观测量上的权重与两组的相对衰减率。畴壁初态的半经典扩散结果 [4] 可提示时间尺度，其边界条件与初态不同，对本题的带符号不等式仍需单独验证。
+
+\sect{来源与复核}
+\sourceitem{[1] A. Streltsov, S. Rana, P. Boes, J. Eisert. Structure of the Resource Theory of Quantum Coherence. Phys. Rev. Lett. 119, 140402 (2017), 式 (3a,b). DOI 10.1103/PhysRevLett.119.140402.}
+\sourceitem{[2] M. P. Grabowski, P. Mathieu. The structure of conserved charges in open spin chains. J. Phys. A 29, 7635 (1996). DOI 10.1088/0305-4470/29/23/024. 开链守恒荷的背景。}
+\sourceitem{[3] B. Nachtergaele, Y. Ogata, R. Sims. Propagation of correlations in quantum lattice systems. J. Stat. Phys. 124 (2006). arXiv:math-ph/0603064.}
+\sourceitem{[4] G. Misguich, N. Pavloff, V. Pasquier. Domain wall problem in the quantum XXZ chain and semiclassical behavior close to the isotropic point. SciPost Phys. 7, 025 (2019). DOI 10.21468/SciPostPhys.7.2.025.}
+\sourceitem{[5] P. Flajolet, D. Gardy, L. Thimonier. Birthday paradox, coupon collectors, caching algorithms and self-organizing search. Discrete Appl. Math. 39 (1992). DOI 10.1016/0166-218X(92)90177-C.}
+\sourceitem{配套复算包中的 README 给出依赖、输入来源和一键复核命令。该包包含基础轨迹读数和区间脚本；旧证据包另保留了重建轨迹的张量检查点。}
+\end{document}

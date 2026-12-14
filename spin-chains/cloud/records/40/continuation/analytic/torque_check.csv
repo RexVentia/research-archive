@@ -1,0 +1,4 @@
+length,charge,ward_row_residual,max_sampled_row_error,max_current_bound_ratio,max_spectral_bound_ratio
+8,2,3.301e-14,0.8792976,0.2710221,0.2101861
+8,4,1.188e-14,0.8498179,0.3723230,0.3296825
+12,3,1.655e-14,0.8647428,0.2798094,0.2796658

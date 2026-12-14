@@ -1,0 +1,1552 @@
+{
+ "name": "XXX_Sign_Front_Evidence.zip",
+ "public_sha256": "a4c1c94940e989296e19b3bdc8abf97df4c44bb818d0b465aea47adaf6f06d6c",
+ "files": {
+  "README.md": [
+   "records/16/README.md",
+   "c2a9207a717f9823e133b3d69a391722531973e9d7995d832f1dc151161a834f"
+  ],
+  "restore_inputs.py": [
+   "records/16/restore_inputs.py",
+   "0ea7bcaf7843585f61fd0479f4331a6f2ff27e028e7f10d01977dfea711da46f"
+  ],
+  "new-round/check_joint.py": [
+   "records/16/new-round/check_joint.py",
+   "7afa747d05db1378a38fd9cb33b846b734a0e16817f06aa07b99c64837c8ff3f"
+  ],
+  "new-round/criterion/average.md": [
+   "records/16/new-round/criterion/average.md",
+   "50bb54272e871d73a4f07a4db3e63ef7a1c02ce63cf5649c50561ec59f2494dd"
+  ],
+  "new-round/criterion/bell_window.csv": [
+   "records/16/new-round/criterion/bell_window.csv",
+   "7d020b63dd9d27a3c5cbdb7b14ac8c41208411091a8c77ac450b0a93feb7338d"
+  ],
+  "new-round/criterion/bell_window.py": [
+   "records/16/new-round/criterion/bell_window.py",
+   "2a6cecd0239a65e2322f7e9a5b2d860ef1322983ddca8f89d45567c84340e064"
+  ],
+  "new-round/criterion/budget.md": [
+   "records/16/new-round/criterion/budget.md",
+   "41445e2b1c4e10ccfea417870669d43eb7d6998048a528cb92494b0d6692aa80"
+  ],
+  "new-round/criterion/charge-sector-obstruction.md": [
+   "records/16/new-round/criterion/charge-sector-obstruction.md",
+   "b89f710d11b7c744644fcb1f0669280ab75e0082fe3ce84969fa4705251b9eba"
+  ],
+  "new-round/crossing_times.csv": [
+   "records/16/new-round/crossing_times.csv",
+   "f15ad2ce3ed4ad17f9088f7e5899f85cb663fd776c89f173c3eaf0a94fa0cd83"
+  ],
+  "new-round/distance/budget.csv": [
+   "records/16/new-round/distance/budget.csv",
+   "a5c1af870bc8bec7e7f8b32c142eac0400f11bd43a50cbd16777ea98f48f202d"
+  ],
+  "new-round/distance/check_budget.py": [
+   "records/16/new-round/distance/check_budget.py",
+   "201fc86c44d447e96f36c1b2cb6fc8b107e13a06d6d1e3d0b4b42313263b6474"
+  ],
+  "new-round/distance/distance-audit.md": [
+   "records/16/new-round/distance/distance-audit.md",
+   "cd35cd56275220a6b7053893532dfb44adc16f65e7c00e6c49d1aea6f9a379ab"
+  ],
+  "new-round/distance/verify_lipschitz.py": [
+   "records/16/new-round/distance/verify_lipschitz.py",
+   "e7679730619381ce2ab7bdffe7686ba8f29aa6c146b099789633257ce8c88415"
+  ],
+  "new-round/entropy/README.md": [
+   "records/16/new-round/entropy/README.md",
+   "a816242da8caaee200a7cdef2d3216eee7200ed6f4ec59712507574cfcfaf2ec"
+  ],
+  "new-round/entropy/certify_fan.py": [
+   "records/16/new-round/entropy/certify_fan.py",
+   "6d0010fe478d8af8e908bcb0bd7beb809745b24b95374a6c4d287ed5bfabbf56"
+  ],
+  "new-round/entropy/certify_ray_mean.py": [
+   "records/16/new-round/entropy/certify_ray_mean.py",
+   "8fb8a8feb96f56cb4ce987b521857ec10b16d7091a925d02e90d59dc9651bfc2"
+  ],
+  "new-round/entropy/check_outer.py": [
+   "records/16/new-round/entropy/check_outer.py",
+   "36416e486b77ae97e09cc50871266aa3ab88637a6489a429593a9b6c441652dd"
+  ],
+  "new-round/entropy/curvature.py": [
+   "records/16/new-round/entropy/curvature.py",
+   "b572d3f7bc731da8a5b31571c1f0cfc29b7bf906253ffd02753a56f75b286e7b"
+  ],
+  "new-round/entropy/energy_moments.py": [
+   "records/16/new-round/entropy/energy_moments.py",
+   "3b837bb674dcdeb2fe11b5bc2d9ceb76b84953c900fbf8c80db251e76ee43966"
+  ],
+  "new-round/entropy/fan_cells.csv": [
+   "records/16/new-round/entropy/fan_cells.csv",
+   "1baa862f6eae111cb83f1a892532fac8e82114cf33dcc29f059e209d47b2dcb6"
+  ],
+  "new-round/entropy/fan_summary.csv": [
+   "records/16/new-round/entropy/fan_summary.csv",
+   "9b08a4938b625a9fa2052394d0a55478a47649103ff47bd65c7ae64e99c69cc0"
+  ],
+  "new-round/entropy/fast_entropy.py": [
+   "records/16/new-round/entropy/fast_entropy.py",
+   "e45b41b58c89b5c5f582c002e58b67ce7204ab884b2ea03b0ce2f3bc8733fdc6"
+  ],
+  "new-round/entropy/interface_cells.csv": [
+   "records/16/new-round/entropy/interface_cells.csv",
+   "a60b514cfa4b89292299cdc0804526efa5f33e04188cbb83df8c1f2a5c917eee"
+  ],
+  "new-round/entropy/interface_summary.csv": [
+   "records/16/new-round/entropy/interface_summary.csv",
+   "869ac44603dfb38b7162518adfd79878e6993028d759852f155b9417450587d4"
+  ],
+  "new-round/entropy/moments_2.csv": [
+   "records/16/new-round/entropy/moments_2.csv",
+   "a9a757c21e1262c24b88bb9017b9386017e4c1c26c3ffed943287716552aa03b"
+  ],
+  "new-round/entropy/moments_4.csv": [
+   "records/16/new-round/entropy/moments_4.csv",
+   "f9d40bb9f1ed06e0343e5894059ebd7e236c834ea564c659a8bc3a269b2f9f66"
+  ],
+  "new-round/entropy/outer_2.csv": [
+   "records/16/new-round/entropy/outer_2.csv",
+   "a3956596d6d7667cc0f75c381df82f03ba4737335f1e542f911f7643f7e09282"
+  ],
+  "new-round/entropy/outer_4.csv": [
+   "records/16/new-round/entropy/outer_4.csv",
+   "1eabe09afbe8410f926264c96f0a718bb62b7fe99f5d4238b2003ea3008356b4"
+  ],
+  "new-round/entropy/outer_positive.csv": [
+   "records/16/new-round/entropy/outer_positive.csv",
+   "d1db027bfad3ef2367bcda8d0d13938ed82875a0993766a2ec1f54b3df626137"
+  ],
+  "new-round/entropy/outer_samples.py": [
+   "records/16/new-round/entropy/outer_samples.py",
+   "f9595ee86c8a3f6b6986265f2243510444846f24bac35c7622a4d264444ecbd5"
+  ],
+  "new-round/entropy/outer_verify.py": [
+   "records/16/new-round/entropy/outer_verify.py",
+   "e361d354851c1820884937782d99b9564d67cca29896e048716bc35d3dfa2d8e"
+  ],
+  "new-round/entropy/randomized-estimator.md": [
+   "records/16/new-round/entropy/randomized-estimator.md",
+   "5a841ebfc42c40c5e9929bdfe967e9a44e60bdf8528439630e5b54606140bf51"
+  ],
+  "new-round/entropy/ray_means.csv": [
+   "records/16/new-round/entropy/ray_means.csv",
+   "96e79d7fb96f993b72c4598a3127ee6b1b66d85c3f6b9ac9e369c0486f9d3c08"
+  ],
+  "new-round/entropy/recross.csv": [
+   "records/16/new-round/entropy/recross.csv",
+   "a2740b7cd500f33c8e829348482cb07a749993001e013c11565dfa8609b51b6a"
+  ],
+  "new-round/entropy/recross.py": [
+   "records/16/new-round/entropy/recross.py",
+   "64368ba13da7142912a279f0595c880f3f8ae0aac2bc9815de9ae8455c04c6f7"
+  ],
+  "new-round/entropy/refined_2.csv": [
+   "records/16/new-round/entropy/refined_2.csv",
+   "0308743e026a1ff91ee7dad121d09205d1948bf75f0ef018b4ab68b3eb43ee16"
+  ],
+  "new-round/entropy/refined_4.csv": [
+   "records/16/new-round/entropy/refined_4.csv",
+   "181001a63764162ccc9af0f28d3793cf17a456480d488f35284fdc75e164f858"
+  ],
+  "new-round/entropy/refined_cells.csv": [
+   "records/16/new-round/entropy/refined_cells.csv",
+   "d4f928ec027894d3c9d04e62a62c4fcdc18aa361ff34a8a9a0a8ecfb4d06f8a4"
+  ],
+  "new-round/entropy/refined_samples.py": [
+   "records/16/new-round/entropy/refined_samples.py",
+   "20e745d3d0dca926be7476c97fae4ffbe5b81fece47d6f998e5eb81761cc1e40"
+  ],
+  "new-round/entropy/refined_summary.csv": [
+   "records/16/new-round/entropy/refined_summary.csv",
+   "fcb96b33b3a020e56285376f47789d02072ead0f4827cefcae3c4fc37b65da46"
+  ],
+  "new-round/entropy/refined_verify.py": [
+   "records/16/new-round/entropy/refined_verify.py",
+   "36ebc64da0f5ccc56d37d513e053008157a980b6df18eaff1663d8a6a4beb73a"
+  ],
+  "new-round/entropy/root_cells.csv": [
+   "records/16/new-round/entropy/root_cells.csv",
+   "9c5b3843099de38de98f33b980be62ae1fc4ac5ac11a904abd415368f3c79c3f"
+  ],
+  "new-round/entropy/root_locations.csv": [
+   "records/16/new-round/entropy/root_locations.csv",
+   "893ed2bf0b2432ab36c1877ccd76e8e66a3f2f1b973c9839459613a5ba984ffd"
+  ],
+  "new-round/entropy/root_locations.py": [
+   "records/16/new-round/entropy/root_locations.py",
+   "f24d9e8d8cc5301c42bfd6f8b333b7c452698fbebc770ccf7c125d2417b39bb2"
+  ],
+  "new-round/entropy/root_nodes_2.csv": [
+   "records/16/new-round/entropy/root_nodes_2.csv",
+   "7c0923ab175c9de101b53839ad43fc7b46467e1503d5ce92a8de83e6e7b57486"
+  ],
+  "new-round/entropy/root_nodes_4.csv": [
+   "records/16/new-round/entropy/root_nodes_4.csv",
+   "73583b144b90081e31a98580236e63765cdf74b734f265321b4454dd4b2e15d9"
+  ],
+  "new-round/entropy/root_samples.py": [
+   "records/16/new-round/entropy/root_samples.py",
+   "b1193ee7aba4e8f697aa3c1345727f7ddf14e4b7fd2331dd010860656e1e301e"
+  ],
+  "new-round/entropy/split_kernel.py": [
+   "records/12/challenge-ray/split_kernel.py",
+   "1e4fc28b0f2b7ef6e379f585da69da8a426b5115a7f7edec758f09e8a6a310b5"
+  ],
+  "new-round/entropy/unique_roots.py": [
+   "records/16/new-round/entropy/unique_roots.py",
+   "c0dc1cc3ff327aeeec923300c333c32d66409095b150e1ef3d39144f1a448778"
+  ],
+  "new-round/entropy/xxx_certificate.py": [
+   "records/08/field/xxx_certificate.py",
+   "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+  ],
+  "new-round/far/README.md": [
+   "records/16/new-round/far/README.md",
+   "5f3d95c259cf60a0129289327b037b7229704aa1516be29889a8cbbf07dc23c7"
+  ],
+  "new-round/far/certified_environment.csv": [
+   "records/16/new-round/far/certified_environment.csv",
+   "d427d061cb3a3f061e4757916c11934b5ca757997af208e3ef0d84c271ffd927"
+  ],
+  "new-round/far/certified_visibility.py": [
+   "records/16/new-round/far/certified_visibility.py",
+   "4b75e52e2219f47e06ad9d0c0a4024108b07e059c47f777df4a6bf3980fcce92"
+  ],
+  "new-round/far/corner_heldout.csv": [
+   "records/16/new-round/far/corner_heldout.csv",
+   "c6c4b95b220380091adb6a4040f1c143b6b36a0bfdf2e126ab4c51e6dc888b8e"
+  ],
+  "new-round/far/corner_prediction.py": [
+   "records/16/new-round/far/corner_prediction.py",
+   "13626586d799923af1f9ae503e47a51b7581fe11d270173bd01d1dc7ef3e3dfd"
+  ],
+  "new-round/far/first_peak_belt.csv": [
+   "records/16/new-round/far/first_peak_belt.csv",
+   "27cbad35b5273294e08cc1844d704ce7210b6ee9147ef38342141b31012c0599"
+  ],
+  "new-round/far/holdout.csv": [
+   "records/16/new-round/far/holdout.csv",
+   "c2449b8d466f0a2cdf61df4a2d7a3a0d5dd5689ba425101efb4680c73d01ebdb"
+  ],
+  "new-round/far/quantum_rays.csv.gz": [
+   "records/16/new-round/far/quantum_rays.csv.gz",
+   "977c18e6ec761f14bd5e73da7fe7ddac23f8d2ba067d51aa78c0385484f09f83"
+  ],
+  "new-round/far/visibility.py": [
+   "records/16/new-round/far/visibility.py",
+   "5e54d3cf2034662e20ad0686eb4349171fd479a8fbebc4d4f54872c9bcc2f67d"
+  ],
+  "new-round/final_grid.py": [
+   "records/16/new-round/final_grid.py",
+   "67ea8f9edcf5e41fbe121df45e6c0c551a0e22ca3e5c4eec25816d776d6d9f67"
+  ],
+  "new-round/front-tail.md": [
+   "records/16/new-round/front-tail.md",
+   "b13fe923addbf581da03bb183082841a631a5c5fe91a9506bbfd971ba247d1c4"
+  ],
+  "new-round/frontier.py": [
+   "records/16/new-round/frontier.py",
+   "5f50ea106df0ceb0d98305a5a40b2824afab1c0d79b160053a9f4af1645ef616"
+  ],
+  "new-round/grid-to-1000.csv": [
+   "records/16/new-round/grid-to-1000.csv",
+   "3cda2d919d6ee569745a3f3a87359d4a0b27f5862268bee7fc82ca563598d0ed"
+  ],
+  "new-round/joint-check.csv": [
+   "records/16/new-round/joint-check.csv",
+   "cacf8212c6e025f6088a710030618e5559a68ac93508c8d0dca537253d0769cd"
+  ],
+  "new-round/late/boundary-observability.md": [
+   "records/16/new-round/late/boundary-observability.md",
+   "ed850f764344c042859d1161a7eb317740bc4378910c647c75c3fe74584c3b4d"
+  ],
+  "new-round/late/boundary-power.md": [
+   "records/16/new-round/late/boundary-power.md",
+   "6d22ed734f620e577a627d86ec37e171a9ec4df5190c1eeeea2dcb45c638e678"
+  ],
+  "new-round/late/check_fold.py": [
+   "records/16/new-round/late/check_fold.py",
+   "4053e43bc933236481bd0a19bc8b47bb4d557e735505a0939931f6d3d1d608be"
+  ],
+  "new-round/late/fixed-site-windows.csv": [
+   "records/16/new-round/late/fixed-site-windows.csv",
+   "a14c97ee807a91882514257c056c7f2df1fae2e0fdfb527b5123b01b465afc6b"
+  ],
+  "new-round/late/folding.md": [
+   "records/16/new-round/late/folding.md",
+   "9dcb512c2555c1311e0a4b6cd2ec01d1b8b338218892efb21c2dc1e7f27e97fb"
+  ],
+  "new-round/late/frequency-holdout.csv": [
+   "records/16/new-round/late/frequency-holdout.csv",
+   "bd19e216cd320e270b2504b3b0310beb95f7edf5d4573033dee1f9c4bf22acf3"
+  ],
+  "new-round/late/frequency_probe.py": [
+   "records/16/new-round/late/frequency_probe.py",
+   "dff5b9fb453db3bdc849d49524f1a2efda6eeaaf0482081b986f2e10bdd93296"
+  ],
+  "new-round/late/window_check.py": [
+   "records/16/new-round/late/window_check.py",
+   "e1cdbaf67692b7445e33563672da936433edfae77be2954b9a205e9e4ddf5b7a"
+  ],
+  "new-round/outermost.csv": [
+   "records/16/new-round/outermost.csv",
+   "1f8352de2980bf711df4db26f8f370e7e43312510c036e59adf40e99bff7faf9"
+  ],
+  "new-round/pade/README.md": [
+   "records/16/new-round/pade/README.md",
+   "0243fded49c47d2e76d8576d8b9e5d8def6d12a7d2210c71d789088fcb6668eb"
+  ],
+  "new-round/pade/check_step.py": [
+   "records/16/new-round/pade/check_step.py",
+   "7fce19e699a43a9af5f7b8d95c1b9b3540f30a7f32c7eb8d24b46a421e9a513e"
+  ],
+  "new-round/pade/pade_check.csv": [
+   "records/16/new-round/pade/pade_check.csv",
+   "aafd2672f4ab3d862d3eeccfce400d38ac71a5b01032044452f780b7e00c72c2"
+  ],
+  "new-round/purity/collision.md": [
+   "records/16/new-round/purity/collision.md",
+   "4759c836bf9f5254116d0f6103c5d9ca26cbb5658bb6074b25f97258d383982d"
+  ],
+  "new-round/purity/collision_tail.csv": [
+   "records/16/new-round/purity/collision_tail.csv",
+   "1eab52ae945459b8be74d170a155974d4dbd95790597382527be0050e12c1f0c"
+  ],
+  "new-round/purity/mixedness_coefficients.csv": [
+   "records/16/new-round/purity/mixedness_coefficients.csv",
+   "7c0db14d9e2444ecc1c74d8c622b66bd82b3241e04c3182ff9c1d82c66f05ded"
+  ],
+  "new-round/purity/verify_mixedness.py": [
+   "records/16/new-round/purity/verify_mixedness.py",
+   "85baa4f56b023b03e4f9652704a8b4c5af8b1c5886365f2a53e6b912cd1fd3fd"
+  ],
+  "new-round/purity/verify_tail.py": [
+   "records/16/new-round/purity/verify_tail.py",
+   "827c7815e1ec1c4ce2a189fd6f90b032002a0e1da5874b7e9d601fbb8d06181c"
+  ],
+  "new-round/report/XXX_Sign_Front.tex": [
+   "records/16/new-round/report/XXX_Sign_Front.tex",
+   "3ce77f43add301bede4bf371973fa5cdd59f966ea98de1ac3034348373f0fce8"
+  ],
+  "new-round/report/figures.py": [
+   "records/16/new-round/report/figures.py",
+   "4c3333cd29e497a0f211ae27e6f75d57caeb2ff4eeb3a57ec489e08a7ad81d91"
+  ],
+  "new-round/report/grid.pdf": [
+   "records/16/new-round/report/grid.pdf",
+   "9410ada6f9d1830b2fa55ecaf1d3d9ed19d4a49a767d4cf2cab6a4bd731a8c34"
+  ],
+  "new-round/report/signs.pdf": [
+   "records/16/new-round/report/signs.pdf",
+   "9558dedf40eb220f29c561b6cf20a7afd4c0da8ab9a822d8ff20e71a4898a550"
+  ],
+  "new-round/root_times.py": [
+   "records/16/new-round/root_times.py",
+   "46fb73a15df5a3c039e71346473581ad969ee2acb18566df04a7150a5843912d"
+  ],
+  "previous-files/Boundary_Quench_Evidence.zip": {
+   "Boundary_Quench_Progress.tex": [
+    "records/12/Boundary_Quench_Progress.tex",
+    "94418ce65346b36c260023df1e78a6cb84d14c524433d995ea5640b93d7c60d5"
+   ],
+   "README.md": [
+    "records/12/README.md",
+    "ade59b065eff013451ddc663750a18a0fe3fa8e4995cc25d13554675b145cf6b"
+   ],
+   "challenge-audit/all-rays-proof.md": [
+    "records/12/challenge-audit/all-rays-proof.md",
+    "38c737f215ba9befd0880f8f325e6ed49b9306b480ee3be7cc3a9bc069111acf"
+   ],
+   "challenge-audit/extended-disturbance.md": [
+    "records/12/challenge-audit/extended-disturbance.md",
+    "cbcbed8b0c758e7982447e351e5036d42e02d102ef2b361259d13341ce69a274"
+   ],
+   "challenge-audit/fisher-and-obstruction.md": [
+    "records/12/challenge-audit/fisher-and-obstruction.md",
+    "a78816a3f59a155eb49b71bcf0108a0f99abf90e657c06a8fab4b72f1d82b128"
+   ],
+   "challenge-audit/moment-proof.md": [
+    "records/10/moment/moment-proof.md",
+    "5ad77a72342a789b59fcdffdf44725383499d61d112a957982098fd639b7f28e"
+   ],
+   "challenge-audit/results-checklist.md": [
+    "records/12/challenge-audit/results-checklist.md",
+    "3c106acb935c2e6ba5016d2a9d9f82b229fc07bd086010596da1987fec984f8e"
+   ],
+   "challenge-audit/spectral-filter-sharp.md": [
+    "records/12/challenge-audit/spectral-filter-sharp.md",
+    "07baa4bbfa5c3ef43962edb1f03fe02ec35a3bd85b405ae7ef86dd9ec6bb59b0"
+   ],
+   "challenge-bridge/bridge.md": [
+    "records/12/challenge-bridge/bridge.md",
+    "3144ec90a593922268afb2db3838d6e245b855aa8151deaca12d98c7d861d6b0"
+   ],
+   "challenge-bridge/certified_contrast_d4.csv": [
+    "records/12/challenge-bridge/certified_contrast_d4.csv",
+    "6257c1fd005af093de2c7b5d4f32532a4d91bd47821ca31a503df9a6a2aa5be5"
+   ],
+   "challenge-bridge/certified_contrast_d6.csv": [
+    "records/12/challenge-bridge/certified_contrast_d6.csv",
+    "550404c25b33bd45529e6d1dc376902d0487d6ff5bedce5d0785ed52b41098f3"
+   ],
+   "challenge-bridge/certified_contrast_d6_short.csv": [
+    "records/12/challenge-bridge/certified_contrast_d6.csv",
+    "550404c25b33bd45529e6d1dc376902d0487d6ff5bedce5d0785ed52b41098f3"
+   ],
+   "challenge-bridge/certify_scaled_window.py": [
+    "records/12/challenge-bridge/certify_scaled_window.py",
+    "daf786a5908865d422c0371765d3afe068768f565378a552e214c534efd3151e"
+   ],
+   "challenge-bridge/certify_time_window.py": [
+    "records/12/challenge-bridge/certify_time_window.py",
+    "b3402006359b7925bd2bb70be618866aa73fd3f0058107b5c34738ef49f9b7be"
+   ],
+   "challenge-bridge/certify_witness.py": [
+    "records/12/challenge-bridge/certify_witness.py",
+    "9de7fafa1329add2c8ffd8a1bf5bf955bc8f15c96394a23c4c36aeff7973b052"
+   ],
+   "challenge-bridge/coherence_window.csv": [
+    "records/12/challenge-bridge/coherence_window.csv",
+    "d70f57cb2b0f5aa967b24fc6e1e376d7a83a29360b90e3f9fe95fd314404d886"
+   ],
+   "challenge-bridge/coherence_window.py": [
+    "records/12/challenge-bridge/coherence_window.py",
+    "cf6a7b7fd1da70aa041e92a62dfa7e0d68d279c2ec529d2ed63e04a5ae2d9d58"
+   ],
+   "challenge-bridge/kernels/sharp_kernel.py": [
+    "records/08/field/sharp_kernel.py",
+    "87fc9a11edb5d1bf525f4869db63b998bfaa33499de504e6ac7d0352ed29b61a"
+   ],
+   "challenge-bridge/kernels/xxx_certificate.py": [
+    "records/08/field/xxx_certificate.py",
+    "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+   ],
+   "challenge-bridge/scaled_window_samples_d6.csv": [
+    "records/12/challenge-bridge/scaled_window_samples_d6.csv",
+    "67aeda672c8d068511869ea173cdd0457161f497274df2d61ae5c21308c2a0a8"
+   ],
+   "challenge-bridge/window_samples.csv.gz": [
+    "records/12/challenge-bridge/window_samples.csv.gz",
+    "9231ebc1810e2fc1c36a87628121d91eb011f8c2f3cd3d62d15412c144bbf6b5"
+   ],
+   "challenge-distance/README.md": [
+    "records/12/challenge-distance/README.md",
+    "83c2476e32a381971fac44c7d324cff5c075741b77c04841837113fecc4ccacc"
+   ],
+   "challenge-distance/adaptive.cpp": [
+    "records/12/challenge-distance/adaptive.cpp",
+    "300fd82743a4d7dd92754b56ef1941817d2173f0e3b43953d6ef6775e39dbf1d"
+   ],
+   "challenge-distance/check_results.py": [
+    "records/12/challenge-distance/check_results.py",
+    "66ea150225296c2a4a224fc6dd36bc899505e0feab69882ec671112816b29685"
+   ],
+   "challenge-distance/new_distances.csv": [
+    "records/12/challenge-distance/new_distances.csv",
+    "f344b8cebaecd3d4e00b7b6f6b8b830c5279e725646b2756ca53959b3b147315"
+   ],
+   "challenge-distance/replay/README.md": [
+    "records/12/challenge-distance/replay/README.md",
+    "f63773351c1dbd283f35f83dfef21f5cbd506fe0507d8f9122b99f200b8d3d29"
+   ],
+   "challenge-distance/replay/build.txt": [
+    "records/12/challenge-distance/replay/build.txt",
+    "3663bbb688abdcc9a28916680c362c2a2938f8a1161ecaef9955e23bdb9062ce"
+   ],
+   "challenge-distance/replay/new_distances.csv": [
+    "records/12/challenge-distance/new_distances.csv",
+    "f344b8cebaecd3d4e00b7b6f6b8b830c5279e725646b2756ca53959b3b147315"
+   ],
+   "challenge-distance/replay/replay_report.json": [
+    "records/12/challenge-distance/replay/replay_report.json",
+    "ba9515e84ab57f3185487afac1da4a570c8a0a0d34a7bce302dbb6c1895215fc"
+   ],
+   "challenge-distance/replay/time_p2.json": [
+    "records/12/challenge-distance/replay/time_p2.json",
+    "72a3ae142bafd49d124ae8b9b55e9835b1a3bf06823ff55a071898c11e3c6c56"
+   ],
+   "challenge-distance/replay/time_p4.json": [
+    "records/12/challenge-distance/replay/time_p4.json",
+    "759a983c4281265c07e9851630b48e4b1ed5a6c58f3f0c3d6702d3e7e4be9332"
+   ],
+   "challenge-distance/replay/time_run.py": [
+    "records/12/challenge-distance/replay/time_run.py",
+    "6278e2532308eb770cdce1b2cd602c06e68955aa9761e033d8fcc6f72096e139"
+   ],
+   "challenge-distance/replay/train_p2.csv": [
+    "records/12/challenge-distance/replay/train_p2.csv",
+    "e5dd983f5ebbe482a435d6c9114c8291932679c76cc4e989113407e059365d9b"
+   ],
+   "challenge-distance/replay/train_p4.csv": [
+    "records/12/challenge-distance/replay/train_p4.csv",
+    "42da07d531d528beda916f969e8f48aae84132d05d3a1406d90fd75e70bced5a"
+   ],
+   "challenge-distance/replay/verify_replay.py": [
+    "records/12/challenge-distance/replay/verify_replay.py",
+    "863bf243478b2343fdd5a378a04a3a43c40690405bbdac6d037e3f0f09d25ce9"
+   ],
+   "challenge-distance/spin_basis_crosscheck.csv": [
+    "records/12/challenge-distance/spin_basis_crosscheck.csv",
+    "a9c730596ce300fa9ba68e59a6faa43af5abee331873b0da4c802707b68f19af"
+   ],
+   "challenge-distance/train_p2.csv": [
+    "records/12/challenge-distance/replay/train_p2.csv",
+    "e5dd983f5ebbe482a435d6c9114c8291932679c76cc4e989113407e059365d9b"
+   ],
+   "challenge-distance/train_p4.csv": [
+    "records/12/challenge-distance/replay/train_p4.csv",
+    "42da07d531d528beda916f969e8f48aae84132d05d3a1406d90fd75e70bced5a"
+   ],
+   "challenge-distance/verify.py": [
+    "records/12/challenge-distance/verify.py",
+    "ec7a9d7974051fe59e6d6e8b9099d404c29be1c8f90ef17235990a81ddacf6b4"
+   ],
+   "challenge-distance/xxx_certificate.py": [
+    "records/08/field/xxx_certificate.py",
+    "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+   ],
+   "challenge-distance-audit/README.md": [
+    "records/12/challenge-distance-audit/README.md",
+    "ba4b12281f37333260c5d3b4441a08edb485c7c0209355cd3b1c1c9213ccaa82"
+   ],
+   "challenge-distance-audit/check_moments.py": [
+    "records/12/challenge-distance-audit/check_moments.py",
+    "58f6088c89fa1ee00063b31b800f57498a724fd7ae457d42bf77df98df319508"
+   ],
+   "challenge-distance-audit/coarse_enclosures.csv": [
+    "records/12/challenge-distance-audit/coarse_enclosures.csv",
+    "85f35ce172ca4ab5ec0925fdc7f24316098121290033066888689591f80bbae1"
+   ],
+   "challenge-distance-audit/universal_lipschitz.py": [
+    "records/12/challenge-distance-audit/universal_lipschitz.py",
+    "6890797badc0c9ba15decf669f444a78d86713b94f021e4e9e02e53cc7941d59"
+   ],
+   "challenge-exact/check_fixed_time.py": [
+    "records/12/challenge-exact/check_fixed_time.py",
+    "6c11fcbc7c1fd687328a8db1aa861ded4e93f71653e19165772b056edcd4e794"
+   ],
+   "challenge-exact/check_precursor.py": [
+    "records/12/challenge-exact/check_precursor.py",
+    "e5e3264fd81399befc94c6f9884ce8581d2c2c72a0ae9e951b983bbb2db382d2"
+   ],
+   "challenge-exact/fixed_time.csv": [
+    "records/12/challenge-exact/fixed_time.csv",
+    "ec7a7bf326270d659c0bd532e09c63993029a1c7d27389d1fa973c16d146a77d"
+   ],
+   "challenge-exact/precursor.csv": [
+    "records/12/challenge-exact/precursor.csv",
+    "4f25924c617e69d132a3637997bc6ac674444418fb7e007d6a0760a215a6b30a"
+   ],
+   "challenge-exact/precursor.md": [
+    "records/12/challenge-exact/precursor.md",
+    "1ba822cecb4e27a27468ccba6970e4dbb519778d820c47b11e5e05ee14170724"
+   ],
+   "challenge-ll/check.py": [
+    "records/12/challenge-ll/check.py",
+    "a474836dcfd08b13605872c413bb8d0e68647765d1260a2d27f80297b5c3aca1"
+   ],
+   "challenge-ll/errors.csv": [
+    "records/12/challenge-ll/errors.csv",
+    "b50b96e1b4bf857a1a5539653f77bba291b2e3304484b1469e622988df2184f6"
+   ],
+   "challenge-ll/pinned-corner.md": [
+    "records/12/challenge-ll/pinned-corner.md",
+    "6f7f9ccfd3eb4b4211518be023a9a11a80be212416fba19ed0c5b5b6b40381d0"
+   ],
+   "challenge-ll/ray.csv": [
+    "records/12/challenge-ll/ray.csv",
+    "45a5769c22092137368055f3b0e391760f68d983460b019f0c7b055802adca6c"
+   ],
+   "challenge-ll/ray_points.csv": [
+    "records/12/challenge-ll/ray_points.csv",
+    "add70cd88b4b4d2678a778fc6878082a7bfbc19dfbd48558c9f479b214be8e68"
+   ],
+   "challenge-ll/runs.csv": [
+    "records/12/challenge-ll/runs.csv",
+    "7257ff7a81e31c080389214de842662ef945b700db8f72f688477e6fff818852"
+   ],
+   "challenge-ll/slices.csv": [
+    "records/12/challenge-ll/slices.csv",
+    "b8cae8bb5b7767f4e5fbf7cd5004ca26665a122aab244a685f5a67a769f01df3"
+   ],
+   "challenge-ray/README.md": [
+    "records/12/challenge-ray/README.md",
+    "e9ea413113fa8d117a7743ef6cb5b956f851db87d8b0995642804869eb11adc6"
+   ],
+   "challenge-ray/analyze.py": [
+    "records/12/challenge-ray/analyze.py",
+    "ca64d809b80cd0fdbec7bb0fced888c38835f64e3e731114159640ea4e976066"
+   ],
+   "challenge-ray/certified_split.csv": [
+    "records/12/challenge-ray/certified_split.csv",
+    "138bb20135c2d79bf807603ef158afeec2c5ad3df73a0f01ff74e074cf9fdaf1"
+   ],
+   "challenge-ray/certify_split.py": [
+    "records/12/challenge-ray/certify_split.py",
+    "9bd95eeadd50a2e5aa59348a33bee45e069858880fc98d47192825e1c2229761"
+   ],
+   "challenge-ray/continuous_witness.csv": [
+    "records/12/challenge-ray/continuous_witness.csv",
+    "dc5667c0288033a2ce04060e2399cba3b6ba38414ec6d4b14cd5bf8e6474614e"
+   ],
+   "challenge-ray/continuous_witness.py": [
+    "records/12/challenge-ray/continuous_witness.py",
+    "4bc876884ba536359f0449107074cfba925fc19c22daf8ebcf942abaa20950e7"
+   ],
+   "challenge-ray/ray_summary.csv": [
+    "records/12/challenge-ray/ray_summary.csv",
+    "07365b44e9aa64b9c8d85134fc4db6034f96aa6da37c5be1192fcc0e53cc34a7"
+   ],
+   "challenge-ray/sampled_widths.csv": [
+    "records/12/challenge-ray/sampled_widths.csv",
+    "2e7d5ceae96440425e1da223101af2333be5bf111c86bf773fdbdec7c290f5b6"
+   ],
+   "challenge-ray/simulate.py": [
+    "records/12/challenge-ray/simulate.py",
+    "bc44498776c1652aac027f471c0d4bd7664e6d635141bc822a873e7b98e4d728"
+   ],
+   "challenge-ray/sites_N62_D8_S8_T48.csv": [
+    "records/12/challenge-ray/sites_N62_D8_S8_T48.csv",
+    "2cfd2d1ff93875157f90585b634104ce10b8c53806b895849ec458b495a5663a"
+   ],
+   "challenge-ray/sites_N70_D12_S16_T48.csv": [
+    "records/12/challenge-ray/sites_N70_D12_S16_T48.csv",
+    "7cd767558eb93998020a56cd372fc77e918fc2f2a262185e89bb2538944572d6"
+   ],
+   "challenge-ray/sites_N82_D14_S16_T64.csv": [
+    "records/12/challenge-ray/sites_N82_D14_S16_T64.csv",
+    "f9bc3d9d2dcfbdeb1b6381c3de2816aec81467a88e7bda42cb3893c6135e8487"
+   ],
+   "challenge-ray/sites_N90_D16_S24_T64.csv": [
+    "records/12/challenge-ray/sites_N90_D16_S24_T64.csv",
+    "112a192b50cfa6b50d3182402d69e405b2abd9a49a58888041c0e6a4245e3410"
+   ],
+   "challenge-ray/split_kernel.py": [
+    "records/12/challenge-ray/split_kernel.py",
+    "1e4fc28b0f2b7ef6e379f585da69da8a426b5115a7f7edec758f09e8a6a310b5"
+   ],
+   "challenge-ray/xxx_certificate.py": [
+    "records/08/field/xxx_certificate.py",
+    "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+   ],
+   "distance_numbers.tex": [
+    "records/12/distance_numbers.tex",
+    "b1ed265a254eeb98f98ccdea6ed99aeb1ee6b2a0dc75da41a1c633f198b90fec"
+   ],
+   "earlier/Fixed_Tilt_XXX_Proofs.zip": {
+    "Fixed_Tilt_XXX.tex": [
+     "records/10/Fixed_Tilt_XXX.tex",
+     "e9f4ac7d753e8685aa9614a7a0740326092d4db8732035d07ee71c33eccbd3d4"
+    ],
+    "README.md": [
+     "records/10/README.md",
+     "c44b7a80cff0443c611b43218d434c0cd40aa6a609fd7ec1f83fc348fa73e4d5"
+    ],
+    "figures/fixed_signs.png": [
+     "records/10/figures/fixed_signs.png",
+     "b2c20ff4a5eb5900e9ec81d74e69843bd62aaa95126617f69308f63476323241"
+    ],
+    "figures/fixed_signs.py": [
+     "records/10/figures/fixed_signs.py",
+     "238019d69536e87cc03d680747b0c78a5f22b472bd9f67cfc8b7481b468887f9"
+    ],
+    "figures/xxx_negative_front.png": [
+     "records/10/figures/xxx_negative_front.png",
+     "e7faf03d45dd9b7e337932fd9d690ac3d4e6a751dc00ff45180e557357db5757"
+    ],
+    "fixed_sites/README.md": [
+     "records/10/fixed_sites/README.md",
+     "ff4c2a6e3a308fbf5496300dde2c86688873bb2059aa045e5ba2a76311bad203"
+    ],
+    "fixed_sites/fixed_site_signs.csv": [
+     "records/10/fixed_sites/fixed_site_signs.csv",
+     "27296c05e6bbf79418b302689fb337ecee1bfb724da2d9107369713b5e190385"
+    ],
+    "fixed_sites/probe.py": [
+     "records/08/field/sharp_probe.py",
+     "8beb78b9e3fc993ea8760a18d1d4451efc137ff0d75683a8757a43e618fa1a4a"
+    ],
+    "fixed_sites/run.py": [
+     "records/10/fixed_sites/run.py",
+     "f622533f06e9a81e8cb9fffc298ddb737af34dd4e78211db0938fd2f98f8bb22"
+    ],
+    "fixed_sites/sharp_kernel.py": [
+     "records/10/fixed_sites/sharp_kernel.py",
+     "8a81efb45e4be1f7ebf914154398cef98783c2ebf283e9114a81b5c2ec5626ca"
+    ],
+    "fixed_sites/verify_signs.py": [
+     "records/10/fixed_sites/verify_signs.py",
+     "fb70da0810c7e010d9da54b48ac3a9590ab702fc02d36dcef0ae736e100f0aa0"
+    ],
+    "fixed_sites/xxx_certificate.py": [
+     "records/08/field/xxx_certificate.py",
+     "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+    ],
+    "moment/check_current.py": [
+     "records/10/moment/check_current.py",
+     "ac2ab2358eda462ba07d961676d1688926c1a5033266366e77a23c3b9155f18d"
+    ],
+    "moment/finite_current_check.csv": [
+     "records/10/moment/finite_current_check.csv",
+     "b4b243c1c15dedcd3c564a76b762f1ccf4d292d2d8f5e69ec06efa62c0178cf4"
+    ],
+    "moment/moment-proof.md": [
+     "records/10/moment/moment-proof.md",
+     "5ad77a72342a789b59fcdffdf44725383499d61d112a957982098fd639b7f28e"
+    ],
+    "moment/nonrevival-proof.md": [
+     "records/10/moment/nonrevival-proof.md",
+     "62c307d4b360e20ddbe6605b0eec67131e1d00c402df85d78cf2d0e6edfce8e1"
+    ],
+    "moment/verify_gap.py": [
+     "records/10/moment/verify_gap.py",
+     "ebfe4f3965fa681fbb03fc019ab48ceb1ea3de4dd5e37d9bbe093863ec07060a"
+    ],
+    "numerics/README.md": [
+     "records/10/numerics/README.md",
+     "df0cdcbb1a504cf70ceefbcd1cebd59df190fd5eeffc7ae7dab6532a23543d6e"
+    ],
+    "numerics/best_gap.csv.gz": [
+     "records/10/numerics/best_gap.csv.gz",
+     "2d606b4d9b42546cb4d3f2e49345357e02eca0b36229786e531e6ba0549cf31b"
+    ],
+    "numerics/best_radius.csv": [
+     "records/10/numerics/best_radius.csv",
+     "270121243f95bb25c1a3d1aad3fbf0b35057a526977990907e8cd91164524263"
+    ],
+    "numerics/numerical_summary.txt": [
+     "records/10/numerics/numerical_summary.txt",
+     "c4673c3037eda4f8c8de0de016d1a82a51aa09a50d81b97043cf342781ba0dba"
+    ],
+    "numerics/profile_report.py": [
+     "records/10/numerics/profile_report.py",
+     "e07c70b2c2b0fece0052d5bdb0cb9046d0f494b9baeedf3dbe2b0f337f39a2c8"
+    ],
+    "numerics/radii_all.csv.gz": [
+     "records/10/numerics/radii_all.csv.gz",
+     "37ca464cb7b659a4e311e25d383fea1487f2db19ea887e1c0f8bcf29305e387d"
+    ],
+    "numerics/ray_samples.csv": [
+     "records/10/numerics/ray_samples.csv",
+     "c8ad4abb8bbc501805d1ba1dc6545208ac2fce0108092a4430d067332ab7d5cb"
+    ],
+    "numerics/space_time_plot.py": [
+     "records/10/numerics/space_time_plot.py",
+     "310196dc425406890d0346a83877df6f8bccb034a07066034872bce4e9db8db5"
+    ],
+    "numerics/spin_sweep.py": [
+     "records/10/numerics/spin_sweep.py",
+     "aa547414bbee40f9e9ce3fa2d55e03c224c7bb9c98ffd8c8b007ac2fdff3570f"
+    ],
+    "numerics/xxx_negative_front.png": [
+     "records/10/figures/xxx_negative_front.png",
+     "e7faf03d45dd9b7e337932fd9d690ac3d4e6a751dc00ff45180e557357db5757"
+    ],
+    "period/field_period.py": [
+     "records/10/period/field_period.py",
+     "943b3e4e607ba01bcbeeb9b4821b2843a7dffef404ccfd783910530f9bb77bf2"
+    ],
+    "period/period_bounds.csv": [
+     "records/10/period/period_bounds.csv",
+     "b531412ea41b492165b366fb711cff0cf95bb28e57aa9239da2397ada6fbfe72"
+    ],
+    "period/sharp_kernel.py": [
+     "records/08/field/sharp_kernel.py",
+     "87fc9a11edb5d1bf525f4869db63b998bfaa33499de504e6ac7d0352ed29b61a"
+    ],
+    "period/xxx_certificate.py": [
+     "records/08/field/xxx_certificate.py",
+     "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+    ],
+    "spectral/check_ssep.py": [
+     "records/10/spectral/check_ssep.py",
+     "4bb00a91d6d06e820d42bda44b993b9624801c38fdf0387fa63983186692c209"
+    ],
+    "spectral/spectral.md": [
+     "records/10/spectral/spectral.md",
+     "bd4abb76bfce8efb862f39630824a5f4ed96167c99d1c2144fd795ee7a9b4573"
+    ],
+    "spectral/ssep.csv": [
+     "records/10/spectral/ssep.csv",
+     "4cbb8541d6948297cfdc41bdbd1c2e3bb8ff2a459788475c67dda9632e00df9d"
+    ],
+    "windows/check_moments.py": [
+     "records/10/windows/check_moments.py",
+     "8b36c7d473aadad9e56566fd8b09f7e1c9116cb7ad179f8150153b6fac69e384"
+    ],
+    "windows/constants.csv": [
+     "records/10/windows/constants.csv",
+     "c17a76e94efe59fd635ae3334f24f2e294bed880e880c1189807e4b71213bb6d"
+    ],
+    "windows/constants.py": [
+     "records/10/windows/constants.py",
+     "899233b01b7d7993bc9d90ce32d6cbb27e292ebbefc0d726fb1326b6c836480b"
+    ],
+    "windows/depletion.csv": [
+     "records/10/windows/depletion.csv",
+     "3a68855478043a70851914cde8b417046fbe178f1fe425f8912a11918bd71122"
+    ],
+    "windows/moment-check.csv": [
+     "records/10/windows/moment-check.csv",
+     "96a949f6e749a6b7daae0633f9870c10ea757a9da4a4770443262e072b867c12"
+    ],
+    "windows/nonlinear-window.md": [
+     "records/10/windows/nonlinear-window.md",
+     "526c23afc04b6c5a07fde64690fe50124da172b2c52049a9b76a160f811397d4"
+    ],
+    "windows/spectator-correlation.md": [
+     "records/10/windows/spectator-correlation.md",
+     "83670d3776c1b5d36897dcd8e300a8350d18ce4677bfa2758c16c96b816b234d"
+    ]
+   },
+   "earlier/JSTAT_supplement.zip": {
+    "README.md": [
+     "records/12/earlier/JSTAT_supplement/README.md",
+     "048e6e26810207e926818c5d09a8ee8b86b411291dccd19ad81dbc347f15d18b"
+    ],
+    "baseline/finite_optimum.py": [
+     "records/12/earlier/JSTAT_supplement/baseline/finite_optimum.py",
+     "5601064c224409070743f41150ed9fab41113e09b537079130a7d810a8a333df"
+    ],
+    "baseline/interacting.py": [
+     "records/12/earlier/JSTAT_supplement/baseline/interacting.py",
+     "6afb08fde22d6e39a777551fdf37be43d7941ba748a8602c53f6035073781793"
+    ],
+    "baseline/optimize_packet.py": [
+     "records/12/earlier/JSTAT_supplement/baseline/optimize_packet.py",
+     "03112ffd96c74bc6d6b50344c013118d46b7c840ca54bc4295ead365d5e9e11e"
+    ],
+    "baseline/quantum_study.py": [
+     "records/12/earlier/JSTAT_supplement/baseline/quantum_study.py",
+     "a3ddac3fecb7d788fe540944e3d3a281829f24b8d44994a847e3de2f5fce7259"
+    ],
+    "baseline/results/entropy_bracket.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/entropy_bracket.csv",
+     "53b4e00bc16f4c5dd054b3e3adb3d8a3f97145d90e3795b4293a1b88cf5329b1"
+    ],
+    "baseline/results/finite_blocks.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/finite_blocks.csv",
+     "1880ab309c3afa0cccf9b05a134e3b5b4a6429c08236662f29469a99e96f113b"
+    ],
+    "baseline/results/finite_optimal_states.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/finite_optimal_states.csv",
+     "935106763107e37d5e2de0aef557de88813e5a3e052c7f78fcf86406e2794d64"
+    ],
+    "baseline/results/finite_optimum.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/finite_optimum.csv",
+     "f118a28ebaecd69ef9886599ca7f120bb34bd8d523ee47393f1dd528bfab0872"
+    ],
+    "baseline/results/optimal.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/optimal.csv",
+     "15b9e26c8a853c0c90fe1b06becb037fb9916e6a137e8d6caefdddb824f3aa20"
+    ],
+    "baseline/results/optimal_finite.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/optimal_finite.csv",
+     "25a5890f53ae440910712050613298cf6397c89f1a14dbc1e499af20e03c22db"
+    ],
+    "baseline/results/optimal_packets.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/optimal_packets.csv",
+     "bcdd89c2b2e3a43dc85abc048a79d77979c85e3fc92a8117dfdbb5002ab37a7f"
+    ],
+    "baseline/results/spectral_check.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/spectral_check.csv",
+     "8a9637df8e52aa2a0c5764fa90dce857ae0f77db843ddcf90d3ddfb1cde48592"
+    ],
+    "baseline/results/thresholds.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/thresholds.csv",
+     "9e89e8e279aa976565fdfb214933ab6ba8dc4c92b1ac8ebdb2c3fd290b388fdb"
+    ],
+    "baseline/results/xxx18.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/xxx18.csv",
+     "a9773fd34fd29f11bece0da4f764904a6b013e0ff430f76d27719538a794d0d0"
+    ],
+    "baseline/results/xxx18_dt1over16.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/xxx18_dt1over16.csv",
+     "3b7e4b64e653c4e739b3135d6382c0ce02e839e916b6ec3020e0739fe3faeb60"
+    ],
+    "baseline/results/xxx18_grid.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/xxx18_grid.csv",
+     "cd5eea184548cef903e11ab3a64e31326c1135694432eba0132bb258198c9c4b"
+    ],
+    "baseline/results/xxx18_grid_dt1over16.csv": [
+     "records/12/earlier/JSTAT_supplement/baseline/results/xxx18_grid_dt1over16.csv",
+     "d697898f717cddc0ee7bcd448530885b03ed53c5b01ba82d6aa2900db539a221"
+    ],
+    "baseline/verify_threshold.py": [
+     "records/12/earlier/JSTAT_supplement/baseline/verify_threshold.py",
+     "cc85f9c2a3eb0838a1222f2d03583f385289c2734e756225ee4d123cb212a641"
+    ],
+    "code/figures.py": [
+     "records/12/earlier/JSTAT_supplement/code/figures.py",
+     "c0707bd7189cec6984f44b4d628e8aa895cc3515d84eacf616e4442bea5ae639"
+    ],
+    "code/global_threshold.py": [
+     "records/12/earlier/JSTAT_supplement/code/global_threshold.py",
+     "e71ed0ff81d21f97e0ed6bd6e4a3aaedce4492889991c3f2ae83fe244c02afa1"
+    ],
+    "code/observable_check.py": [
+     "records/12/earlier/JSTAT_supplement/code/observable_check.py",
+     "f2b36e252ac8f7397cc85cdc1b5e696732e46bd749129867b9ed606d51e30237"
+    ],
+    "code/passage_check.py": [
+     "records/12/earlier/JSTAT_supplement/code/passage_check.py",
+     "c83638563293bd17ef948a513d3396992371264e41fe3639424a49c72e07e576"
+    ],
+    "code/xxx_bulk_certificate.py": [
+     "records/08/field/xxx_bulk_certificate.py",
+     "029a799c580c32a97ddc557a40e35204a5f0bc62d2e0a318521a1feb4b98d153"
+    ],
+    "code/xxx_bulk_crosscheck.py": [
+     "records/12/earlier/JSTAT_supplement/code/xxx_bulk_crosscheck.py",
+     "a3e571a13f260603588703a488ad5ff38d78d64f01ef7e23854f45f09a971e3d"
+    ],
+    "code/xxx_certificate.py": [
+     "records/08/field/xxx_certificate.py",
+     "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+    ],
+    "code/xxx_crosscheck.py": [
+     "records/12/earlier/JSTAT_supplement/code/xxx_crosscheck.py",
+     "c75665a0411c64d513472392be425cae73e131db8cb70851ee8eb395ae2714b5"
+    ],
+    "data/fixed_block_crosscheck.csv": [
+     "records/12/earlier/JSTAT_supplement/data/fixed_block_crosscheck.csv",
+     "59ded256fbd78780e7b8fe776b5ec1b0a44a5d213df7d39ad07a46bebfd14ce7"
+    ],
+    "data/fixed_block_envelope.csv": [
+     "records/12/earlier/JSTAT_supplement/data/fixed_block_envelope.csv",
+     "98b98ce60f3a1c2878182773b801f0672fb7110bc2cc4a3de1b4d9ca1dfde052"
+    ],
+    "data/observable_check.csv": [
+     "records/12/earlier/JSTAT_supplement/data/observable_check.csv",
+     "6d8deac053dcffac130fbfa3ab7b46315f8d2f9c6364ff66e7ed2bcb7add0d2d"
+    ],
+    "data/passage_check.csv": [
+     "records/12/earlier/JSTAT_supplement/data/passage_check.csv",
+     "b2d373b6ff503b94731a4a14705747bd8f240910b39498f2a5492010d9a5a781"
+    ],
+    "data/threshold_certificate.csv": [
+     "records/12/earlier/JSTAT_supplement/data/threshold_certificate.csv",
+     "8682771f8cf48bd671c6e4a93fae3f4f31b1c982e98afcc1f446972408399526"
+    ],
+    "data/xx_bulk_envelope.csv": [
+     "records/12/earlier/JSTAT_supplement/data/xx_bulk_envelope.csv",
+     "d77b00f23c0962c1502c4cd01e478153e7d046d5a3b9ff29c64c67762f834c90"
+    ],
+    "data/xxx_bulk_certificate.csv": [
+     "records/12/earlier/JSTAT_supplement/data/xxx_bulk_certificate.csv",
+     "1b543e0dc35c3c126e2e47f9d6180e3d946bb00446b0a5ce17889a015a5f9d62"
+    ],
+    "data/xxx_bulk_crosscheck.csv": [
+     "records/12/earlier/JSTAT_supplement/data/xxx_bulk_crosscheck.csv",
+     "ff5833f85b6906773d4734bd1d16b6e659a1c57c36699eded0c232cc95aba882"
+    ],
+    "data/xxx_extended_halfline.csv": [
+     "records/12/earlier/JSTAT_supplement/data/xxx_extended_halfline.csv",
+     "36254de3682968daa1f16f67d8ae2298b6bab98e7df8cf9204f237bfc230a13a"
+    ],
+    "data/xxx_extended_halfline_crosscheck.csv": [
+     "records/12/earlier/JSTAT_supplement/data/xxx_extended_halfline_crosscheck.csv",
+     "91b0bab9fe26c702caa78ae702e770f4321750c374cc0dbef8a3a17a9da0348a"
+    ],
+    "data/xxx_halfline_certificate.csv": [
+     "records/12/earlier/JSTAT_supplement/data/xxx_halfline_certificate.csv",
+     "561b2d62b09fba82c7aad7ec7b02ec140e826aff2d9bea3ac62cf40e2f2a7bb7"
+    ],
+    "data/xxx_independent_propagation.csv": [
+     "records/12/earlier/JSTAT_supplement/data/xxx_independent_propagation.csv",
+     "6b0ffec752404b384839479492f72afc65b440b2291f1247a78cc08a809b67e8"
+    ],
+    "requirements.txt": [
+     "records/12/earlier/JSTAT_supplement/requirements.txt",
+     "dc3a1a5b604defffbb4e635c739ee2f58d5b407458ec5e68791738ac9e2c937d"
+    ]
+   },
+   "earlier/Spin_Chain_Proofs_and_Data.zip": {
+    "README.md": [
+     "records/08/README.md",
+     "e1f01d174881214870443932ce8556b70bd6653ee9a7021f150eb39a34828440"
+    ],
+    "Spin_Chain_Extensions.tex": [
+     "records/08/Spin_Chain_Extensions.tex",
+     "7621d037cc9819a085e534028f776cf73a683e5a1c67f7cbccf2b9c120d468b8"
+    ],
+    "average/check.py": [
+     "records/08/average/check.py",
+     "2bdfbed42085db600b65ba78c77ef6346506a41b8afa06ae93e75e5ee6a09a1a"
+    ],
+    "average/linear_response.csv": [
+     "records/08/average/linear_response.csv",
+     "b36a108fe4b007e6233bd2441ee43cdccbb49943676f5e3499855b711ab76712"
+    ],
+    "average/ward-and-impurity.md": [
+     "records/08/average/ward-and-impurity.md",
+     "7ee8b1dfe8ee023fad8672b10eedfc20cf6f0bd5a56ee067c4d9594a733fc982"
+    ],
+    "bond/bounds.csv": [
+     "records/08/bond/bounds.csv",
+     "cab849f1691a4d6ca66fc100a1f228bc5b2197971da0f69ee14c090dc2eb8f2b"
+    ],
+    "bond/end_link.py": [
+     "records/08/bond/end_link.py",
+     "5a977cc42463ab44a8505feade4e492940b7377ac552876e78e45f7fd21c8497"
+    ],
+    "crossover/check_dispersion.py": [
+     "records/08/crossover/check_dispersion.py",
+     "7b6191898393b8fbb3046c74dd39843843bd3aad64f5a05f43ef2a0642ff6a53"
+    ],
+    "crossover/check_joint.py": [
+     "records/08/crossover/check_joint.py",
+     "1c0ec5f5cf3d72300031570c98ff698c8fc5d44d47b172c630211fd10f265f41"
+    ],
+    "crossover/dispersion_checks.csv": [
+     "records/08/crossover/dispersion_checks.csv",
+     "1d6ce8288a3e1a03361703674282acab2a9eebe98aa48d57930605c198cfaef2"
+    ],
+    "crossover/joint-proof.md": [
+     "records/08/crossover/joint-proof.md",
+     "4bac45632348385feefe57ff4d296452ee0d9490f87427aa96f7268ba67d46ec"
+    ],
+    "crossover/joint_checks.csv": [
+     "records/08/crossover/joint_checks.csv",
+     "016a3e464ca3446218a1d5723fe9901b4b34f65906630e4419e8300b6f8c8ac3"
+    ],
+    "field/README.md": [
+     "records/08/field/README.md",
+     "b5e45a85d910875baf79e6d09c8a0b87dd7f5a8cbb455b6420fabe09f3cb49dc"
+    ],
+    "field/far_probe.py": [
+     "records/08/field/far_probe.py",
+     "c853f5d641cb1059f6315ce90e3a2b274968a4d46b179c9d2fdd0145f3caf4e9"
+    ],
+    "field/halfline_d10.csv": [
+     "records/08/field/halfline_d10.csv",
+     "eb53a59ba57cc351dd1d47b4d6a0eaf3069bc66786f3b475a003553f4e3e6073"
+    ],
+    "field/halfline_d11.csv": [
+     "records/08/field/halfline_d11.csv",
+     "ee9552ecae85fbb74edf0c1861da076df90fe7cf270c27426273798bee7f37b2"
+    ],
+    "field/halfline_d12.csv": [
+     "records/08/field/halfline_d12.csv",
+     "f82c2bf76c9f66e2e57e10f3d29a3f67961e989f31ff7501c4f9421f0d619fe8"
+    ],
+    "field/halfline_d9.csv": [
+     "records/08/field/halfline_d9.csv",
+     "dc8850678c435859deede7de3ad8e8fc217bba61d9155373976386b1da555f3b"
+    ],
+    "field/scan.py": [
+     "records/08/field/scan.py",
+     "bc3a01640ed0d9a39e82fae474855d624a2dcad3481f43c9d1f88aac02d874c8"
+    ],
+    "field/sharp_kernel.py": [
+     "records/08/field/sharp_kernel.py",
+     "87fc9a11edb5d1bf525f4869db63b998bfaa33499de504e6ac7d0352ed29b61a"
+    ],
+    "field/sharp_probe.py": [
+     "records/08/field/sharp_probe.py",
+     "8beb78b9e3fc993ea8760a18d1d4451efc137ff0d75683a8757a43e618fa1a4a"
+    ],
+    "field/tebd_N38_D8_step1over16.csv": [
+     "records/08/field/tebd_N38_D8_step1over16.csv",
+     "d552d4209a963c518ca71aa6201cfb1c56c8fb5b46352c5337ce9ed64297010c"
+    ],
+    "field/tebd_N42_D16_step1over32.csv": [
+     "records/08/field/tebd_N42_D16_step1over32.csv",
+     "f374cb9890a3e2faddb2c2d6d1080598267a2abf438a51ecb23fb53d245b2904"
+    ],
+    "field/tebd_check.py": [
+     "records/08/field/tebd_check.py",
+     "f4d791fa7246af7545071ee76c62a4b429053632c6fb7b6e06696751190e9c1d"
+    ],
+    "field/xxx_bulk_certificate.py": [
+     "records/08/field/xxx_bulk_certificate.py",
+     "029a799c580c32a97ddc557a40e35204a5f0bc62d2e0a318521a1feb4b98d153"
+    ],
+    "field/xxx_certificate.py": [
+     "records/08/field/xxx_certificate.py",
+     "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+    ],
+    "figures/summary.pdf": [
+     "records/08/figures/summary.pdf",
+     "e659dc6a990b4c5a4bcc85906ba705fa3e5dc113f158d7209d89002736e66db6"
+    ],
+    "figures/summary_plot.py": [
+     "records/08/figures/summary_plot.py",
+     "179739a2621e580e3255880003b7ac74cdbd19cb2eafa1ce4890bd0e2f7fefa9"
+    ],
+    "laguerre/check_laguerre.py": [
+     "records/08/laguerre/check_laguerre.py",
+     "8fb8af3e4dd48915958a2c4a83b650ef60f2d5a8fdff40ca84091ad46b22b8a0"
+    ],
+    "laguerre/laguerre-proof.md": [
+     "records/08/laguerre/laguerre-proof.md",
+     "508573fe2ac25823eec4402d32c7c0461ef061f2ba67388d938ca9eb8dbec837"
+    ],
+    "laguerre/quartic_edge.csv": [
+     "records/08/laguerre/quartic_edge.csv",
+     "54c51fc30937c41e84a1bc5b949d65b045a614667fe1b68fd19751f066ff24df"
+    ],
+    "laguerre/quartic_edge.py": [
+     "records/08/laguerre/quartic_edge.py",
+     "3b1ba9f6f20198563ec9720da7aa365c82de41e8fcd244762e2bfd43b97911bd"
+    ],
+    "laguerre/uniform_limit_checks.csv": [
+     "records/08/laguerre/uniform_limit_checks.csv",
+     "3dcfde8621ef63dec4a695122aeae01e38b76ea31247d66a1489dfebeff7ac95"
+    ],
+    "pair/certify_signs.py": [
+     "records/08/pair/certify_signs.py",
+     "99a51200024e92b24c9e123b55ec2c2ae3acbbea40bbed9f6e9144af361eff26"
+    ],
+    "pair/check.py": [
+     "records/08/pair/check.py",
+     "a19a3b8d6310e963e849a56233a445edb17f27827cc2292045721f93409aca85"
+    ],
+    "pair/check_gap.py": [
+     "records/08/pair/check_gap.py",
+     "c64ae34997801f0d026d1227d4aedf32f9b301b9fa22317af3fd82d85db02292"
+    ],
+    "pair/criterion.md": [
+     "records/08/pair/criterion.md",
+     "6203ca309919d7c59dd5a1a387996ce822dedb47a528eea9497a0c920523e569"
+    ],
+    "pair/gap_two_site.csv": [
+     "records/08/pair/gap_two_site.csv",
+     "0f5076399bef19fd86a66b7f4ae889f02ee9aeee1b9eed21676e59cca283b38a"
+    ],
+    "pair/numerical_check.csv": [
+     "records/08/pair/numerical_check.csv",
+     "a66a818c58557bf856f8f6e8c39c23b063b714cfd8135db32a33b8e1ba88ff92"
+    ],
+    "pair/sign_certificate.csv": [
+     "records/08/pair/sign_certificate.csv",
+     "8052016997587c145ace8fa7f3f2ef83d50d30bb508aa8ebfb4ca22726afbff2"
+    ],
+    "pair/spectral_vs_finite.csv": [
+     "records/08/pair/spectral_vs_finite.csv",
+     "7510f291df202254651577e33817400dd5f13b79453c354c1a7fac1514cd1536"
+    ],
+    "renyi/RESULTS.md": [
+     "records/08/renyi/RESULTS.md",
+     "594474b3c983403dd3b6f88cf1d1a8331a77ca2a040fcf213392cf48a8d06144"
+    ],
+    "renyi/check.py": [
+     "records/08/renyi/check.py",
+     "e2429713e6a25796547d5e3fc1fe18acf1b2a08900ba3ce7ce34e1b27a4de60f"
+    ],
+    "renyi/count_roots.py": [
+     "records/08/renyi/count_roots.py",
+     "d4560b38f99d530c2b1401902ab43849e6bb1a640828c60420144d1ab3023d15"
+    ],
+    "renyi/double_scaling.csv": [
+     "records/08/renyi/double_scaling.csv",
+     "324dffc3fe792835f718c0653579fc4358f8da7b45691a63504052e3f6274873"
+    ],
+    "renyi/fixed_index.csv": [
+     "records/08/renyi/fixed_index.csv",
+     "b6381631e0d72d65bec51df6e4047e667153e2e7c306aa93ff9ed0cb64c347ea"
+    ],
+    "renyi/indices.csv": [
+     "records/08/renyi/indices.csv",
+     "97538cd1f0835d90899fd2e4796f2437bdbdaa7159430694ec052ffd1ca4e48e"
+    ],
+    "renyi/qutrit_check.csv": [
+     "records/08/renyi/qutrit_check.csv",
+     "289fbb92df7560329e49a9ee1b54e9dab0b423ddd4384404bba885b3ea64ca78"
+    ],
+    "renyi/qutrit_check.py": [
+     "records/08/renyi/qutrit_check.py",
+     "868893129b7d09ca9dfa8b4615ec72943cef90160cd424f9930c2dc14fbcaa74"
+    ],
+    "renyi/reentrant_certificate.csv": [
+     "records/08/renyi/reentrant_certificate.csv",
+     "9ff3e4707eb723ad356611cf9bb6adca73a8dc2c8759633614de0845b0d03833"
+    ],
+    "renyi/reentrant_certificate.py": [
+     "records/08/renyi/reentrant_certificate.py",
+     "60e386c52e10a4075d3c65a41ba2a3e4ef4fdfa8efa215dd85c9fea0ed55cf8e"
+    ],
+    "renyi/root_count_certificate.csv": [
+     "records/08/renyi/root_count_certificate.csv",
+     "0213aee1ef7041eb908f13068ade001b65f7b5bfbb7ffd49806b9db72dab01e8"
+    ]
+   },
+   "figures/comparison.pdf": [
+    "records/12/figures/comparison.pdf",
+    "bdbe895ce1e3c35ea2c92e40504dd0bb35266322b1a085f5e364785d0cfae8cb"
+   ],
+   "figures/comparison.png": [
+    "records/12/figures/comparison.png",
+    "81d135c63591d111fc822981de3d5894426659c91b566aab06f021a689bd13fd"
+   ],
+   "figures/figures.py": [
+    "records/12/figures/figures.py",
+    "5d89d999bf5d6bec101dd3a5a80a8b343c1f4b3b682d39c322e836ffbff2f38d"
+   ],
+   "figures/negative_front.png": [
+    "records/10/figures/xxx_negative_front.png",
+    "e7faf03d45dd9b7e337932fd9d690ac3d4e6a751dc00ff45180e557357db5757"
+   ],
+   "filter/N260_D16_step6_p25.csv.gz": [
+    "records/12/filter/N260_D16_step6_p25.csv.gz",
+    "576e942aa159298c3e647f0dfe8908b8ba5e52bc9218ae6c99308e27c4640c4d"
+   ],
+   "filter/N260_D16_step6_p50.csv.gz": [
+    "records/12/filter/N260_D16_step6_p50.csv.gz",
+    "307ce6cd2a8edb6cf52d9ca7009b6c3c099ecffb57abf4bb1650e42946e53e75"
+   ],
+   "filter/N260_D24_step8_p25.csv.gz": [
+    "records/12/filter/N260_D24_step8_p25.csv.gz",
+    "299312b18674bf26145f376c31b94cbb1a026a668a0a220d6098772f330ee1db"
+   ],
+   "filter/N260_D24_step8_p50.csv.gz": [
+    "records/12/filter/N260_D24_step8_p50.csv.gz",
+    "a0f36398c249206dd7baa00bb85871a03f8c9d69db1f8b990f2f87851e30a89a"
+   ],
+   "filter/check_band.py": [
+    "records/12/filter/check_band.py",
+    "c9e79e69e1156f0fad59f4afb86db6cf45371c214b6a013b0477d80281d10b70"
+   ],
+   "filter/check_filters.py": [
+    "records/12/filter/check_filters.py",
+    "dcec1d8102eb7d20f73d1bc112a9b7e6104e20482e13bc524a838de230e92a20"
+   ],
+   "filter/filter_results.csv": [
+    "records/12/filter/filter_results.csv",
+    "cdcf055bf7ab4966cb7c524a7c041e4907de71521724a8713afd4de170e7fec8"
+   ],
+   "filter/near_resonances.md": [
+    "records/12/filter/near_resonances.md",
+    "1dd6c6682272aa608364f1dab76bc87b18388a2002a46183f427d38c2a840fdd"
+   ],
+   "filter/note.md": [
+    "records/12/filter/note.md",
+    "a652c489f6bebedc4d228b88fb82ae33dbb8e92fa3aed901fb51c3b9d978636e"
+   ],
+   "filter/small_chain_band.csv": [
+    "records/12/filter/small_chain_band.csv",
+    "cee13204cbf646890ec2304a7e2eb4be6327d6109499c397b09e8a7876918fae"
+   ],
+   "filter/spiral_obstruction.md": [
+    "records/12/filter/spiral_obstruction.md",
+    "25d8d80bd21a1a4399f6a5b90f7104ad3a15f91c27f2164389a9c8cb1e57cdc9"
+   ],
+   "retry-numerics/N144_D16_step4_p25.csv": [
+    "records/12/retry-numerics/N144_D16_step4_p25.csv",
+    "3ec95fa98554cd7b792cfe590e2cfb96980b22712a97a48351da26659654f0c9"
+   ],
+   "retry-numerics/N144_D16_step4_p50.csv": [
+    "records/12/retry-numerics/N144_D16_step4_p50.csv",
+    "19987b3b88a221fc54bffd36a52ae764cfad08f00762412d6c0237da5a7b5ea9"
+   ],
+   "retry-numerics/N144_D16_step8_p25.csv": [
+    "records/12/retry-numerics/N144_D16_step8_p25.csv",
+    "70216d7b13b5d485f36be6eba7bb753a96e48317ba4eb2b54b985247d781a613"
+   ],
+   "retry-numerics/N144_D16_step8_p50.csv": [
+    "records/12/retry-numerics/N144_D16_step8_p50.csv",
+    "2da6489eacfdad626035985340fa8b0cb172ec39b3d3fd2dbd09e5270c8c7e02"
+   ],
+   "retry-numerics/N144_D24_step12_p25.csv": [
+    "records/12/retry-numerics/N144_D24_step12_p25.csv",
+    "b6b56d9de27f6ca93f48449b6a0746fb77e68775e197224f9df36e826600c200"
+   ],
+   "retry-numerics/N144_D24_step12_p50.csv": [
+    "records/12/retry-numerics/N144_D24_step12_p50.csv",
+    "c39d60236a416432829cf2d639d57511ef13e39bc098b188d2cb15224429716e"
+   ],
+   "retry-numerics/N144_D8_step4_p25.csv": [
+    "records/12/retry-numerics/N144_D8_step4_p25.csv",
+    "98e709d96384a50b0ca221abfae987710d818d1d66aa4587b1a63a2ccd423f85"
+   ],
+   "retry-numerics/N144_D8_step4_p50.csv": [
+    "records/12/retry-numerics/N144_D8_step4_p50.csv",
+    "80932e280a5dd4f40d09d173514f8e5a458ac105ad311fce8f049d3694130b0f"
+   ],
+   "retry-numerics/N260_D16_step6_p25.csv": [
+    "records/12/retry-numerics/N260_D16_step6_p25.csv",
+    "4b59a27e9fa52413e82c18be872ca2a2449899c5bea4415c51c5f99c23c7b7a1"
+   ],
+   "retry-numerics/N260_D16_step6_p50.csv": [
+    "records/12/retry-numerics/N260_D16_step6_p50.csv",
+    "fd08ba0172750f1c1cd63e487977ee91b5690017a97a5fefb8d05cc9616b3318"
+   ],
+   "retry-numerics/N260_D24_step8_p25.csv": [
+    "records/12/retry-numerics/N260_D24_step8_p25.csv",
+    "00fde01ecaabd4b897e6df92137fde61964b998e8163a36027eeddbfbe073441"
+   ],
+   "retry-numerics/N260_D24_step8_p50.csv": [
+    "records/12/retry-numerics/N260_D24_step8_p50.csv",
+    "148650072ec2fffa133fd1023d5c0157a9f6e50d1fb0c8b92b0e1809448f64c3"
+   ],
+   "retry-numerics/README.md": [
+    "records/10/numerics/README.md",
+    "df0cdcbb1a504cf70ceefbcd1cebd59df190fd5eeffc7ae7dab6532a23543d6e"
+   ],
+   "retry-numerics/best_gap.csv.gz": [
+    "records/10/numerics/best_gap.csv.gz",
+    "2d606b4d9b42546cb4d3f2e49345357e02eca0b36229786e531e6ba0549cf31b"
+   ],
+   "retry-numerics/best_radius.csv": [
+    "records/10/numerics/best_radius.csv",
+    "270121243f95bb25c1a3d1aad3fbf0b35057a526977990907e8cd91164524263"
+   ],
+   "retry-numerics/numerical_summary.txt": [
+    "records/10/numerics/numerical_summary.txt",
+    "c4673c3037eda4f8c8de0de016d1a82a51aa09a50d81b97043cf342781ba0dba"
+   ],
+   "retry-numerics/profile_report.py": [
+    "records/10/numerics/profile_report.py",
+    "e07c70b2c2b0fece0052d5bdb0cb9046d0f494b9baeedf3dbe2b0f337f39a2c8"
+   ],
+   "retry-numerics/radii_all.csv.gz": [
+    "records/10/numerics/radii_all.csv.gz",
+    "37ca464cb7b659a4e311e25d383fea1487f2db19ea887e1c0f8bcf29305e387d"
+   ],
+   "retry-numerics/ray_samples.csv": [
+    "records/10/numerics/ray_samples.csv",
+    "c8ad4abb8bbc501805d1ba1dc6545208ac2fce0108092a4430d067332ab7d5cb"
+   ],
+   "retry-numerics/space_time_plot.py": [
+    "records/10/numerics/space_time_plot.py",
+    "310196dc425406890d0346a83877df6f8bccb034a07066034872bce4e9db8db5"
+   ],
+   "retry-numerics/spin_sweep.py": [
+    "records/10/numerics/spin_sweep.py",
+    "aa547414bbee40f9e9ce3fa2d55e03c224c7bb9c98ffd8c8b007ac2fdff3570f"
+   ]
+  },
+  "previous-files/XXX_Far_Field_Evidence.zip": {
+   "README.md": [
+    "records/14/README.md",
+    "b70e0d87da9bba5383b13b84d444ac9450a3a39c3cdeb9d0bc1c52d177dd9b93"
+   ],
+   "XXX_Far_Field.tex": [
+    "records/14/XXX_Far_Field.tex",
+    "b6ce6cfcc00b861aa29328c556a4786d591a2e78bc728cbd3d2de4f1a64517e9"
+   ],
+   "challenge-bridge/kernels/sharp_kernel.py": [
+    "records/08/field/sharp_kernel.py",
+    "87fc9a11edb5d1bf525f4869db63b998bfaa33499de504e6ac7d0352ed29b61a"
+   ],
+   "challenge-bridge/kernels/xxx_certificate.py": [
+    "records/08/field/xxx_certificate.py",
+    "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+   ],
+   "challenge-ray/split_kernel.py": [
+    "records/12/challenge-ray/split_kernel.py",
+    "1e4fc28b0f2b7ef6e379f585da69da8a426b5115a7f7edec758f09e8a6a310b5"
+   ],
+   "challenge-ray/xxx_certificate.py": [
+    "records/08/field/xxx_certificate.py",
+    "e9f30ad567500dc167e02b06b1c3e134b06bea7a6d24a7739ac0523eef638d54"
+   ],
+   "check_mixing.py": [
+    "records/14/check_mixing.py",
+    "e12589a7733f59f0f2c98f701a9cd9098f5aa86173f6ad09b38663c42f845cb3"
+   ],
+   "common_negative_times.csv": [
+    "records/14/common_negative_times.csv",
+    "27058ec05ea1ee4a1bccda7826015bf74df0e2a835e6c3d9b66c4a81a659b430"
+   ],
+   "common_signs.py": [
+    "records/14/common_signs.py",
+    "7731af9a8378fa946b4f7ab881c1033cf607e78b16a58b83f752c314a78bf5ac"
+   ],
+   "constant/README.md": [
+    "records/14/constant/README.md",
+    "d5718a69a6f1e2ecf46b23bc386e7d47c20a070772cf4cdd1deb310b6dbbfd66"
+   ],
+   "constant/lattice_check.cpp": [
+    "records/14/constant/lattice_check.cpp",
+    "2c4101f4c21b5a4cfd48ab4f9c3ed88dc4278a641d70131b911a4ec07bf609bb"
+   ],
+   "constant/lattice_checks.csv": [
+    "records/14/constant/lattice_checks.csv",
+    "4ca366ba10b72589b1ed7a7faf9ae22716e30a74f01fd721101ed091bba55a5f"
+   ],
+   "constant/root_certificate.txt": [
+    "records/14/constant/root_certificate.txt",
+    "a96b99bdcaefd62f79c38cadf53f31d9dc97800801401682358b52d2fe713492"
+   ],
+   "constant/verify_root.cpp": [
+    "records/14/constant/verify_root.cpp",
+    "8057e28d062f6da181a148f0e7b5653be73200a2ea8e75fc81b7f6298fad76a9"
+   ],
+   "derived_quantities.py": [
+    "records/14/derived_quantities.py",
+    "3747b6fd81129de00be4a10d597e8eb30c550d270705f682cd99c82c054a2ca5"
+   ],
+   "engineered-front.md": [
+    "records/14/engineered-front.md",
+    "3a41cbec95c87ee88f8a5f51bc2b1f1434ade9f0c584749f4ab042530ee36c90"
+   ],
+   "figures/original.pdf": [
+    "records/14/figures/original.pdf",
+    "6af2e88a6cceeb488a2dccb7ebd305d0b45f2ae356a9dc7ff7a45230c1ad08e9"
+   ],
+   "figures/spectra.pdf": [
+    "records/14/figures/spectra.pdf",
+    "58501817173e283c58fb5345c5a239a58f83c6ab38d81e527f5a7da84a6628c6"
+   ],
+   "horizon-boundary/continuum.csv": [
+    "records/14/horizon-boundary/continuum.csv",
+    "db29dc6fb8a23ec56771bd5fee2a8633b8b155af832249a8b99fc47ae39d012a"
+   ],
+   "horizon-boundary/continuum_check.py": [
+    "records/14/horizon-boundary/continuum_check.py",
+    "890d2977df639502029b85237b7bee9127f79bbaa7aaac3c8c349eeda5369985"
+   ],
+   "horizon-boundary/matrix-elements.csv": [
+    "records/14/horizon-boundary/matrix-elements.csv",
+    "e0615d9a2c59e47fd98a89ae0262ce4f297802b6a4662ce34997fd3aa5a0e521"
+   ],
+   "horizon-boundary/strings.py": [
+    "records/14/horizon-boundary/strings.py",
+    "1bd5bf18320c67274dd787bf77ade31b75c115d29aac9f35f90230d5549dde16"
+   ],
+   "horizon-front/D12_h025_full_p25.csv.gz": [
+    "records/14/horizon-front/D12_h025_full_p25.csv.gz",
+    "c0c602d6e2cb50c408c1c1ba44fe6d8f5da57fc68f36144d71732404d2026090"
+   ],
+   "horizon-front/D12_h025_full_p50.csv.gz": [
+    "records/14/horizon-front/D12_h025_full_p50.csv.gz",
+    "47a26a2946c83b9fe01eb2e59e3fe7eb09090be89fb1758c82f93aa4cb425bed"
+   ],
+   "horizon-front/D12_h05_p25.csv.gz": [
+    "records/14/horizon-front/D12_h05_p25.csv.gz",
+    "fa62aa50fcea8733ca7e1611e80c111dfb1e8ac0b2bdb97d0a5a0f409faf6219"
+   ],
+   "horizon-front/D12_h05_p50.csv.gz": [
+    "records/14/horizon-front/D12_h05_p50.csv.gz",
+    "355fe505b03bc5ae1f41745c613eef92b84ee7f298c1be793d2402136d26044d"
+   ],
+   "horizon-front/D12_h1over3_p25.csv.gz": [
+    "records/14/horizon-front/D12_h1over3_p25.csv.gz",
+    "cb6d846ecfdc26165bd718d841db9945fc67a06f7466ae7c71fb3aa2f12ba0a1"
+   ],
+   "horizon-front/D12_h1over3_p50.csv.gz": [
+    "records/14/horizon-front/D12_h1over3_p50.csv.gz",
+    "f732fdbeba4bf866937f78a758a83085d5b59d92e0917f123a6b2d2fc21091f7"
+   ],
+   "horizon-front/D16_h025_p25.csv.gz": [
+    "records/14/horizon-front/D16_h025_p25.csv.gz",
+    "302a4d2f235d431482f5d710de1117a4ac32bd3d76bd22300430510503527814"
+   ],
+   "horizon-front/D16_h025_p50.csv.gz": [
+    "records/14/horizon-front/D16_h025_p50.csv.gz",
+    "3c95e4b897810a03051a070546e1625f803fbec662bb0614d09a926b9f0242e2"
+   ],
+   "horizon-front/D16_h1over3_full_p25.csv.gz": [
+    "records/14/horizon-front/D16_h1over3_full_p25.csv.gz",
+    "a5212820b99afec2b608ee54a9d02f51e945615743c9ec0076ece6a64d5895fd"
+   ],
+   "horizon-front/D16_h1over3_full_p50.csv.gz": [
+    "records/14/horizon-front/D16_h1over3_full_p50.csv.gz",
+    "9a3afd0536f92194ba15a259fc6154ec5b7e710384f6a5846f3a62fb1e80f0ea"
+   ],
+   "horizon-front/D20_h1over3_p25.csv.gz": [
+    "records/14/horizon-front/D20_h1over3_p25.csv.gz",
+    "9c35f423092b084dd786d7db941bcae0b346dfedf651b19f95ff1f7b9c092779"
+   ],
+   "horizon-front/D20_h1over3_p50.csv.gz": [
+    "records/14/horizon-front/D20_h1over3_p50.csv.gz",
+    "7726e4be4af0c1a3429fc50c9257421a0436937d1a6bbd6ea09029134facbad4"
+   ],
+   "horizon-front/D24_h05_p25.csv.gz": [
+    "records/14/horizon-front/D24_h05_p25.csv.gz",
+    "7f10844b000781f4616c5954fe72f128d1d2750f0f49e705ce01f8038f52e1e1"
+   ],
+   "horizon-front/D24_h05_p50.csv.gz": [
+    "records/14/horizon-front/D24_h05_p50.csv.gz",
+    "93365ace507983ae739459f743993688a093acf466932d7f3d13403d3a286712"
+   ],
+   "horizon-front/D8_h025_p25.csv.gz": [
+    "records/14/horizon-front/D8_h025_p25.csv.gz",
+    "c3efeb8d40631f63cee8debc62923c785f6befa1caf2e08f9f6cf37aec8f173a"
+   ],
+   "horizon-front/D8_h025_p50.csv.gz": [
+    "records/14/horizon-front/D8_h025_p50.csv.gz",
+    "41ef263f1ee6b0661020b1dfa5f8582d94a6872076c9841e6c594f6bb9ccf0ff"
+   ],
+   "horizon-front/D8_h05_p25.csv.gz": [
+    "records/14/horizon-front/D8_h05_p25.csv.gz",
+    "f130966d21bd9f026d31a9da0f09e9eb16208f7f00cea29fc35cee92363f7217"
+   ],
+   "horizon-front/D8_h05_p50.csv.gz": [
+    "records/14/horizon-front/D8_h05_p50.csv.gz",
+    "9bc1f08e6f37c149480da7829a9f59bae1aeaff8fbc146a21854a4de68c71243"
+   ],
+   "horizon-front/build.sh": [
+    "records/14/horizon-front/build.sh",
+    "072202f3ed91cedda8fd098618b6cefb3362d0f085f911cf644c15642d50e851"
+   ],
+   "horizon-front/spin.cpp": [
+    "records/14/horizon-front/spin.cpp",
+    "ce01905ed8155ab3dc0a174ab17c365dad98f07ea8267e7ac594afd3990b7d9e"
+   ],
+   "horizon-replicas/README.md": [
+    "records/14/horizon-replicas/README.md",
+    "1a2c536dd81b4db1e351c1fb9b3dab9714839b9b155fd4eed839bd3fbef4ab14"
+   ],
+   "horizon-replicas/certify_window.py": [
+    "records/14/horizon-replicas/certify_window.py",
+    "5665e833b1b99965d9c73a1a07ad08e3adca27ff87f9cb708445f0937c9d333f"
+   ],
+   "horizon-replicas/window_certificate.csv": [
+    "records/14/horizon-replicas/window_certificate.csv",
+    "1b8e1cad009322390f5e096cb3102d60aaebe52e1a6e7014b58911dabdfd1230"
+   ],
+   "horizon-tilt/bell_check.py": [
+    "records/14/horizon-tilt/bell_check.py",
+    "cfc6c52e102f870a0fc58a76353b6143b63977405d4d84808d9c8b3b223b184e"
+   ],
+   "horizon-tilt/certified_bell.csv": [
+    "records/14/horizon-tilt/certified_bell.csv",
+    "89040dcc25128ef15cc2b3a1f89acf2aa620eb1a8ac72a0d8272b56e8598a65a"
+   ],
+   "horizon-witness/dicke_checks.csv": [
+    "records/14/horizon-witness/dicke_checks.csv",
+    "8865f589bb88b3d747da8efd6d5db0e2ee842e82fddea5c331c2bebf8e9f1d4a"
+   ],
+   "horizon-witness/dicke_checks.py": [
+    "records/14/horizon-witness/dicke_checks.py",
+    "9719bf20f8f32653082644a87cd7d734f44041876e59364a7a110ba8aabe6e46"
+   ],
+   "horizon-witness/single-copy-and-sectors.md": [
+    "records/14/horizon-witness/single-copy-and-sectors.md",
+    "178794d8e2498878497592078d2929bf44bf5e85553529f674a9baefe23a2fec"
+   ],
+   "make_figures.py": [
+    "records/14/make_figures.py",
+    "ba5dec8d616493c015d9b38baae703343749ccecfe02a2459e8780fefd2fa372"
+   ],
+   "original-mixing.md": [
+    "records/14/original-mixing.md",
+    "094ce4c2a228a4a034ca8078ab2ed9f5bfe4492aeffb9849240657f57313c302"
+   ],
+   "original_d2_windows.csv": [
+    "records/14/original_d2_windows.csv",
+    "478450c1852a2b368387073477d8c3ccb29482cf71893c78cef43112d5f97cfb"
+   ],
+   "scattering_checks.csv": [
+    "records/14/scattering_checks.csv",
+    "e4b9c646b5661aedf7bd7ca95d6ec02f320ffca0a9ee14b6bb1c8c213c36c357"
+   ],
+   "tower/bare_spectrum.md": [
+    "records/14/tower/bare_spectrum.md",
+    "a2d1a63d1b5fe8c3715f333938c1a6f86a551896d0791c744e44a34d4aaf668a"
+   ],
+   "tower/bare_weight.csv": [
+    "records/14/tower/bare_weight.csv",
+    "2f579cad16cf5dc0860b621fce53b755c3b17838ed03abe3fec149820d14f6ac"
+   ],
+   "tower/tower_mass.py": [
+    "records/14/tower/tower_mass.py",
+    "cf1ed74b153a245e3d5bb789d917f121a400c8aa9549b1f2be6f4d791e643675"
+   ]
+  }
+ }
+}

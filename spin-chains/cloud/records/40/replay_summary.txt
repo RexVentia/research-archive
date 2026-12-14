@@ -1,0 +1,9 @@
+sector_check.py 12 exact-diagonalization comparisons; maximal sector-mixture residual 2.8066088919804617e-16 trace norm bound violation 1.1102230246251565e-16
+sector_bounds.py single shared trajectory, N 1680, k 768, spectator 719, T 135, gap error upper 0.0000011355
+prefix.py covered until 5191491/50000 first failed interval 519/5 1039/10 min 0.0000016886
+shell_evidence.py core -0.1179136294 outer 0.1669895873 single 0.0111336821 entire -0.0071179340
+verify/shell_window.py 1/128 -0.0003588209
+ward/fixed_dicke.py vector error <= 0.000141817892
+ward/shared_dicke.py single sector (N,k)=(300,120), d=1, theta=5/2: [-0.043534891,-0.041394413] nat
+covariance/verify_scalar.py Upper bound over accepted rectangles, rounded upward: 439219904/1000000000
+Verified the 27 signed implications, continuous positive prefix, and full shell mean.
