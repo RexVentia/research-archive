@@ -1,0 +1,14 @@
+\section{带边一致展开与阈值反演}\label{app:joint}
+
+正弦展开给出 $\psi_j=(i\pi)^{-1}\int_{-\pi}^{\pi} W(k)e^{i\lambda\cos k+ijk}\,\mathrm dk$。记 $A=\ell/\lambda,\ a=j/\lambda$。当 $A\le1/4$ 时，$f_a(k)=\cos k+ak$ 的两个驻点为 $\kappa=\arcsin a$ 和 $\pi-\kappa$，其曲率绝对值有统一正下界。远离两驻点反复分部积分可得任意阶逆幂余项。第一驻点附近选取有向 Morse 坐标 $v$，使 $f_a(k)=f_a(\kappa)-v^2/2$。对相位差取有向平方根并利用 $(a,v)\mapsto(-a,-v)$ 的奇对称性，得到 $k=a+v+O((|a|+|v|)^3)$。局域振幅 $W(k)\partial_vk$ 的首项为 $c_0(a+v)^m$，修正项总次数至少为 $m+2$。
+
+去掉相位与高斯因子 $\sqrt{2\pi/\lambda}$ 后，第一驻点贡献为 $c_0P_j+R_j$，其中 $P_j=\lambda^{-m/2}H_m(j/\sqrt\lambda)$。第二驻点的多项式取共轭，其系数仍为 $c_\pi$。高斯积分中第 $2n$ 阶导数的系数为 $(-i)^n/(2^nn!)$。保留至 $n=r$ 得
+
+\[
+ |R_j|\le C_w\{A^2(a^m+\lambda^{-r}a)+\lambda^{-r-1}\},\qquad
+ Q=A^m+\lambda^{-r}A .
+\]
+
+各阶导数的 Taylor 余项为 $O_w(a^{m-2n+2})$，局域振幅在紧参数区间上有一致导数界。首项为零的带边也满足同一估计。对角平方和与 $\ell Q^2$ 同阶。将 $j/\ell$ 缩放至 $[0,1]$ 后，两端尺度分别由 $H_m$ 的非零一次项与最高次项控制，中间尺度由平方积分的严格正性控制。由 $|P_j|=O(Q),\ |\partial_jP_j|=O(Q/\ell)$，以积分代替求和的误差为 $O(Q^2)$。混合项的相位导数 $2\arcsin(j/\lambda)-\pi$ 单调且一致远离 $2\pi\mathbb Z$。将相邻相位因子之差作望远镜求和，分母倒数的总变差有界，故相位因子的连续部分和有界。与 $P_j^2$ 分部求和后，混合项也是 $O(Q^2)$。因 $Q\ge\ell\lambda^{-r-1}$，柯西不等式将其余项的相对误差控制为 $O_w(A^2+1/\ell)$。恢复高斯因子即得式~\eqref{eq:joint-general}。
+
+函数 $B_\ell$ 从无穷严格递减至零。任取 $h>1$，有 $B_\ell(hT)\le h^{-m-1/2}y$ 和 $B_\ell(T/h)\ge h^{m+1/2}y$。固定 $T/\ell$ 考察最高次单项式，可见 $y\to0$ 必有 $T/\ell\to\infty$。一致相对误差排除了 $hT$ 后的回返，也排除了 $\theta/\ell\to\infty$ 的序列在 $T/h$ 前提前通过。对 $\theta/\ell$ 有界且时间无界的子列，由式~\eqref{eq:ball} 的弹道弱极限，保留概率有正下界，因为非零正弦多项式在任意开带边区间上都有正谱权。时间有界时由紧性得 $x_\ell\to1$。令 $h\downarrow1$ 即得首次与末次通过律。

@@ -1,0 +1,24 @@
+\subsection{区块扩大与阈值趋零时的联合通过律}\label{sec:joint}
+
+对波包 $(3\ket1-\ket3)/\sqrt{10}$，可以在区块扩大与阈值趋零的任意相对速率下连接两种等待时间。记保留阈值为 $y$，令 $T$ 为下式的唯一正解
+
+\begin{equation}
+ y=\frac{\ell^7}{140\pi T^7}+\frac{3\ell^3}{5\pi T^5}.
+ \label{eq:joint-three}
+\end{equation}
+
+当 $\ell\to\infty,\ y\downarrow0$ 时，$\theta_{\mathrm f}/T$ 和 $\theta_{\mathrm{last}}/T$ 均趋于 1。控制过渡的无量纲组合为 $y\ell^7$。它趋于无穷时，$T\sim\ell(140\pi y)^{-1/7}$。趋于零时，$T\sim(3\ell^3/(5\pi y))^{1/5}$。趋于有限正数 $b$ 时，$T/\ell^2\to s$，其中 $b=1/(140\pi s^7)+3/(5\pi s^5)$。区块固定为有限长度时，仍须保留定理~\ref{th:fixed} 的两个振荡前因子。对愈来愈多的格点求和，才会抑制它们的差异。
+
+\begin{theorem}[联合通过律]\label{th:joint}
+设 $w$ 是固定的有限支撑归一化波包，系数可为复数。取 $m=2r+1$ 为 $W(k)$ 和 $W(\pi-k)$ 在 $k=0$ 处两个消失阶中的较小者。$c_0,c_\pi$ 表示对应的 $k^m$ 系数，在消失阶较高的一端取零。记 $\lambda=2\theta$，定义
+
+\begin{align}
+ H_m(z)&=\sum_{n=0}^{r}\frac{m!(-i)^n z^{m-2n}}{2^n n!(m-2n)!},\nonumber\\
+ B_\ell(\theta)&=\frac{2(|c_0|^2+|c_\pi|^2)}{\pi\lambda^{m+1/2}}
+     \int_0^{\ell/\sqrt\lambda}|H_m(z)|^2\,\mathrm dz .
+ \label{eq:joint-general}
+\end{align}
+
+当 $\ell\to\infty,\ \ell/\lambda\to0$ 时，一致地有 $x_\ell/B_\ell=1+O_w((\ell/\lambda)^2+\ell^{-1})$。对任何 $y\downarrow0,\ \ell\to\infty$ 的路径，$B_\ell(T)=y$ 的解均给出 $\theta_{\mathrm f}\sim\theta_{\mathrm{last}}\sim T$。
+\end{theorem}
+附录~\ref{app:joint} 的证明保留了两个带边驻点。三格波包满足 $c_0=c_\pi=\sqrt{8/5}$，且 $|H_3(z)|^2=z^6+9z^2$。这两个幂次分别产生式~\eqref{eq:joint-three} 的两项。

@@ -1,0 +1,15 @@
+\subsection{\bi{Releasing a single site on the infinite line}{双向无限链上释放单格激发}}\label{sec:bulkxx}
+\bi{Place the excitation at site 0 of \(\mathbb Z\). Initially both adjacent bonds are disconnected. At \(\theta=0\) restore the two bonds, with the same exchange strength as in Eq.~\eqref{eq:h}. On the block \([-m,m]\) with fixed integer \(m\ge1\), the amplitude-damping channel and its threshold \(x_*\) are unchanged. Fourier inversion gives \(\psi_j=i^j J_j(2\theta)\), and hence \(x_m^{\mathbb Z}=\sum_{j=-m}^m J_j(2\theta)^2\). Let \(n_e,n_o\) count the even and odd sites of this block, and write \(\beta=2\theta-\pi/4\). The fixed-order expansion of \(J_j\) \cite[§10.17]{dlmf} gives}
+{在双向无限链 \(\mathbb Z\) 的原点制备单格激发，起初断开它与左右两侧的键，在 \(\theta=0\) 接通这两条同强度的键。固定探测区间 \([-m,m]\)，其中整数 \(m\ge1\)。区块仍服从同一振幅阻尼通道，故熵阈值仍为 \(x_*\)。傅里叶反演给出 \(\psi_j=i^j J_j(2\theta)\)，于是 \(x_m^{\mathbb Z}=\sum_{j=-m}^m J_j(2\theta)^2\)。记区间内偶、奇格点数为 \(n_e,n_o\)，令 \(\beta=2\theta-\pi/4\)。由固定阶贝塞尔渐近式 \cite[§10.17]{dlmf} 得}
+\[
+ x_m^{\mathbb Z}(\theta)=\frac{n_e\cos^2\beta+n_o\sin^2\beta}{\pi\theta}+O_m(\theta^{-2}),\qquad
+ \{n_e,n_o\}=\{m,m+1\}.
+\]
+\bi{The block contains sites 0 and 1, so \(J_0,J_1\) exclude any finite common zero. The envelope argument of Theorem~\ref{th:fixed} now gives, as \(y\downarrow0\),}
+{区间含有第 0、1 格，\(J_0,J_1\) 没有公共正零点。沿用定理 \ref{th:fixed} 的上下包络论证，在 \(y\downarrow0\) 时得到}
+\[
+ \theta_{\mathrm f}^{\mathbb Z}(m,y)\sim \frac{m}{\pi y},\qquad
+ \theta_{\mathrm{last}}^{\mathbb Z}(m,y)\sim\frac{m+1}{\pi y}.
+\]
+\bi{For \(y=x_*\), the coefficient in \(\epsilon\ln\theta\) is \(K_0\) for either passage, compared with \(K_0/3\) for single-site injection at an end and a fixed block of at least two sites. The end-site sine transform vanishes at both zero-velocity band edges. An interior point source has constant Fourier weight there. The slow modes prolong retention in the interior. If the block is enlarged first, the arcsine velocity distribution \cite{konno} gives \(\lim_{m\to\infty}\theta_{\alpha}^{\mathbb Z}(m,y)/m=1/[2\sin(\pi y/2)]\ (\alpha=\mathrm f,\mathrm{last})\), consistent with the same inverse-threshold power.}
+{在 \(y=x_*\) 处，两种通过时间的 \(\epsilon\ln\theta\) 均趋于 \(K_0\)。半无限链从端点释放单格激发、固定至少两格时，相应系数为 \(K_0/3\)。硬边界使端点激发的正弦谱在两个零群速度带边同时消失，体内单格激发在两处却都有非零谱权重，慢模因此延长局域停留。先增大区块时，反正弦速度分布 \cite{konno} 给出 \(\lim_{m\to\infty}\theta_{\alpha}^{\mathbb Z}(m,y)/m=1/[2\sin(\pi y/2)]\ (\alpha=\mathrm f,\mathrm{last})\)，小阈值时同样具有 \(1/y\) 的幂律。}

@@ -1,0 +1,49 @@
+       d_min   gap_min  inst02  ever005  ever02  ever05
+T                                                      
+20.0       5 -0.191363       9        9       9       9
+30.0       7 -0.229200      12       12      12      12
+50.0       8 -0.250870      16       17      16      16
+80.0      11 -0.291742      22       22      22      21
+100.0     12 -0.299092      25       25      25      24
+108.0     13 -0.309115      26       26      26      25
+120.0     14 -0.311537      27       28      27      26
+150.0     16 -0.325002      31       31      31      30
+180.0     17 -0.340533      34       35      34      33
+200.0     19 -0.347627      36       37      36      35
+210.0     18 -0.351692      37       38      37      36
+at d zero, one, two, five, ten; signs can fail to settle in finite observation.
+d          0       1       2       5       10
+theta                                        
+20.0  -0.0046  0.0090 -0.0338 -0.1914  0.0069
+30.0   0.0038 -0.0081 -0.0224 -0.1951 -0.1129
+50.0   0.0228  0.0015 -0.0152 -0.1316 -0.2480
+80.0   0.0180  0.0118 -0.0092 -0.1122 -0.2595
+100.0  0.0142 -0.0032 -0.0154 -0.1018 -0.2672
+108.0  0.0161  0.0126 -0.0038 -0.0847 -0.2554
+120.0  0.0127  0.0131 -0.0039 -0.0690 -0.2576
+150.0  0.0017 -0.0041 -0.0009 -0.0666 -0.2232
+180.0 -0.0001  0.0005 -0.0103 -0.0591 -0.2182
+200.0  0.0046 -0.0062 -0.0089 -0.0720 -0.1987
+210.0  0.0048  0.0002 -0.0029 -0.0647 -0.1992
+sensitivity rows by T, current max |difference| and largest discrepancy in R0.02 since 20
+(144, 8, 4) (144, 16, 4) [(30, np.float64(0.00076), 0), (60, np.float64(0.00353), 0), (108, np.float64(0.00648), 1)]
+(144, 16, 4) (144, 16, 8) [(30, np.float64(0.00476), 1), (60, np.float64(0.00872), 1), (108, np.float64(0.01532), 1)]
+(144, 16, 8) (144, 24, 12) [(30, np.float64(0.00086), 0), (60, np.float64(0.00158), 0), (108, np.float64(0.00304), 0)]
+(144, 24, 12) (260, 24, 8) [(30, np.float64(0.00086), 0), (60, np.float64(0.00158), 0), (108, np.float64(0.00302), 0)]
+(260, 16, 6) (260, 24, 8) [(30, np.float64(0.00122), 0), (60, np.float64(0.00223), 0), (108, np.float64(0.00417), 1), (150, np.float64(0.00535), 1), (210, np.float64(0.00668), 1)]
+local effective power ever005 20 80 0.614
+local effective power ever005 60 120 0.558
+local effective power ever005 100 210 0.567
+test RMSE (fit c*f(t)+b on [35,90], test on all t>100) ever005 {'t': np.float64(4.57), 'sqrt(t)': np.float64(0.31), 'sqrt(t log(t))': np.float64(0.65), 't^(2/3)': np.float64(1.39)}
+local effective power ever02 20 80 0.601
+local effective power ever02 60 120 0.584
+local effective power ever02 100 210 0.565
+test RMSE (fit c*f(t)+b on [35,90], test on all t>100) ever02 {'t': np.float64(4.27), 'sqrt(t)': np.float64(0.37), 'sqrt(t log(t))': np.float64(0.45), 't^(2/3)': np.float64(1.15)}
+local effective power ever05 20 80 0.624
+local effective power ever05 60 120 0.595
+local effective power ever05 100 210 0.581
+test RMSE (fit c*f(t)+b on [35,90], test on all t>100) ever05 {'t': np.float64(4.06), 'sqrt(t)': np.float64(0.44), 'sqrt(t log(t))': np.float64(0.36), 't^(2/3)': np.float64(1.01)}
+local effective power d_min 20 80 0.553
+local effective power d_min 60 120 0.517
+local effective power d_min 100 210 0.525
+test RMSE (fit c*f(t)+b on [35,90], test on all t>100) d_min {'t': np.float64(1.94), 'sqrt(t)': np.float64(0.61), 'sqrt(t log(t))': np.float64(0.58), 't^(2/3)': np.float64(0.71)}

@@ -1,0 +1,2 @@
+cutoff,distance,theta,state_error_A,state_error_B,gap_error_upper,gap_lo,gap_hi
+62,9,65/4,0.000027557703,0.000027374952,0.0023751495,-0.01447543,-0.00972512

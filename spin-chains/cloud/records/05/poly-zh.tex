@@ -1,0 +1,33 @@
+\subsection{用局部矩判定熵的排序}\label{sec:poly}
+
+对单格态定义 $s=(1-2\rho_{11})^2$ 和 $u=4|\rho_{01}|^2$，有 $s+u\le1$。这里的 $u$ 只用于 XXX 单格判据。省略 $d,\theta$，记
+
+\begin{equation}
+ W(\lambda)=u_A(1-\lambda s_B)-u_B(1-\lambda s_A),\qquad
+ U=W(1/3),\quad V=W(1).\label{eq:witness}
+\end{equation}
+
+单格熵公式给出 $G=\tfrac12\int_0^1W(x^2)H(x^2)\,\mathrm dx$，其中 $H(\lambda)=\int_0^1[(1-z)D_1+zD_2]^{-1}\,\mathrm dz$，$D_1=(1-\lambda s_B)[1-\lambda(s_A+u_A)]$，$D_2=(1-\lambda s_A)[1-\lambda(s_B+u_B)]$。将两态的 $x^{-2}\ln[(1-sx^2)/(1-(s+u)x^2)]/2$ 对 $x$ 的积分相减即得。核 $H\ge1$ 且单调不减，按该核归一后的 $x^2$ 均值至少为 $1/3$。因 $W$ 是仿射函数，若 $U,V\le-g<0$ 则 $G\le-g/2$。以混合态逼近即可覆盖纯态端点。对格点或时间作归一化正权平均时，若存在 $\beta>0$ 使
+
+\begin{equation}
+ B_\beta=\overline{U+\beta V}
+       +\sqrt{\overline{(U-\beta V)^2}}<0 ,\qquad \beta>0 ,
+ \label{eq:four}
+\end{equation}
+
+则平均的支撑内必有一点满足 $G<0$。这是因为 $2\max(U,\beta V)=U+\beta V+|U-\beta V|$，而绝对值的平均不超过其均方根。平方项对每种制备至多用同一时刻的四份独立副本。因此可通过这些局部矩检验时间窗中的反转。
+
+这个判据在空间平均上的负裕量也受传播约束。给 $R\le d<2R$ 内的 $R$ 个格点相同权重，每格取相同的时间概率分布。设 $f_R$ 是其中满足 $G_d<0$ 的时空权重。其余位置有 $\max(U,\beta V)\ge0$，在任何位置均有 $\max(U,\beta V)\ge-\min(1,\beta)$。取平均并用式~\eqref{eq:mass}，得
+\begin{equation}
+ (-B_\beta)_+\le 2\min(1,\beta) f_R
+ \le 2\min(1,\beta)\min\{1,82\,\overline{\theta^2}/R^3\}.
+ \label{eq:shellw}
+\end{equation}
+因此，在 $|\theta|=O(R)$ 的弹道时间窗，负裕量至多为 $O(R^{-1})$。要寻找不随距离消失的负裕量，均方根观测时间至少应达 $R^{3/2}$ 量级。这一限制针对统一的空间取样，单个格点仍可能更早通过。
+
+在第 26 格、$133\le\theta\le135$ 内，逐时有 $U\le-0.0049001,\ V\le-0.0443141$。对充分条件中的多项式另作积分估计，在同窗得到 $B_1<-0.03533$。第 27 格在此窗的同一多项式估计尚不足以定号，直接熵估计仍能分辨表~\ref{tab:far} 的两个负区间。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.96\linewidth]{figures/late-windows.pdf}
+
+\caption{连续时间上界。左图为第 27 格各时间小区间上的熵差上界，阴影标出表~\ref{tab:far} 的两个负窗。右图为第 26 格 $W(1/3)$ 与 $W(1)$ 的上界，已计入相邻节点之间的插值余量。}\label{fig:late}\end{figure}

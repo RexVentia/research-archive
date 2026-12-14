@@ -1,0 +1,76 @@
+{
+  "2": {
+    "files": {
+      "train_p2.csv": {
+        "size_bytes": 9449,
+        "sha256": "e5dd983f5ebbe482a435d6c9114c8291932679c76cc4e989113407e059365d9b"
+      },
+      "train_p2.log": {
+        "size_bytes": 744,
+        "sha256": "4ee9c8528514c7092746cef4fa0ec35f4ec4613f05da6a60e4e5001da8ae14cd"
+      }
+    },
+    "timing": {
+      "command": [
+        "./adaptive",
+        "2",
+        "3000000",
+        "3000000",
+        "146",
+        "train_p2.csv"
+      ],
+      "started_utc": "2026-11-26T11:06:55.702385+00:00",
+      "exit_code": 0,
+      "wall_seconds": 282.2125569590062,
+      "user_cpu_seconds": 277.586324,
+      "system_cpu_seconds": 4.467469,
+      "maximum_resident_kib": 1780540
+    },
+    "moment_rows": 79,
+    "time_site_pairs": 7
+  },
+  "4": {
+    "files": {
+      "train_p4.csv": {
+        "size_bytes": 9762,
+        "sha256": "42da07d531d528beda916f969e8f48aae84132d05d3a1406d90fd75e70bced5a"
+      },
+      "train_p4.log": {
+        "size_bytes": 751,
+        "sha256": "191efb2b0a5869f8935139ff7be54f40f2f4438bd722538c165b3bb0dfc0960a"
+      }
+    },
+    "timing": {
+      "command": [
+        "./adaptive",
+        "4",
+        "1400000",
+        "1400000",
+        "146",
+        "train_p4.csv"
+      ],
+      "started_utc": "2026-11-26T11:06:48.381993+00:00",
+      "exit_code": 0,
+      "wall_seconds": 618.0670462120033,
+      "user_cpu_seconds": 606.766133,
+      "system_cpu_seconds": 10.709889,
+      "maximum_resident_kib": 4684336
+    },
+    "moment_rows": 83,
+    "time_site_pairs": 7
+  },
+  "intervals": {
+    "size_bytes": 431,
+    "sha256": "f344b8cebaecd3d4e00b7b6f6b8b830c5279e725646b2756ca53959b3b147315"
+  },
+  "source_sha256": "300fd82743a4d7dd92754b56ef1941817d2173f0e3b43953d6ef6775e39dbf1d",
+  "verifier_sha256": "ec7a9d7974051fe59e6d6e8b9099d404c29be1c8f90ef17235990a81ddacf6b4",
+  "binary_sha256": "007d3a96e699b834a45d59b875ad932e19b061bce3c90f5edb13893c6d791f08",
+  "compilation": [
+    "g++ (Debian 14.2.0-19) 14.2.0",
+    "g++ -std=c++17 -O3 -march=native -Wall -Wextra ../adaptive.cpp -o adaptive",
+    "host architecture x86_64",
+    "Python 3.12.14",
+    "NumPy 2.3.5"
+  ]
+}

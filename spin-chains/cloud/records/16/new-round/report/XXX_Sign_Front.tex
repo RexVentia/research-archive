@@ -1,0 +1,98 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=17mm,bottom=18mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,xcolor,graphicx,booktabs,hyperref}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .6pt
+\XeTeXgenerateactualtext=1
+\linespread{1.12}
+\setlength{\parskip}{4pt}\setlength{\parindent}{2em}\setlength{\emergencystretch}{3em}
+\definecolor{deep}{HTML}{265762}
+\hypersetup{colorlinks=true,allcolors=deep,pdftitle={原倾角 XXX 链的反转前沿、纠缠尾与远场判据}}
+\newcommand{\hd}[1]{\section*{\color{deep}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 原倾角 XXX 链的反转前沿与远场判据}\\[3pt]
+{\large 半无限链的连续时空证书、纠缠尾及剩余问题}\\[3pt]
+{\small 研究记录　·　2026 年 11 月 26 日}
+\end{center}
+\hd{1　反转抵达的最远格点会回退}
+半无限铁磁 XXX 链在端点 \(d=0\) 开启纵场。令 \(\theta=Jt\)，\(K=n_0+\sum_{j\ge0}(I-\mathrm{SWAP}_{j,j+1})/2\)。原稿的均匀积态为 \(\bigotimes_j(\sqrt{1-p}|0\rangle+\sqrt p|1\rangle)\)，\(p_A=1/2,\ p_B=1/4\)。记单格不对称度 \(\Delta=S(\rho_{\rm diag})-S(\rho)\)，熵差 \(G_d=\Delta_{A,d}-\Delta_{B,d}\)。初始排序在每格都是 \(G_d>0\)，以后以 \(G_d<0\) 判定反转。
+
+对每个实数时间 \(12\le\theta\le20\)，下列三个结论同时成立。最紧的外区正裕量出现在第 16 格附近。
+\begin{center}\begin{tabular}{@{}ll@{}}\toprule
+格点条件&真实熵差（nat）\\\midrule
+\(d=\lfloor\lambda\sqrt\theta\rfloor,\quad 1\le\lambda\le7/4\)&\(G_d\le-0.05991680\)\\
+\(d=\lfloor3\sqrt\theta\rfloor\)&\(G_d\ge+0.08732802\)\\
+\(d\ge10\)（整个外侧半线）&\(G_d\ge+0.00181466\)\\\bottomrule
+\end{tabular}\end{center}
+定义 \(R_-(\theta)=\max\{d:G_d(\theta)<0\}\)，考察当时仍在反转的最远格点。逐时间小区间核对，得到
+\[
+R_-(16)=9,\qquad R_-(17.5)=8,\qquad R_-(19.125)=9 .
+\]
+每一项都排查了整个外侧半线。在这八个时间单位里，第 9 格恰好有三个简单零点，依次正转负、负转正、正转负。这完整确定了最远反转位置何时等于 9。从淬火开始累计到访过的最远位置会掩盖中间的回退。以上结论允许反转区内部有空缺。
+\begin{center}\includegraphics[width=\linewidth]{signs.pdf}\end{center}
+{\small 颜色表示每个格点在相应整段时间内的认证符号，灰色表示现有界跨过零。三个黑点为上述最远位置。图中只画到第 19 格，证明用到了所有更远格点的界。}
+
+\newpage
+\hd{2　离任意远处的反转还差什么}
+原制备的连续距离纪录仍是 \(1\le d\le14\) 逐格有严格负号。对上一轮保留的演化轨迹重新比较，取全部算到 \(\theta=1000\) 的七套参数，对每格选取一个七套参数共同的采样时刻。每个 \(d=1,\ldots,87\) 都通过 \(G_d<-0.02\) nat 的检验。第 87 格在 \(\theta=1000\) 的七组范围为 \([-0.0397,-0.0218]\) nat（向外取整）；第 88 格对应范围为 \([-0.0247,-0.0025]\) nat。换时间步和键维的离散范围不能给出半无限链的误差证书。
+\begin{center}\includegraphics[width=\linewidth]{grid.pdf}\end{center}
+\textbf{一条更有希望的观测路径。} 对每格令 \(y=\langle n_d\rangle,\ c=\rho_{01},\ v=y(1-y)\)。将整体纯态按该格测到 0 或 1 分为两个归一化的条件环境态，记它们等先验的迹距离为 \(T\)。则 \(T^2=1-|c|^2/v\)。设 \(F(v)=h((1-\sqrt{1-4v})/2)\)，其中 \(h\) 为二元熵，有
+\[
+             \Delta=F(v)-F(vT^2).
+\]
+固定 \(T\) 时此式随 \(v\) 不减，固定 \(v\) 时随 \(T\) 不增。前一项单调性来自 \(vF'(v)\) 随 \(v\) 增大；参见附件的推导。因此只要在同一格、同一时刻
+\[
+  0.4\le y_B\le0.6,\qquad T_B^2\le0.05,\qquad T_A^2\ge0.18 ,
+\]
+便有 \(G_d<-0.1044\) nat，对 A 的占据无需另作限制。更强的环境区分意味着两条单格电荷分支在链的其余部分留下了更易区分的记录，相干因而受抑制。
+
+在 \(1.85\le(d+1/2)/\sqrt\theta\le2.05,\ 500\le\theta\le1000\) 内，九套参数共 4491 个已完成的采样组合给出 \(y_B\simeq0.426\text{--}0.444,\ T_B^2<0.035,\ T_A^2>0.365\)。同一思路在半无限链上已有严格有限距离核对。例如 \(d=14,\theta=36.5\)，占据熵差为正且至少为 \(0.04457\) nat，\(G_d<-0.01124\) nat，\(T_A^2-T_B^2>0.05884\)。数据建议取 \(\theta_d=((d+1/2)/1.94)^2\)。若能对每个充分大整数 \(d\) 在此证明上述三界，任意远逐格反转即成立。这个量子动力学下界仍待证明。
+
+\newpage
+\hd{3　纠缠会到达每一格，前缘外的大小可以计算}
+\textbf{全时结论。} 对任意 \(0<p<1\) 和任意有限 \(\theta\ne0\)，演化后的纯态跨每个非平凡空间二分均有纠缠。因而单格态在所有格点都严格正定。对指定的任意两格，允许在其他有限多个格点做局域测量并保留某个正概率结果，则这两格的条件态可以纠缠。
+
+守荷使不同倾角共享同一个连续的复振幅函数 \(f\)，两者的差异来自初始计算基组态的权重。若空间的两部分保持乘积，跨分区的每个二阶振幅行列式都必须消失。选择全空背景，再于各侧各翻转一个自旋，只需求解单粒子与双粒子传播。两粒子在相邻格的接触产生源项，恰等于相邻单粒子行和之差的平方的一半。固定非零时间与一格 \(d\)，令另一格 \(x\) 趋远，其主项含端点传播因子
+\[
+ U_{d0}(\theta)=e^{-i\theta}i^d[J_d(\theta)-iJ_{d+1}(\theta)] .
+\]
+相邻两阶贝塞尔函数在非零实轴无共同零点，其他接触点的贡献相对趋零，故该行列式严格非零。局域测量后的条件纠缠来自有限概率分支，无须同时测量无限多个自旋。
+
+\textbf{联合极限。} 对每种实际倾角，若 \(d\to\infty,\ 1\le\theta_d=o(d)\)，真实的单格纠缠熵满足
+\[
+ \frac{\ln S(\rho_{p,d}(\theta_d))}{d\ln(d/\theta_d)}\longrightarrow-2 .
+\]
+行列式 \(\det\rho_{p,d}\) 也有相同极限。例如沿 \(\theta_d=\sqrt d\)，熵的对数首项为 \(-d\ln d\)。上界来自实时间态的有限链截断。下界来自确切的两粒子碰撞振幅与有限后选的成功概率，其余多体态始终计入。证明保留了大阶贝塞尔函数的归一化因子，以便在 \(\theta_d\) 随距离增长时控制误差。固定 \(0<\theta<1\) 的版本同样有 \(\ln S/(d\ln d)\to-2\)。
+
+这个量级说明，非零纠缠可以远早于一次可分辨的排序变号出现。两种制备在这一区域有同一个对数首阶；决定 \(\theta\asymp d^2\) 排序的典型背景并未由这个尾部公式给定。固定距离取另一种极限 \(\theta\downarrow0\)，混合熵比 \(S(\rho_{A,d})/S(\rho_{B,d})\to16/9\)。
+
+\textbf{固定格点的晚时问题。} 严格正定使原两态的 \(G_d\) 在 \(\theta>0\) 实解析，初值严格为正，因此有限时间内的打平时刻必为有限个。若存在无穷多次再交叉，它们只能在时间趋于无穷时累积。另可证明，若某列越来越长的时间窗内端点的平均单格混合度 \(1-|\langle\boldsymbol\sigma_0\rangle|^2\) 趋零，则每个固定有限区块都依时间平均迹距离趋向全零真空。该前提目前并未对原两种倾角建立。
+
+对“相干矢量旋转导致平均抵消”的疑点，还可控制端点复相干本身的功率谱。在长观察窗的任何平稳极限中，若记该谱为 \(\nu\)，则 \(\nu([-\delta,\delta])=o(\delta^{2/3})\)。其原因是频带内的端点力矩可以写成空间加权总自旋的时间导数与自旋流之和，而所有键的自旋流平方和受注入能量约束。因此若端点平方相干的长窗均值保持正值，必有一部分功率留在离零的有限频带内。有限频率旋转及两种倾角的相对大小仍是可能的晚时问题。
+
+\newpage
+\hd{4　如何把证书推进到下一格}
+第一页的连续时间证书使用两项有界的双副本矩，即单格混合度和纵向磁化平方。先在时间节点用半无限态的残差和有理运算包住这两个矩，再以守恒能量的有限阶矩控制其四阶时间导数，最后逐小区间包住真实的冯诺依曼熵。这避免直接对接近纯态的熵求高阶导数。在 \(d\ge30\)，直接用右端缺陷的指数传播界覆盖无限尾部。
+
+最远位置取 9、8、9 的三个严格时间段分别包括
+\[
+ [255/16,263/16],\qquad [273/16,287/16],\qquad [297/16,319/16].
+\]
+第 9 格的三个零点记为 \(\theta_1,\theta_2,\theta_3\)，向外舍入到三位小数后分别落在 \((15.693,15.704)\)、\allowbreak \((16.795,16.809)\) 和 \((18.273,18.296)\)。每个根邻域都用四节点插值导数的 Peano 核控制了误差，证明导数保持严格同号；其余时间又逐段排除了零点。因此在本时间窗内，\(R_-=9\) 恰发生于 \((\theta_1,\theta_2)\cup(\theta_3,20]\)，合计时长严格介于 \(2.7968\) 与 \(2.8413\) 之间。
+
+\textbf{第 15 格的具体预算。} 已有 \(d=15,\theta=54\) 的高键维试算给出 \(G_d\simeq-0.12070\) nat。用张量扫描内各键舍弃分量的正交性和新的单比特熵连续性常数估计，计入记录的奇异值舍弃量后，尚有约 \(0.04378\) nat 的负号余量留给其余误差。旧轨迹缺少逐步保存的张量态，不能从旧表直接判定最终误差。
+
+\textbf{可独立检验的传播方法。} 令 \(Q(z)=1+iz/2-z^2/12,\ P(z)=\overline{Q(z)}\)（\(z\) 实）。对任意试探态快照 \(v_j\) 和步长 \(h_j\)，\(\Theta=\sum h_j\)，有
+\begin{align*}
+ \|e^{-i\Theta K}\Omega-v_M\| \le{}&
+ \|\Omega-v_0\|+\frac{\|K^5\Omega\|}{720}\sum_jh_j^5\\
+ &+\sum_j\|Q(h_jK)v_{j+1}-P(h_jK)v_j\|.
+\end{align*}
+Padé 商 \(P/Q\) 是酉的，且 \(1/|Q|\le1\)，使局部残差可以逐步相加。原两态的 \(\|K^5\Omega\|^2\) 精确为 \(9053/256\) 与 \(11333/512\)。在 \(d=3,\theta=5\)，将试探态取整，再用整数算术核对全部半线残差，得到 \(\det\rho_A+|(\rho_B)_{01}|^2-1/4>0.02150\)，独立确认该点反转。对 \(d=15\) 的大规模张量快照，剩余工作是同样严格地收缩残差的范数。
+
+{\small\textbf{附包。} 包含碰撞定理、联合渐近证明、半线连续符号证书、最远格点计算、Padé 检验、短时展开、环境可区分度数据和复算输入。\par
+贝塞尔函数公式见 NIST DLMF 的\href{https://dlmf.nist.gov/10.6}{递推关系}、\allowbreak \href{https://dlmf.nist.gov/10.9}{积分表示}和\href{https://dlmf.nist.gov/10.17}{大参数渐近}。畴壁的经典角点比较见 Misguich 等人，\href{https://arxiv.org/abs/1905.08756}{SciPost Phys. 7, 025 (2019)}。}
+\end{document}

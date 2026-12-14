@@ -1,0 +1,137 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=19mm,bottom=21mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,graphicx,booktabs,xcolor,hyperref}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .45pt
+\XeTeXgenerateactualtext=1
+\linespread{1.16}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\definecolor{deep}{HTML}{20576A}
+\hypersetup{colorlinks=true,allcolors=deep,pdftitle={固定倾角 XXX 链的反转与回归}}
+\newcommand{\head}[1]{\section*{\color{deep}#1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\begin{center}{\LARGE\bfseries 固定倾角 XXX 链的反转与回归}\par
+{\large 瞬时熵、端点回归和向远端移动的负差值区域}
+\end{center}
+取半无限自旋链 \(K=n_0+A,\ A=\sum_{j\ge0}h_j,\ h_j=(I-\mathrm{SWAP}_{j,j+1})/2\)，时间单位 \(\theta=Jt\)。初态为
+\(\Omega_p=\bigotimes_{j\ge0}(\sqrt{1-p}\ket0+\sqrt p\ket1)\)。
+比较固定的 \(p_A=1/2,\ p_B=1/4\)。下文 \(\Delta_{p,d}\) 是第 \(d\) 格按自旋占据去相干前后的冯诺依曼熵差，\(G_d=\Delta_{A,d}-\Delta_{B,d}\)，初值 \(G_d(0)=\ln2-h(1/4)\simeq0.130812\) nat。
+
+\textbf{严格结果。} 在原半无限链上，边界场点至少出现 5 次排序反转，相邻格点至少出现 13 次。对两组初态、任意 \(\theta>0\)，端点瞬时不对称度均严格小于各自初值。对任意起点，每个长度 \(2\pi\) 的时间窗内，平均瞬时不对称度也有严格而统一的亏损。对远处，沿任一固定速度向外扩张的区域 \(d\ge v\theta\)，同时反转的格点数有与时间无关的上界。定理仍容许远处格点依次经历反转。
+
+\begin{center}\includegraphics[width=\linewidth]{figures/xxx_negative_front.png}\end{center}
+{\small 左图为 260 格有限链的时间演化。蓝色表示排序反转，虚线为检验曲线 \(d=1.2\sqrt{\theta}\)。右图是截至横坐标时刻、曾达到指定负值幅度的最远采样距离。两图均为数值结果。}
+
+\textbf{尚待证明的部分。} 在 \(\theta\le210\) 的数据中，负差值区域持续向外，并且深负值与误差对照的尺度明显分开。有限时间窗容许最终停滞、变浅、继续扩张以及对数修正等多种晚时行为。固定 \(d\) 的最终瞬时符号，以及对每个足够大的 \(d\) 是否存在负值时刻，仍为两个独立的开放问题。
+
+\newpage
+\head{1　为什么端点在正时间不能完全回归}
+记 \(y_p(\theta)=\langle n_0\rangle_\theta\)。总能量恒等于 \(p\)，各交换项为非负投影，故
+\[
+ E_p(\theta)=\langle A\rangle_\theta=p-y_p(\theta)\ge0,\qquad
+ \Delta_{p,0}(\theta)\le h(y_p(\theta)).
+\]
+\(h\) 是二元熵。若 \(y_p(\theta)=p\)，所有邻键交换投影都湮灭当时的态。在以 \(\Omega_p\) 为参考真空的希尔伯特空间中，用有限缺陷集标记正交基。被一切相邻交换固定的向量，必须在由所有有限支撑置换生成的群的每一个轨道上取相同振幅。任何非空有限缺陷集的轨道都无限，平方可和迫使其振幅为零。于是在该时刻整个态只能等于初态乘一个相位。
+
+完全回归对初态谱测度 \(\mu_p\) 的支撑有很强的限制。若在正时间有 \(\ee^{-i\theta K}\Omega_p=\ee^{i\phi}\Omega_p\)，支撑将落在间隔 \(2\pi/\theta\) 的离散集上。我们证明，零是支撑的右聚点。
+
+写 \(L_p(s)=\langle\Omega_p,\ee^{-sK}\Omega_p\rangle\)，此处 \(s\) 为虚时间。有限体积中，按伯努利乘积测度的平方根作相似变换，\(-A\) 逐键成为速率 \(1/2\) 的相邻交换生成元，\(n_0\) 成为端点占据的乘法算符。由 Feynman--Kac 公式，在独立的速率 1 泊松时钟响起时检查端点。给初始格点编标签并随交换移动，若 \(M_s\) 个不同标签曾被检查，则通过全部检查的概率为 \((1-p)^{M_s}\)。有限开链递增时，交换能量的正二次型单调收敛；有限时间的泊松检查几乎必然只涉及有限范围的祖先标签。取极限给出
+\[
+ L_p(s)=\mathbb{E}(1-p)^{M_s}
+ \ge (1-p)^{\,1+2\sqrt{s}} .
+\]
+最后一步用 Jensen 不等式。被检查的标签一定曾到过端点；将各标签的首次到达概率相加，至多为 \(1+\mathbb E\max_{u\le s}|X_u|\)，其中 \(X\) 是方差为 \(s\) 的全线随机游走。Doob 不等式给出上述上界。因而初态的谱不可能与零隔着正能隙。零本身也没有本征向量：零能要求每个交换投影和 \(n_0\) 都湮灭该向量，而唯一的交换不变向量 \(\Omega_p\) 满足 \(\|n_0\Omega_p\|^2=p>0\)。
+
+所以 \(y_p(\theta)<p\) 对所有正时间成立。对本文的 \(p\le1/2\)，有
+\(\Delta_{p,0}(\theta)\le h(y_p(\theta))<h(p)\)。这里没有把虚时间的概率曲线解析延拓为实时间曲线；它只用于排除等距谱支撑。技术附件还从排斥过程直接给出 \(-\ln L_p(s)=\Theta_p(\sqrt s)\)。
+
+\newpage
+\head{2　每个场进动周期都有可定量的损失}
+定义实时间返还振幅 \(F_p(u)=\langle\Omega_p,\ee^{-iuK}\Omega_p\rangle\)。任取起点 \(s\)，从同一向量 \(\Psi_s\) 比较完整演化 \(\Psi_{s+u}\) 与单独场项的演化 \(\phi(u)=\ee^{-iu n_0}\Psi_s\)。取 \(T=2\pi\) 后，\(\phi(T)=\Psi_s\)。内积的导数只有交换项，故
+\[
+ |1-F_p(T)|\le\int_0^T
+      \sqrt{\langle \phi(u),A\phi(u)\rangle E_p(s+u)}\,\dd u.
+\]
+场旋转只改变一个相邻交换投影，其期望至多增加 1。因此根号内第一因子至多 \(p+1\)。这也可从有限链出发：界与体积无关，右侧的 \(E_p=p-\langle n_0\rangle\) 可由局域观测取极限。得到对\textbf{每一个}起点均成立的估计
+\[
+ \boxed{\displaystyle
+ \frac1{2\pi}\int_s^{s+2\pi}E_p(u)\,\dd u
+ \ \ge\ \frac{|1-F_p(2\pi)|^2}{4\pi^2(1+p)}.}
+\]
+先以旋转自旋的有限缺陷集作整数多项式传播，在 \(u=25/4\) 提取空配置的复振幅，加入全空间残差。利用 \(|F_p'(u)|\le\int\lambda\,\dd\mu_p=p\) 和 \(25/4<2\pi<44/7\) 外包 \(F_p(2\pi)\)。保留 3725 个配置时，两组在 \(25/4\) 的态范数误差均小于 \(3.2\cdot10^{-9}\)。下表的区间和下界均向保守方向舍入。
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}\toprule
+\(p\)& \(\Re F_p(2\pi)\)& \(\Im F_p(2\pi)\)& 周期平均 \(E_p\) 下界\\\midrule
+\(1/2\)& \([0.35215,0.38787]\)& \([-0.52135,-0.48562]\)& \(0.01030186\)\\
+\(1/4\)& \([0.62630,0.64417]\)& \([-0.32097,-0.30310]\)& \(0.00442411\)\\\bottomrule
+\end{tabular}\end{center}
+因此先计算各个时刻的真实 \(\Delta_{p,0}\)，再对任一这样的区间取平均，有
+\[
+ \overline{\Delta}_{1/2,0}<0.692936,\qquad
+ \overline{\Delta}_{1/4,0}<0.557424\quad\text{（nat）}.
+\]
+这里直接使用 \(h\) 的凹性和 \(y_p=p-E_p\)，没有用复数相干在平均时的相位抵消。两式各自是单个制备的上界，彼此比较不足以决定 \(G_0\) 的符号。
+
+另一个独立检验来自守恒三阶矩 \(\langle K^3\rangle=p+p(1-p)/2\)。结合相邻两自旋的相关函数可以约束近回归时刻的比例：熵差距初值至多 \(\eta\) 的时间，在任意渐长窗口内的上密度分别为 \(O(\eta^{1/4})\)（\(p=1/2\)）和 \(O(\sqrt\eta)\)（\(p=1/4\)）。完整的局域运动方程、正性条件和量词见附件。
+
+\newpage
+\head{3　固定格点的符号与移动的负值区}
+两种制备在每个格点都从正差值出发。用有理区间验证的异号时刻给出两条下界：端点 \(d=0\) 在 \(\theta\le57/2\) 至少反转 5 次；近邻 \(d=1\) 在 \(\theta\le55/2\) 至少反转 13 次。近邻的 13 个见证时刻依次为
+\[
+2,\ 7/2,\ 11/2,\ 7,\ 17/2,\ 10,\ 15,\ 16,\ 18,\ 39/2,\ 21,\ 45/2,\ 55/2 .
+\]
+它们从负号开始严格交替。最窄的见证是 \(G_1(15)\in[-0.00008631,-0.00008617]\) nat。端点的五个交替见证在 \(13/2,25/2,39/2,47/2,57/2\)。两组均保留 1,472,221 个有限缺陷配置，逐步把所有未保留配置的残差计入范数误差。连续性使每一对异号见证之间至少有一次反转；见证之间也可能出现额外反转。
+\begin{center}\includegraphics[width=.92\linewidth]{figures/fixed_signs.png}\end{center}
+{\small 横坐标为通过符号检验的时刻，蓝色上三角为正，红色下三角为负。零时刻的正号由初态直接给出。}
+
+为查看远场，用物理自旋基的矩阵乘积态演化到 \(\theta=210\)。主计算为 260 格、最大键维 24、步长 \(1/8\)，对照为同链长、键维 16、步长 \(1/6\)。下表 \(R_{.02}\) 是截至该时刻、曾有采样值低于 \(-0.02\) nat 的最远距离，\(d_{\min}\) 是\textbf{当时}负值最深的位置。
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+\(\theta\)& \(d_{\min}\)& \(G_{d_{\min}}\)（nat）& \(R_{.02}\)\\\midrule
+30&7&\(-0.2292\)&12\\
+80&11&\(-0.2917\)&22\\
+120&14&\(-0.3115\)&27\\
+150&16&\(-0.3250\)&31\\
+180&17&\(-0.3405\)&34\\
+210&18&\(-0.3517\)&37\\\bottomrule
+\end{tabular}\end{center}
+在 \(\theta=210\)，所有格点上两套计算的最大差为 \(0.00668\) nat。这是数值敏感性比较。沿 \(d=\lfloor1.2\sqrt\theta\rfloor\)，从 30 到 210 每隔 0.5 取样，读数全低于 \(-0.18\) nat。最后一个采样值为 \(G_{17}\simeq-0.33986\)；同时，位于 \(d=\lfloor0.3\theta\rfloor=63\) 的读数是 \(+0.10462\)。改用负值幅度 \(0.005\) 或 \(0.05\) 时，终点的历史半径分别为 38 或 36。用早段数据拟合、留出后段检验时，\(\sqrt\theta\) 和 \(\sqrt{\theta\ln\theta}\) 都比线性拟合准确，两者的优劣会随负值阈值改变。
+
+能直接解决任意远格点问题的充分条件是，存在 \(c>0\) 使
+\(\limsup_{\theta\to\infty}G_{\lfloor c\sqrt\theta\rfloor}(\theta)<0\)。
+因为沿连续 \(\theta\) 取整后的路径经过每一个充分大的整数格点。这项充分条件目前只有有限时间数值支持。它也不决定固定 \(d\) 在负值区域向外移走以后如何排序。
+
+\newpage
+\head{4　远场能严格排除哪种反转图像}
+设 \(q_{p,j}=1-\langle a_p|\rho_{p,j}|a_p\rangle\)，即朝向偏离其自身初始自旋的概率，定义 \(M_{2,p}=\sum j^2q_{p,j}\)。场项恰好乘以零权重。用 \(s_j=\langle h_j\rangle\) 表示该键的单态权重。在初态方向的量子化基底，缺陷数电流在单态与有一个缺陷的对称三重态之间矩阵元模为 \(1/2\)。两格约化态的正性给
+\[
+ |\langle I_j\rangle|\le \sqrt{s_j(q_{p,j}+q_{p,j+1})}.
+\]
+对键求和并用 \(\sum s_j\le p\)，写 \(N_p=\sum q_{p,j}\)，得到
+\[
+ |M'_{2,p}|\le \sqrt{p(8M_{2,p}+2N_p)},\qquad
+ M_{2,p}(\theta)\le \sqrt{2p}\,\theta+\tfrac52 p\theta^2 .
+\]
+第二式用 \(N_p\le1+M_{2,p}\) 积分而得。可先在有限开链证明，再对固定有限部分取极限，最后单调扩大求和区。
+
+对这两种倾角，用单比特 Bloch 球可证明，若 \(q_{A,j},q_{B,j}\le1/128\)，则 \(G_j>0.013\) nat。该常数的有理数校验见附件。故
+\[
+ \#\{j\ge R:G_j(\theta)\le0\}
+ \le \frac{128}{R^2}\big[M_{2,1/2}(\theta)+M_{2,1/4}(\theta)\big].
+\]
+在 \(R=v\theta\)、\(v>0\) 固定时，上界有界。也就是说，一片以固定速度向外扩展且在同一时刻有正比例格点反转的区域无法形成。对于任意沿这样的远场移动、宽度趋于无穷的观测窗，逐格差值的空间平均趋于初始正差。若要求 \([R,2R]\) 内有固定正比例的格点同时反转，则必须 \(\theta\gtrsim R^{3/2}\)；这个下界不适用于各格分别取时间的首次反转。
+
+\textbf{沿移动的单格。} 上述计数还推出对几乎每个固定 \(v>0\)，在 \(j=\lfloor v\theta\rfloor\) 上时间平均的 \(G_j(\theta)\) 趋于初始正差。证明是在任意有限非零速度区间对 \(\sum q\) 换元积分，再用 Fubini 和单比特熵的连续性。例外速度以及少量短暂反转仍然可能。这一陈述与固定格点 \(\theta\to\infty\) 的问题有不同的量词。
+
+\textbf{文献背景。} 半无限对称排斥过程的边界流和存活概率参见
+Grabsch 等，\href{https://doi.org/10.1103/PhysRevLett.133.117102}{Phys. Rev. Lett. 133, 117102 (2024)}；
+Sharma 等，\href{https://arxiv.org/abs/2405.00654}{Phys. Rev. E 113, L052101 (2026)}。
+这里的实时间不等式使用本文的能量与谱比较，远场变号并未从经典扩散律推出。
+\end{document}

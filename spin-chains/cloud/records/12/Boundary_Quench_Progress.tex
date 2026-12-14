@@ -1,0 +1,153 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=21mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,xcolor,graphicx,booktabs,hyperref}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .6pt
+\XeTeXgenerateactualtext=1
+\linespread{1.13}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\definecolor{deep}{HTML}{225968}
+\hypersetup{colorlinks=true,allcolors=deep,pdftitle={边界淬火后的远场反转与局域排序}}
+\newcommand{\head}[1]{\section*{\color{deep}#1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\tr}{\mathrm{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\input{distance_numbers.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 边界淬火后的远场反转与局域排序}\par
+{\large 原倾角 XXX 链的研究进展与项目成果汇总}\par
+{\small 2026 年 11 月 26 日}
+\end{center}
+在半无限铁磁 XXX 链上，给端点施加纵场。两次实验使用相同的哈密顿量，各自从均匀倾斜积态出发。设 \(d\) 是距场点的键数，\(\theta=Jt\)，\(G_d=\Delta_{A,d}-\Delta_{B,d}\) 为冯诺依曼不对称度之差。初始所有格点都有 \(G_d(0)=\ln2-h(1/4)\simeq0.130812>0\)。我们要判断，每个充分远的格点是否都存在一个 \(G_d<0\) 的时刻。
+
+\textbf{距离纪录。} 原无限系统在 \(1\le d\le\recordD\) 的每个整数距离都已有严格负值见证。不同距离允许取不同的时刻。端点在 \(\theta\le28.5\) 至少反转 5 次，相邻格在 \(\theta\le27.5\) 至少反转 13 次。
+
+\textbf{对任意远格点已知什么。} 无论常数 \(C\) 取多大，把观测时间限制在 \(0\le\theta\le Cd\)，任取长度随 \(d\) 发散的子时间窗，其中排序反转的时间比例一定趋于零。这给出了真正覆盖无限距离的约束。它允许短暂反转，也允许较宽的反转区在更晚时刻到达。
+
+\textbf{什么量可能决定更晚的反转。} 当两组单格相干模方之差 \(u_B-u_A\) 在某时间窗的平均大于 \(0.05415653\ldots\)，该格在窗内必发生反转。有限时间的严格证书表明，局域混合度差异能够压过占据给出的相反排序。有限链模拟提示，\(\theta\) 为 \(d^2\) 量级时，这个判据尤其值得检验。
+\begin{center}\includegraphics[width=\linewidth]{figures/comparison.pdf}\end{center}
+{\small 左：半无限链的严格区间，在每个距离取 \(\theta=d^2/4\)；两项相减得到实际熵差。右：260 格有限链在另一个时间窗内的模拟值；两条线采用不同键维及步长，大部分相互覆盖。右图各点不代表严格的无限链误差区间。}
+
+\newpage
+\head{1　原制备下，最远能严格确认到哪里}
+用 \(n_0=\ket{1}\langle1|_0\)、\(h_j=(I-\mathrm{SWAP}_{j,j+1})/2\)，哈密顿量写为
+\[
+ K=n_0+\sum_{j\ge0}h_j,\qquad
+ \Omega_p=\bigotimes_{j\ge0}\left(\sqrt{1-p}\ket0+\sqrt p\ket1\right),
+ \qquad (p_A,p_B)=(1/2,1/4).
+\]
+记 \(h\) 为使用自然对数的二元熵。对于单格约化态 \(\rho_p\)，\(y_p=\langle n_d\rangle_p\)，定义 \(J_d=h(y_A)-h(y_B)\) 和 \(M_d=S(\rho_A)-S(\rho_B)\)。精确地有 \(G_d=J_d-M_d\)。由于每种制备的整体态都是纯态，\(S(\rho_p)\) 同时衡量该格与其余自旋的纠缠。
+
+\textbf{逐格负号。} 原稿已覆盖第 1 至 8 格，第一轮延拓给出第 9 至 12 格。新增计算以各自倾斜初态作为基底真空，用稀疏整数多项式推进含任意有限数缺陷的态。在每一步对未保留的振幅计算残差，并用酉性将其转成完整半无限链上的范数误差。最后由保真度约束两组单格熵。下表列出代表性见证，均向外舍入。对第 14 格的整数矩，另一种保真度误差估计独立得到上界 \(-0.00128886\) nat。两种计算使用同一组传播数据。
+\begin{center}\begin{tabular}{@{}rcc@{}}\toprule
+距场点 \(d\)&\(\theta\)&\(G_d(\theta)\)（nat）\\\midrule
+12&27&\([-0.01853,-0.00827]\)\\
+\distanceRows
+\bottomrule\end{tabular}\end{center}
+
+\textbf{反转由哪一项产生。} 在另一组指定时刻 \(\theta=d^2/4\)，无限链区间算术对 \(d=4,5,6,7,8,9\) 给出的符号依次为 \(+, -, -, +, -, -\)。在 \(d=5\)，占据贡献 \(J_5\simeq+0.036708\)，混合贡献 \(M_5\simeq+0.045140\)，于是 \(G_5\simeq-0.008432\)。在 \(d=9\)，\(J_9>0.02060\)，真实差值却有 \(G_9<-0.03781\)。这两个例子中，两态局部朝向和占据均不足以判断排序。第 7 格的正号同样严格，它只排除了这一个时刻，其他时刻已有负号。
+
+\textbf{靠近边界。} \(G_0,G_1\) 的 5 次与 13 次变号均由相邻异号时刻之间的连续性证明，是次数下界。在 \(\theta=19.5\)，\(G_0<-0.0102\) 与 \(G_1>+0.0105\) 同时成立。至今没有给出固定 \(d\) 在 \(\theta\to\infty\) 时的最终符号。
+
+\newpage
+\head{2　无限距离定理：线性时间窗中的反转}
+固定任意 \(0<C<\infty\)，令整数距离 \(d_n\to\infty\)，时间窗 \(I_n=[s_n,s_n+L_n]\) 满足 \(s_n\ge0,\ L_n\to\infty,\ s_n+L_n\le C d_n\)。对原两种倾斜制备，有
+\[
+ \frac{1}{L_n}\int_{I_n}|G_{d_n}(\theta)-G_{d_n}(0)|\,\dd\theta\to0,
+ \qquad
+ \frac{|\{\theta\in I_n:G_{d_n}(\theta)\le0\}|}{L_n}\to0 .
+\]
+另有移动探测器版本。对每一个固定 \(v>0\)，沿 \(d(\theta)=\lfloor v\theta\rfloor\)，同样结论对所有趋长的时间窗成立，且一致于起点。这里对每个时刻先求真实不对称度，因此相位平均抵消不能产生这项结论。
+
+\textbf{为什么能证明。} 记初始单格向量为 \(a_p\)，缺陷概率 \(q_{p,j}=1-\langle a_p|\rho_{p,j}|a_p\rangle\)。已有的交换电流不等式给出
+\[
+ \sum_j j^2 q_{p,j}(\theta)\le
+ B_p(\theta):=\sqrt{2p}\,\theta+\tfrac52p\theta^2 .
+\]
+把探测器平移到原点。对任何固定半径 \(R\) 和 \(d\ge2R\)，该窗口中的缺陷总量至多 \(4B_p(\theta)/d^2\)。在 \(\theta\le Cd\) 上，这是独立于 \(R\) 的常数。逐个窗口取时间平均的局域极限，再令 \(R\to\infty\)，所得状态有有限平均缺陷数，能在全线初始真空的有限缺陷希尔伯特空间中用迹类密度矩阵表示。其依据是：极限态在大窗口外的缺陷概率和趋零，投影该部分到真空只产生趋零的迹距离。
+
+边界已退到无穷远。在任一固定时间步，有限传播估计使窗口内的演化趋向均匀全线演化。对越来越长的时间窗求平均，端点项消失，因此极限态在均匀链的一步演化下不变。对于每步移动一格的探测器，只需额外合成一个平移。
+
+Babbitt 与 Thomas 的完备谱展开将 \(m\) 个磁振子的扇区分解为束缚簇与散射簇。长度 \(j\) 的簇有连续动量 \(P\) 和能量 \((1-\cos P)/j\)。每个非真空扇区的一步相位都不是动量的常数，合成空间平移后亦然；等相位集合测度为零。因此只有真空属于一步算符的点谱。正迹类不变态的非零本征空间有限维，只能支撑在这个点谱上。最后，真空是纯态，平均缺陷概率趋零即给出平均迹距离趋零，再由熵的连续性得到两式。
+\par\smallskip
+{\small 结论没有给出衰减速率。若每个远端都有持续时间发散的完整负号窗口，则这些窗口的结束时刻与距离的比值必须趋于无穷。短促的负号仍可发生在线性时间尺度。另由二阶矩可知，若在同一时刻有固定正比例的 \([R,2R]\) 格点反转，则 \(\theta\gtrsim R^{3/2}\)。这是对同时反转的要求，不能作为单格首次反转的时间下界。}
+
+\textbf{任意时间尺度还留下什么限制。} 即便删去 \(\theta\le Cd\)，若一列趋远格点在趋长窗口内有统一正比例的反转时间，则格点周围的平均总缺陷数必随观测半径无界增长。反证：若某子列越来越大的空间窗内平均缺陷数仍一致有界，上述平移、正规性及谱论证依然成立，反转比例便趋零。这里先将格点和时间窗送至无穷，再增大观测半径；不能据此断言缺陷具有正的空间密度。这排除了仅靠固定数目、随探测器移动的局部缺陷维持远端反转。
+\newpage
+\head{3　把每个远格点的存在性变成一个观测量}
+记 \(u_p=|\langle S^+_d\rangle_p|^2\in[0,1/4]\)，
+\[
+ F(u)=h\big((1-\sqrt{1-4u})/2\big).
+\]
+对相干模方相同的所有单格态，将 Bloch 向量的纵向分量从零增加到纯态允许的上限，不对称度单调增加。因此 \(\ln2-F(1/4-u)\le\Delta\le F(u)\)。函数 \(F\) 为凹函数。对任一共同的时间概率权重 \(w\)，用 Jensen 不等式得到
+\[
+ \int G_d\,\dd w\le
+ 2F\!\left(\tfrac18-\tfrac12\int (u_B-u_A)\,\dd w\right)-\ln2 .
+\]
+取 \(p_c\in(0,1/2)\) 为 \(h(p_c)=\ln2/2\) 的根。若
+\[
+ W_d=\int (u_B-u_A)\,\dd w
+ >\delta_c=\tfrac14-2p_c(1-p_c)\simeq0.05415653,
+\]
+该格在权重支撑上就有负号。阈值对只掌握这个标量的一般单比特问题最优。具体链的反转也可能出现在阈值以下。
+
+\textbf{已经严格通过的连续时间检验。} 用三节点积分、有理区间和一致的四阶导数界，端场半无限链在 \(d=4\)、\([9.25,9.75]\) 的三角加权 \(W_4\in[0.05736,0.05902]\)；在 \(d=6\)、\([21.75,22.25]\) 有 \(W_6\in[0.06878,0.07399]\)。两者均越阈。两份相同制备的独立副本上，算符 \((S^+\otimes S^-+S^-\otimes S^+)/2\) 的期望恰是 \(u_p\)，可避开熵的数值微分与小本征值的直接估计。
+
+\textbf{针对最难问题的极限。} 令 \(w_d\) 是支撑在 \([d^2/2,3d^2/4]\) 的归一化三角权重。若能证明 \(\liminf_{d\to\infty}W_d>\delta_c\)，则每个充分远的格点都在自己的时间窗内反转。取有限开链长度 \(N_d=\lceil3d^2\rceil\)，从无穷链到这条对角序列的 \(W_d\) 误差为 \(O(\ee^{-c d^2})\)，来自外端引起的态误差。在 \(d=6\) 的同定义长窗 \([18,27]\) 上，37 个有理时刻配合分段 Simpson 求积，给出严格包围 \(0.05525<W_6<0.06253\)。剩余困难是有限系统双副本谱权对大 \(d\) 的统一下界。第 1 页右图为此窗的数值积分；\(d=16\) 得 \(W_{16}\simeq0.10358\)，仍属有限时间浮点计算。
+
+\textbf{只需控制哪一段谱。} 用余弦频谱窗生成非负时间平滑核，再与有限链的三角窗卷积，可严格限制到双副本哈密顿量的能量差 \(|E_a-E_b|\le16\Lambda/d^2\)。记所得平滑谱和为 \(Q_{d,\Lambda}\)，则
+\[
+ |W_d-Q_{d,\Lambda}|\le O(\ee^{-cd^2})+\pi^2/(8\Lambda^2).
+\]
+余弦是固定频带上使时间二阶矩最小的 Dirichlet 基态；三角窗的对称二阶差分给出此误差，与系统维数无关。只要在这段谱上证明带有相应裕量的统一下界，就能回到原来的紧时间窗并断定反转。控制的是两个能级之间的差，同样包括绝对能量都很高的近简并对。
+
+\textbf{另一个可复核的选择。} 也可在间隔 \(1/2\) 的离散时刻以负二项分布抽样，使均值为 \(5d^2/8\)。加权观测量是一精确步演化算符的预解式的整数次幂，无需在采样时刻间插值。附件给出残差规范、最坏尾权重和数据。两种权重都允许强度不恒定的负值区随时间移动。
+
+\newpage
+\head{4　远场模拟与经典角点给出的物理线索}
+在 260 格开链上取最大键维 24、时间步长 \(1/8\)，以键维 16、步长 \(1/6\) 作对照。对于 \(\theta=30,30.5,\ldots,210\)，沿 \(d=\lfloor1.2\sqrt\theta\rfloor\) 的 361 个采样值均低于 \(-0.18\) nat。以 \(-0.02\) nat 为幅度门槛，截止 \(\theta=210\) 的最远历史采样距离为 37；此时两组参数在逐格 \(G\) 上的最大差异为 0.00668 nat。这类差异只反映计算的参数敏感性。
+
+\begin{center}\includegraphics[width=\linewidth]{figures/negative_front.png}\end{center}
+{\small 左：两组固定倾角的单格熵差。右：按 0.005、0.02、0.05 nat 三种幅度阈值记录历史最远负号。平方根曲线与带对数修正的曲线都与有限数据相容。}
+
+对单格令 \(R_p=\sqrt{(1-2y_p)^2+4u_p}\)。\(R=1\) 表示纯态。由精确熵公式可得一个留有余量的充分条件：若 \(0.24\le y_B\le0.76\)、\(R_B\ge0.90\)、\(R_A\le0.72\)，则 \(G_d<-0.06438\) nat。精细计算在 \(40\le\theta\le210\)、\(1.17\le(d+1/2)/\sqrt\theta\le1.34\) 共有 631 个样本，全部通过这一判据。它们来自同一条确定性轨迹，不具有独立试验的统计意义。
+
+一个跨领域的参照是钉扎边界的经典 Landau--Lifshitz 方程。假设边界自旋钉扎于纵轴，以 \(x=(d+1/2)/\sqrt\theta\) 作自相似变量并作镜像延拓，则在 \(p_B=1/4\) 时得到有限曲率角点。在 \(\theta=210,d=18\)，这个无拟合预测给出 \(y_B\simeq0.2999\)，量子模拟为 \(0.2960\)。同一位置，经典纯态预测的不对称度为 \(0.6107\) nat，量子值为 \(0.5295\) nat。对于 \(p_A=1/2\)，镜像两侧恰好反平行，没有同族的有限曲率解。经典结果对占据的预测相当准确，但要判定这个量子协议的符号还需解释局域混合度。钉扎、量子到经典的收敛和渐近时间尺度都未作为已证假设使用。
+
+\newpage
+\head{5　项目累计成果与各自的适用范围}
+\textbf{自由 XX 链：存在、时间和波包设计。} 真空加同一个单激发波包精确给出振幅阻尼。对原稿的小相干失配族，存在唯一内点阈值 \(x_*\)，\(\ln(1/x_*)\sim K_0/\epsilon\)。先扩块再取小阈值，等待时间每格的幂指数为 \(1/(4r+3)\)；固定至少两格且包含初始支撑，则幂指数为 \(1/(2r+3)\)，首次通过和进入永久反转的前因子可不同。Slepian 谱集中给出有限支撑下的最优弹道波包。对 \(w=(3\ket1-\ket3)/\sqrt{10}\)，在 \(\ell\to\infty,\ell/\theta\to0\) 有联合律
+\[
+ x_\ell(\theta)\sim \ell^7/(140\pi\theta^7)+3\ell^3/(5\pi\theta^5).
+\]
+以 \(x_*=y\) 反推等待时间，\(y\ell^7\) 指示两项竞争的位置。
+
+\textbf{改变熵阶或保留束缚态，会改变交叉数。} 在同一对基准制备中，冯诺依曼熵、\(7/6\) 阶、二阶 Rényi 熵对应的留存率内部根数分别为 1、2、0。根数按留存率计；转成物理时间还取决于传播。加强 XX 链端键形成的两支局域束缚态，可在已构造的例子中导致无穷次晚时再交叉。
+
+\textbf{跨模型判据与另一个有永久反转的 XXX 链。} 设两态只含真空和同一个固定 \(n\) 激发态，哈密顿量守恒电荷，\(p_A<p_B,\ u_A<u_B\)。若全部激发仍在块内的概率最终严格为正且趋零，就有充分晚时的 \(G<0\)。把它应用于均匀全线 XXX 链上的相邻双磁振子制备，得到 \(x(\theta)\sim1/(\pi\theta)\)，并证明永久反转。这个例子的激发数有限；本文前四节的倾斜积态涉及任意多的物理激发扇区。
+
+\textbf{原宏观倾斜 XXX 链：端点、近端与远端。} 开启端场后，每种制备的端点不对称度在所有正时间均严格小于自身初值。从任一起点开始的每个 \(2\pi\) 时间窗都有严格平均亏损。早期的复相干时间平均 \(O(T^{-1/3})\)、近回归时段上密度趋零、增大的负值区以及本报告的线性远场定理，分别约束不同观测量和极限。双向无限链将场放在内部时，距场两键的左右两格各至少交叉四次。远端的无限距离负号和固定格点的最终瞬时排序两个问题仍开放。
+
+\textbf{信号可见度。} 在 XX 近简并极限，阈值附近 \(D(ax_*)=O(\epsilon x_*)\) 对固定 \(a\) 指数小。上述 XXX 例子在有限时空点有可观的严格负差；实验精度还取决于读出噪声、态制备与估计器。
+
+\newpage
+\head{6　证据索引与文献}
+\textbf{原稿。} 英文稿 \emph{First crossings and late-time ordering of entanglement asymmetry in locally quenched spin chains} 及原始证明包给出自由 XX 阈值、两种极限、波包最优化和原始 XXX 有限时见证。\emph{Spin Chain Extensions} 及数据包给出跨模型判据、双磁振子永久反转、联合极限、Rényi 根数和端键束缚态。\emph{Fixed Tilt XXX} 及数据包给出端点非回归、每个场周期的亏损、0 与 1 格的多次变号以及远场计数。随本报告的复现包保留上述阶段的数据与源文档，并列出本轮复算方法。
+
+\textbf{本轮材料。} \texttt{challenge-audit} 是线性时间窗的证明。\texttt{challenge-distance} 给出自适应整数传播和新增距离的误差区间。\texttt{challenge-ray} 给出占据与混合项的分解。\texttt{challenge-bridge} 推导相干模方判据并验证两个连续时间窗。\texttt{filter} 含离散权重的独立核查。\texttt{challenge-ll} 给出经典角点边值推导和数值对照。\texttt{challenge-exact} 研究信号最初怎样传到每个格点：按格点距离模 4，熵差对其初始正值的首个修正交替向上或向下，不能把这种偏离计作穿过零。附件内特别区分了证明所用的有理数运算和辅助性的浮点校验。
+
+\textbf{相关文献。} 以下文献列出所用的已发表数学工具、连续模型参照和相关的最新预印本。
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item D. G. Babbitt and L. E. Thomas, \emph{Explicit Plancherel theorem for ground state representation of the Heisenberg chain}, Proc. Natl. Acad. Sci. USA \textbf{74}, 816--817 (1977). \href{https://doi.org/10.1073/pnas.74.3.816}{doi:10.1073/pnas.74.3.816}. 详细谱展开见 Commun. Math. Phys. \textbf{54}, 255--278 (1977)，\href{https://doi.org/10.1007/BF01614088}{doi:10.1007/BF01614088}。
+\item G. Misguich, N. Pavloff and V. Pasquier, \emph{Domain wall problem in the quantum XXZ chain and semiclassical behavior close to the isotropic point}, SciPost Phys. \textbf{7}, 025 (2019). \href{https://arxiv.org/abs/1905.08756}{arXiv:1905.08756}. 该文比较畴壁协议与经典连续方程，为本报告的角点计算提供参照。
+\item A. Grabsch 等，\emph{Semi-infinite simple exclusion process: from current fluctuations to target survival}, Phys. Rev. Lett. \textbf{133}, 117102 (2024). \href{https://arxiv.org/abs/2404.18481}{arXiv:2404.18481}. 相关的概率过程可用于研究本端场量子模型的虚时间谱。
+\item M. Olivier, F. Ares and P. Calabrese, \emph{Entanglement Asymmetry and the Quantum Mpemba Effect in Inhomogeneous Quenches}, 2026 年 11 月 24 日预印本，\href{https://arxiv.org/abs/2611.32934}{arXiv:2611.32934}。该文考虑不同倾角的两段自由 XX 链连接后的空间依赖与多次交叉。
+\end{enumerate}
+\end{document}

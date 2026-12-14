@@ -1,0 +1,12 @@
+region,a,b,G_lower,G_upper
+floor(lambda sqrt(theta)),1,7/4,-0.25356876,-0.05991680
+floor(lambda sqrt(theta)),1,9/5,-0.25356876,-0.00180745
+floor(lambda sqrt(theta)),1,37/20,-0.25356876,-0.00180745
+floor(lambda sqrt(theta)),11/4,13/4,-0.00220122,0.28814085
+floor(lambda sqrt(theta)),3,3,0.08732802,0.28814085
+d>=floor(a sqrt(theta)),3,inf,-0.07251338,-
+d>=floor(a sqrt(theta)),7/2,inf,-0.07251338,-
+d>=floor(a sqrt(theta)),4,inf,-0.07251338,-
+d>=floor(a sqrt(theta)),9/2,inf,0.03737115,-
+d>=floor(a sqrt(theta)),5,inf,0.07131081,-
+d>=30,30,inf,0.07838543,-

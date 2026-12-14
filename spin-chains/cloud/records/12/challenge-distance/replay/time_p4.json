@@ -1,0 +1,16 @@
+{
+  "command": [
+    "./adaptive",
+    "4",
+    "1400000",
+    "1400000",
+    "146",
+    "train_p4.csv"
+  ],
+  "started_utc": "2026-11-26T11:06:48.381993+00:00",
+  "exit_code": 0,
+  "wall_seconds": 618.0670462120033,
+  "user_cpu_seconds": 606.766133,
+  "system_cpu_seconds": 10.709889,
+  "maximum_resident_kib": 4684336
+}

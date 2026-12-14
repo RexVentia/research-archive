@@ -1,0 +1,199 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{fontspec,amsmath,amsthm,unicode-math,graphicx,booktabs,xcolor,hyperref}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setsansfont{Noto Sans CJK SC}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .45pt
+\XeTeXgenerateactualtext=1
+\setlength{\parindent}{2em}
+\linespread{1.18}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\definecolor{accent}{HTML}{20576A}
+\hypersetup{colorlinks=true,allcolors=accent,pdftitle={局域对称性恢复的三个延拓与晚时判据}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\notehead}[1]{\section*{\color{accent}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 局域对称性恢复的三个延拓与晚时判据}\par
+\vspace{5pt}半无限 XX 链与相互作用铁磁 XXX 链的研究笔记
+\end{center}
+\notehead{从一个可检验的问题出发}
+考虑初始局域对称性破缺程度不同的两组制备。用区块电荷去相干前后的熵差
+\(\Delta=S(\mathcal D_Q\rho)-S(\rho)\) 度量对称性破缺，定义带符号的差
+\(D=\Delta_A-\Delta_B\)。初值 \(D>0\)；后续出现 \(D<0\) 就有反转。
+下文分别问第一次何时发生、换一种熵是否看得到、相互作用会让反转持续多久。所有对数均为自然对数。
+
+\textbf{选定的主线。} 追踪局域观测区中的\textbf{全部激发}，可以在有限激发数的守恒系统中得到跨模型的晚时符号判据。它在一个真实的双磁振子 XXX 局部接键淬火中给出
+\[
+ D(\theta)\sim-\frac{(u_B-u_A)\ln\theta}{\pi\theta},\qquad \theta=Jt\longrightarrow\infty.
+\]
+这里 \(u_i\) 是真空与相邻双激发之间初始相干的模方。基准制备的差值在 \(\theta=0,5,8\) 时依次为正、负、正，最后恒负，从而至少三次变号。束缚磁振子对仍可作为整体传播，甚至决定最终的幂次。第 2、3 页给出证明。原稿的均匀倾斜积态填充了许多电荷扇区，直接能证到哪一层，见第 6 页。
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{figures/summary.pdf}
+\end{center}
+{\small 左图为三格波包的精确贝塞尔结果与联合极限曲线，两条坐标轴均为对数刻度。右图为同一对初态的 \(7/6\) 阶 Rényi 不对称度差，横轴沿损耗方向递减。图中两处零点另用整数区间算法计数。}
+
+本文沿用的基准参数为 \(p_A=0.1,p_B=0.5,u_A=0.09,u_B=0.1225\)。在真空加单激发模型中，冯诺依曼不对称度的唯一内点阈值为 \(x_*\simeq0.00533374\)。多激发判据只使用晚时符号，无需假定阈值仍等于这个数。证明细节、独立计算和数据随附。本笔记独立于已排版的投稿稿。
+
+\newpage
+\notehead{1　局域电荷扇区给出的跨模型判据}
+设各格点激发数为非负整数、零激发空间均为一维，哈密顿量守恒总激发数，乘积真空为本征态。两组制备都支撑在同一二维空间 \(\mathrm{span}\{\ket{\Omega},\ket w\}\)，其中 \(w\) 含固定的 \(n\ge1\) 个激发，初始全部位于观测块 \(B\)。设两态的激发支占据为 \(p_i\)，非对角元为 \(b_i\)，\(u_i=|b_i|^2\le p_i(1-p_i)\)，且 \(0<p_A<p_B<1,\ u_A<u_B\)。令 \(x(t)\) 为从 \(w\) 出发的全部激发均在 \(B\) 内的概率，\(m(t)\) 为仅有一部分在内的概率。
+
+\textbf{命题。} 若某时刻起 \(x(t)>0\)，且 \(x(t)\to0\)，则 \(D(t)<0\) 对所有充分晚时刻成立。如果初值为正，至少发生一次交叉。允许 \(x(t)\) 取零时，在那些时刻两组不对称度相等。
+
+对外部做偏迹，按外部电荷分解 \(w(t)\)。只有外部处于真空的分量能和全局真空保持相干。中间电荷块可能含有复杂的内部关联，在电荷去相干前后却原样保留。写 \(s_i=1-p_i m\)，唯一变化的未归一化块为
+\[
+ M_i=\begin{pmatrix}
+ s_i-p_i x& b_i\sqrt{x}\\ \bar b_i\sqrt{x}&p_i x
+ \end{pmatrix}.
+\]
+用 \(h(q)=-q\ln q-(1-q)\ln(1-q)\) 及 \(M_i\) 的低本征值 \(\lambda_i\)，得到精确表达式
+\[
+ \Delta_i=s_i\{h(p_i x/s_i)-h(\lambda_i/s_i)\}.
+\]
+\(s_i\ge1-p_i>0\)，而 \(\det M_i=(s_ip_i-u_i)x-p_i^2x^2\)，所以
+\(\lambda_i=(p_i-u_i/s_i)x+O(x^2)\)。对有界非负 \(a\)，
+\(h(ax)=ax\ln(1/x)+O(x)\) 的误差对 \(a\) 一致，包括 \(a=0\)。于是
+\[
+ D=\left(\frac{u_A}{1-p_A m}-\frac{u_B}{1-p_B m}\right)x\ln(1/x)+O(x).
+\]
+余项对所有物理允许的 \(m\) 一致。括号至多为 \(-(u_B-u_A)<0\)，给出命题。这里无需准粒子独立、可积性或单调衰减。如果进一步有 \(m(t)\to0\)，则 \(D\sim-(u_B-u_A)x\ln(1/x)\)。
+
+\textbf{物理含义。} 对真空与双激发的相干而言，一粒子逃出区块，外界便携带区分两支的信息。决定这种相干量级的是“两粒子都还在块中”的概率。束缚态可以锁定相对距离，也可以把波函数锁定在某个空间位置。下一页和末页分别计算这两种情形。
+
+\newpage
+\notehead{2　无限 XXX 链中一个永久反转的精确例子}
+在全线取 \(H_{\rm ex}=\sum_j(I-\mathrm{SWAP}_{j,j+1})/2\)，交换以 \(J\) 为单位。隔离相邻的两格 \(B=\{0,1\}\)，制备真空与 \(w=\ket{0,1}\) 的上述密度矩阵，此处 \(\ket{0,1}\) 表示在格点 0、1 各有一个激发。接通两边的键，随后按均匀 XXX 模型演化。只有一种配置使两个激发都在 \(B\) 内，故 \(x=|\langle w|\exp(-i\theta H_{\rm ex})|w\rangle|^2\)。
+
+在双激发扇区写 \(2H_{\rm ex}=4I-H_2\)，其中 \(H_V\) 的每个允许跳跃矩阵元为 \(+1\)，相邻双激发另加对角能量 \(V\)。以下用 \(t'=\theta/2\) 计算 \(H_2\) 的返还振幅。对质心做傅里叶变换，总动量 \(K\in[-\pi,\pi]\) 固定后，相对距离 \(r\ge1\) 成为跳跃 \(a=2\cos(K/2)\)、端势 \(V=2\) 的半无限链。几何衰减解给出束缚能 \(2+a^2/2\) 和相邻态的谱权 \(1-a^2/4\)（阈值点按极限理解）。对 \(K\) 积分，束缚对的返还振幅恰为
+\[
+ A_b(t')=\tfrac12\ee^{-3it'}[J_0(t')+iJ_1(t')].
+\]
+对散射部分，同一半线端点格林函数给出
+\[
+ A_c(t')=\int_{-\pi}^{\pi}\frac{\dd K}{2\pi}
+   \int_0^\pi\frac{2\,\dd q}{\pi}\,
+ \frac{a^2\sin^2 q}{4-4a\cos q+a^2}\,\ee^{-2iat'\cos q}.
+\]
+对几乎所有 \(K\)，权重在两端二阶消失，内部无驻点，内积分为 \(O_K(t'^{-3/2})\)。取 \(K\to0\) 时分母可能很小，但权重始终介于 0 与 1，且作为 \(\cos q\) 的有理函数，其极值个数有统一上界。分两端和中间应用一维振荡积分估计，内积分统一满足 \(C(1+at')^{-1/2}\)。\(a^{-1/2}\) 对 \(K\) 可积，支配收敛给 \(A_c=o(t'^{-1/2})\)。由两个贝塞尔函数相差四分之一周期的首项，
+\[
+ \boxed{\displaystyle x(\theta)\sim\frac{1}{\pi\theta}.}
+\]
+局域单占据也趋零。对束缚支先截断 \(r\)，其余几何尾在 \(K\) 积分后可任意小。有限 \(r\) 且有一粒子在 \(B\) 中只对应有限个配置，其振幅随非平坦束缚带退相。对散射支，各 \(K\) 纤维的端势是秩一扰动，波算子完备，按 \(K\) 积分后可用自由双粒子演化作范数近似。自由硬核粒子的一体约化矩阵为迹类，每个有限块占据随自由传播趋零。因此 \(m\to0\)，第 1 节给出首页的差值系数。整系数多项式传播在无限链的有限配置球中进行。用酉余项 \((3\theta)^{N+1}/(N+1)!\) 控制截断，再向外包住两项概率及熵。结果为 \(D(5)\in[-0.000979,-0.000977]\)、\(D(8)\in[0.002030,0.002034]\)。与 \(D(0)>0\) 及晚时恒负合并，证明至少三次变号。
+
+\newpage
+\notehead{3　XX 区块从有限到增长的过渡}
+令 \(x_\ell(\theta)\) 为前 \(\ell\) 格的单粒子留存概率，\(\theta=Jt\)，\(y\) 为待穿越阈值。取 \(w=(3\ket1-\ket3)/\sqrt{10}\)。沿任意 \(\ell\to\infty,\ \ell/\theta\to0\) 的路径有
+\[
+ x_\ell(\theta)\sim B_\ell(\theta)=
+ \frac{\ell^7}{140\pi\theta^7}+\frac{3\ell^3}{5\pi\theta^5}.
+\]
+证明可从精确的单点振幅直接开始，
+\[
+ \psi_j=\frac{i^{j-1}j}{\sqrt{10}\,\theta^3}
+ \left[(j^2+2)J_j(2\theta)-6\theta J'_j(2\theta)\right].
+\]
+当 \(j\le\ell=o(\theta)\) 时，两个带边附近的驻点非退化。贝塞尔函数和导数的首项分别为余弦和正弦，共同振幅为 \((\pi\theta)^{-1/2}[1+O((\ell/\theta)^2)]\)。平方后的振荡相位在相邻 \(j\) 间增量接近 \(-\pi\) 且单调，振荡部分的无权部分和一致有界。分部求和后，平方的非振荡项留下 \(\sum j^6\) 和 \(\sum j^2\) 两项，产生上式两个常数；相对误差为 \(O((\ell/\theta)^2+1/\ell)\)。
+
+令 \(T\) 为 \(B_\ell(T)=y\) 的唯一正根。沿任意 \(\ell\to\infty,\ y\downarrow0\)，首次与末次通过时间除以 \(T\) 均趋于一。在 \(\theta=O(\ell)\) 的早期，弹道极限或有界时间的紧性给出留存正下界；在 \(\theta/\ell\to\infty\) 区间，用统一误差和单调的 \(B_\ell\) 从两侧夹住通过时间。这一步排除了把中间某个过零误当首次或末次的可能。
+
+过渡由 \(y\ell^7\) 控制。它很大时 \(T\sim\ell(140\pi y)^{-1/7}\)，很小时 \(T\sim[3\ell^3/(5\pi y)]^{1/5}\)，为有限正数时需要同时保留两项。固定有限 \(\ell\) 的首末通过仍可有不同前因子。
+
+\textbf{一般波包。} 对任何固定归一化、有限支撑波包，设两端正弦谱 \(W(k),W(\pi-k)\) 中较低的消失阶为 \(2r+1\)。若 \(\epsilon\ln(1/y)\to K_0>0,\ \epsilon\ln\ell\to b\ge0\)，则两个通过时间都满足
+\[
+ \lim\epsilon\ln\theta_{\rm pass}
+ =\max\left\{\frac{K_0+3b}{2r+3},\ b+\frac{K_0}{4r+3}\right\}.
+\]
+附件给出驻相和广义拉盖尔多项式两套推导，包括各项前因子。端点曲率非零且内部无零群速度时，同样的方法可用于正弦变换对角化的其他色散。改变边界条件或引入平带需要单独处理。
+
+\newpage
+\notehead{4　换一个熵阶，交叉次数如何改变}
+这里取 \(S_\alpha(\rho)=\ln\Tr\rho^\alpha/(1-\alpha)\)，
+\(\Delta_\alpha=S_\alpha(\mathcal D_Q\rho)-S_\alpha(\rho)\)。这是两种 Rényi 熵的差。下表固定同一对初态及同一个振幅阻尼通道，按留存率 \(x\) 从 1 下降到 0 计内部交叉。
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+熵阶 & 内部交叉数 & \(x\) 递减时的排序 \(D_\alpha=\Delta_{\alpha,A}-\Delta_{\alpha,B}\)\\\midrule
+\(1\) & 1 & 正，负。交叉在 \(x\simeq0.00533374\)\\
+\(7/6\) & 2 & 负，正，负。交叉在 \(0.740646\) 与 \(0.179777\)\\
+\(2\) & 0 & 始终为负\\\bottomrule
+\end{tabular}
+\end{center}
+初始排序本身随熵阶变化，故应同时报告初始符号和交叉数。非单调的链留存率还可能多次经过同一 \(x\)；以上次数在单调衰减协议中才直接等于物理时间上的次数。
+
+在 \(7/6\) 阶，\(x=1,1/4,1/10\) 的差分别约为
+\(-0.00808349,\ +0.00085322,\ -0.00092565\) nat。严格计数使用 \(v=x^{1/6}\) 和 \(Z(\rho)=\Tr\rho^{7/6}\)。比较
+\[
+ F(v)=[Z(\rho_A)Z(\mathcal D_Q\rho_B)-Z(\rho_B)Z(\mathcal D_Q\rho_A)]/x .
+\]
+\(F\) 与 \(D_{7/6}\) 同号，\(v=0\) 取连续延拓值。将 \(v\) 的区间划在 \(0,.745,.760,.945,.958,1\)；五段依次验证 \(F<0,\ F'>0,\ F>0,\ F'<0,\ F<0\)。二进制定点整数和根式向外舍入，共 103 个子区间。存在性和唯一性据此分别成立。
+
+\textbf{连续熵阶。} 令 \(u_B=u_A+\epsilon,\ a_i=p_i-u_i\)，在原稿小失配族中 \(K_0>0\)。取
+\(\alpha=1+s\epsilon,\ z=\epsilon\ln(1/x)>0\)。在 \(s\) 固定、\(z\) 属正紧区间时，
+\[
+ \frac{D_\alpha(x)}{x}\longrightarrow
+ \begin{cases}
+ [(1+sK_0)\ee^{-sz}-1]/s,&s\ne0,\\
+ K_0-z,&s=0 .
+ \end{cases}
+\]
+将低本征值 \(\lambda_i=a_ix+O(x^2)\) 代入二元 Rényi 熵，保留 \(x\) 与 \(x^\alpha\) 两项即得此式；两项在此尺度同阶。对 \(s>-1/K_0\)，这个转变层的零点满足 \(z_*=\ln(1+sK_0)/s\)，在 \(s=0\) 连续取 \(K_0\)。在 \(s<-1/K_0\) 的一侧，极限函数在该尺度无零点。临界线附近更薄的尺度、远离一阶的完整参数相图，应与这里的局部结果区别使用。
+
+\newpage
+\notehead{5　原倾斜 XXX 链的距离与晚时}
+回到原来协议。初态为各格相同的
+\(\sqrt{1-p}\ket0+\sqrt p\ket1\)，\(p_A=1/2,\ p_B=1/4\)。在半无限铁磁 XXX 链端点打开强度为 1 的纵场。初始单点差
+\(G_d(0)=\ln2-h(1/4)>0\)。以下为无限系统本身的见证；\(\theta\) 是采样时刻。
+\begin{center}
+\begin{tabular}{@{}ccl@{}}\toprule
+距离 \(d\)（键）& \(\theta\)&含全部误差的 \(G_d\) 区间（nat）\\\midrule
+9 & \(65/4\)& \([-0.01210056,-0.01210000]\)\\
+10& \(21\)& \([-0.03170257,-0.03166888]\)\\
+11& \(25\)& \([-0.02880768,-0.02616862]\)\\
+12& \(27\)& \([-0.02007876,-0.00675564]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+以有限缺陷配置上的整系数分段多项式近似态矢，在完整空间积分薛定谔残差，连同外壳遗漏项一起计入。若单位真态 \(v\) 与未归一化近似 \(w\) 满足 \(\|v-w\|\le E\)，则二者归一化后的纯态迹距离为 \(\mathrm{dist}(v,\mathrm{span}\{w\})\le E\)。偏迹后每个单比特对角概率和小本征值分别扩展 \(E\)，再对二元熵向外取界。四处负号与初始正号已足以证明每个站点至少一次反转。不同数值基底的有限链结果用于独立检查。原稿还给出 \(\liminf_{d\to\infty}\tau_d/d\ge1\)。二者均未判定任意远的格点是否终会反转。
+
+\textbf{同一制备的无限时陈述。} 在场点 \(o\) 写 \(c_o=\langle S_o^+\rangle\)。对起点任意、长度为 \(T\) 的时间窗，原半线和全线均有
+\[
+ \left|T^{-1}\int_s^{s+T} c_o(t)\,\dd t\right|=O(T^{-1/3}).
+\]
+对非负有限支撑权重 \(f(o)=1\) 求加权横向自旋的运动方程。场项给场点力矩。键电流的均值在任一横向分量上至多 \(\sqrt{\langle h_e\rangle}\)，其中 \(h_e\) 为单态投影。对加权电流用柯西不等式，以 \(\sum_e J_e\langle h_e\rangle\le E\) 得
+\[
+ |\lambda|\ |\overline c_o|\ \le\
+ T^{-1}\sum_j f_j+\sqrt{E\sum_{e=(i,j)}J_e(f_i-f_j)^2}.
+\]
+一维取宽 \(L\) 的三角权重，两项为 \(O(L/T)\) 与 \(O(L^{-1/2})\)。取 \(L\sim T^{2/3}\) 即得结论。右边第二项是电阻网络的狄利克雷能量，故同样适用于场点至无穷远容量为零的交换网络。时间平均单点态的 \(\Delta\) 为 \(O(T^{-2/3}\ln T)\)。相干可以仅因相位旋转而在平均中消失；附件以同一哈密顿量的束缚本征态叠加给出反例。原两固定倾角的瞬时晚时排序仍然开放。
+
+\newpage
+\notehead{附　局域束缚造成无限次再交叉}
+同一组基准初态还能给出一个可调的对照。在半无限单激发 XX 链上，仅把第一条键的跃迁改为 \(g>\sqrt2\)，其余键取 1。将初始单格激发接入链，观测前两格。该模型有两支端点束缚态，能量为 \(\pm E,\ E=g^2/\sqrt{g^2-1}\)。设 \(r=(g^2-1)^{-1/2}\)，\(\beta=1-r^2\)。正能态在第 1 格振幅为 \(a=\sqrt{\beta/2}\)，在第 \(j\ge2\) 格为 \(gr a\,r^{j-2}\)；负能态逐格交替变号。这些式子直接满足端点方程并已归一化。
+
+初态为第 1 格，投影到两支束缚态后，两格的幅值分别正比于 \(\cos E\theta,\sin E\theta\)。连续谱部分在固定格点趋零。这也可从表面格林函数
+\(\big[z-g^2(z-\sqrt{z^2-4})/2\big]^{-1}\) 看出；根号取在无穷远渐近于 \(z\) 的分支。谱密度在 \((-2,2)\) 可积，其余只有以上两个极点。因此
+\[
+ x(\theta)=\beta^2\{\cos^2 E\theta+(1+r^2)\sin^2 E\theta\}+o(1).
+\]
+只要 \(x_*\) 严格位于 \((\beta^2,\beta^2(2-\beta))\)，所有充分晚的完整周期都有两种排序。该严格不等式在一段开参数区间内成立。例如 \(g=\sqrt{33}/4\) 时
+\[
+ 1/289\simeq0.00346021\ <\ x_*\ <\ 33/4913\simeq0.00671687 .
+\]
+于是渐近后仍无限次再交叉。双磁振子 XXX 例子的束缚对保留平移自由度，局域权重最终消失。本例的两支束缚态都局域在端点，能差保留了晚时拍频。两例给出区分永久反转与持续再交叉的具体谱机制。
+
+\notehead{方法与既有工作的联系}
+多次交叉已有自由费米子实例。此处的可核对增量是特定制备的根数、联合极限系数和指定相互作用淬火的晚时符号。相邻翻转的束缚和散射部分已有 Bethe 波函数理论及冷原子实验。本文未作全部文献的首创性鉴定。
+\begin{itemize}\small
+\item Chalas 等，J. Stat. Mech. (2024) 103101，\href{https://doi.org/10.1088/1742-5468/ad769c}{doi:10.1088/1742-5468/ad769c}。
+\item Liu 与 Andrei，Phys. Rev. Lett. 112 (2014)，\href{https://doi.org/10.1103/PhysRevLett.112.257204}{257204}。
+\item Fukuhara 等，Nature 502 (2013) 76--79，\href{https://doi.org/10.1038/nature12541}{doi:10.1038/nature12541}。
+\item NIST DLMF，\href{https://dlmf.nist.gov/10.17}{贝塞尔渐近}与\href{https://dlmf.nist.gov/18.5}{广义拉盖尔多项式}。散射论用 Kato--Rosenblum 定理；电网络参见 Lyons 与 Peres，\href{https://rdlyons.pages.iu.edu/prbtree/}{Probability on Trees and Networks}。
+\end{itemize}
+\end{document}

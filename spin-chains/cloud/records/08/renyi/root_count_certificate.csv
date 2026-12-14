@@ -1,0 +1,6 @@
+1000*t_left,1000*t_right,component,sign,certified_leaves,max_bisection_depth
+0,745,D,-1,14,7
+745,760,derivative,1,8,3
+760,945,D,1,37,7
+945,958,derivative,-1,32,5
+958,1000,D,-1,12,4

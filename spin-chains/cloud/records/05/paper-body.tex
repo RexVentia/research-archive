@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\XeTeXgenerateactualtext=1
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{fontspec,amsmath,amsthm,unicode-math,graphicx,placeins,booktabs,xcolor,caption,hyperref}
+\newcommand{\bi}[2]{\ifEnglish#1\else#2\fi}
+\ifEnglish
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+\else
+  \setmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC},BoldItalicFont={Noto Serif CJK SC Bold}]
+  \setsansfont{Noto Sans CJK SC}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip=0pt plus .55pt
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\proofname}{证明}
+\fi
+\setmathfont{Latin Modern Math}
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\definecolor{ink}{HTML}{23485B}
+\hypersetup{colorlinks=true,allcolors=ink,bookmarksnumbered=true,pdfauthor={}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,singlelinecheck=false}
+\setlength{\parindent}{\bi{1.15em}{2em}}
+\setlength{\parskip}{1.5pt plus .3pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\raggedbottom
+\newtheoremstyle{plainbody}{7pt}{4pt}{\normalfont}{0pt}{\bfseries}{.}{.55em}{}
+\theoremstyle{plainbody}
+\newtheorem{theorem}{\bi{Theorem}{定理}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\mid #2\rangle}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dt}{\mathrm d}
+\newcommand{\U}{\mathrm U(1)}
+\newcommand{\id}{\mathbb I}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\artanh}{artanh}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\nolinkurl{#1}}}
+\newcommand{\PaperTitle}{\bi{First crossings and late-time ordering in symmetry restoration after a boundary quench}{边界淬火后局域对称性恢复的首次交叉与晚时排序}}
+\hypersetup{pdftitle={\PaperTitle}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries \PaperTitle\par}
+% Insert the submitting authors, affiliations and correspondence here.
+\end{center}
+\vspace{.2em}
+\noindent\textbf{\bi{Abstract.}{摘要。}}\enspace
+\bi{A local quench can reverse the ordering of entanglement asymmetry for two initial states. In a semi-infinite XX chain a single-excitation encoding gives a unique retention threshold $x_*$, exponentially small in the inverse mismatch of the initial squared coherences. For a three-site packet the first and last passages have the same leading time $T$ when the block length $\ell$ grows and $x_*$ vanishes together. The crossover is controlled by $x_*\ell^7$ and connects the inverse seventh- and fifth-root waiting-time laws. At fixed block length, interference gives distinct first- and last-passage prefactors. In the semi-infinite ferromagnetic XXX chain, switching on an end field reverses the one-site ordering at each distance from one to 27 bonds for two fixed uniform tilts. A spatial moment bound limits the number of simultaneous reversals, and local polynomial observables certify a negative gap throughout a time interval 26 bonds from the field. A field in the interior of the infinite line induces at least four crossings two bonds away on either side.}
+{局部淬火可以颠倒两种初态的纠缠不对称度排序。对半无限 XX 链上的单激发编码，交叉由唯一保留阈值 $x_*$ 决定，其大小随两态初始相干模方差的倒数指数衰减。对三格波包，观测区块长度 $\ell$ 增大与 $x_*$ 趋零同时发生时，首次与末次通过由同一领先时间描述。组合 $x_*\ell^7$ 控制从七次根倒数律到五次根倒数律的过渡。固定有限区块时，带边干涉产生不同的首末通过前因子。对半无限铁磁 XXX 链上两组固定的均匀倾角，打开端点纵场后，第 1 至 27 格各自都会发生单格熵差反转。空间二阶矩限制同时反转的格点数，而局部多项式观测量可认证第 26 格在整个时间窗内保持负序。对双向无限链，把纵场移至体内，距场两键的左右两格均至少换序四次。}
+\par\smallskip
+\noindent{\small\textbf{\bi{Keywords.}{关键词。}} \bi{Quantum Mpemba effect, entanglement asymmetry, boundary quench, continuous-time quantum walk, spin chain}{量子姆潘巴效应，纠缠不对称度，边界淬火，连续时间量子行走，自旋链}}
+\section{\bi{A boundary perturbation and two notions of crossing}{边界扰动与两种交叉时间}}
+\bi{A local operation at the end of a chain poses a simple test of symmetry restoration. Prepare two states, \(A\) and \(B\), for which the same region is initially more asymmetric in \(A\). Can the ordering reverse when the Hamiltonian changes only near the boundary? A single observed crossing answers an existence question. A claim about the late-time order also requires control over returns of the excitation. We use the von Neumann asymmetry}
+{设两种制备为 \(A,B\)，同一区域在 \(A\) 中的初始对称性破缺较强。只改变链端的哈密顿量，这个区域能否在稍后变成 \(A\) 更接近对称？观察到一次交叉就能证明反转曾经发生。要确定晚时排序，还需要知道离开区块的激发会不会返回。本文用冯诺依曼不对称度量化局域破缺程度}
+\begin{equation}
+ \Delta(\rho)=S(\D_Q\rho)-S(\rho),\qquad
+ \D_Q\rho=\sum_m\Pi_m\rho\Pi_m,\qquad S(\rho)=-\Tr\rho\ln\rho ,
+ \label{eq:def}
+\end{equation}
+\bi{where \(\Pi_m\) projects onto a block-charge sector. Thus \(\Delta=0\) exactly when the block state is charge symmetric. All logarithms are natural. An initial positive gap \(D=\Delta_A-\Delta_B\) followed by a negative gap is a reversal. Eventual strict reversal means \(D(t)<0\) at all sufficiently large finite times. Both asymmetries may tend to zero.}
+{其中 \(\Pi_m\) 将区块投影到电荷数为 \(m\) 的子空间。恰在区块态具有相应电荷对称性时 \(\Delta=0\)。对数均为自然对数。记差值 \(D=\Delta_A-\Delta_B\)，初始为正、随后取负即发生反转。若存在某一时刻，此后的每个有限时刻都满足 \(D(t)<0\)，则称最终保持严格反转。两个不对称度本身均可趋向零。}
+
+\bi{Entanglement asymmetry and quantum Mpemba ordering in global quenches were developed in Refs.~\cite{ares,rylands,mixed,heis}. Multiple crossings were exhibited in Ref.~\cite{chalas}. Joining two differently prepared halves gives an inhomogeneous Mpemba protocol \cite{olivier}. A boundary quench can also carry spin-flip asymmetry across a critical Ising chain \cite{fossati}. Two closer precedents for the free-chain calculation are qubit coherence reordering under amplitude damping \cite{liu,zhang} and the velocity distribution of a half-line quantum walk \cite{falco}. Our question concerns the retention probability required by the entropy crossing, how this sets a first and a last passage, and whether a distant, initially asymmetric site can exhibit a reversal in an interacting half-line. We also move the same local field to the interior of an infinite chain to distinguish consequences of the open end from those of a local quench.}
+{全局淬火中的纠缠不对称度与量子姆潘巴排序已有系统研究 \cite{ares,rylands,mixed,heis}，同一对初态反复交叉也已有先例 \cite{chalas}。将制备不同的两半链接合也可产生非均匀淬火下的姆潘巴效应 \cite{olivier}。临界 Ising 链的边界淬火可以向内部传播自旋翻转不对称性 \cite{fossati}。与本文自由链计算直接相关的先例还有振幅阻尼下的相干排序变化 \cite{liu,zhang}，以及半直线量子行走的速度分布 \cite{falco}。这里要确定的是熵交叉对应的保留概率、它如何决定首次交叉和此后保持反转的时间，以及相互作用半无限链中初始已经破缺对称的远端格点能否发生反转。随后将同一纵场移至双向无限链的内部，以检验端点对交叉位置与次数的影响。}
+
+\section{\bi{An entropy threshold in the boundary XX chain}{边界 XX 链的熵阈值}}
+\bi{Set \(\hbar=1\), \(J>0\) and \(\theta=Jt\). The postquench Hamiltonian is}
+{取 \(\hbar=1,\ J>0\)，使用无量纲时间 \(\theta=Jt\)。淬火后的哈密顿量为}
+\begin{equation}
+ H_{\rm XX}=-J\sum_{j\ge1}(\sigma_j^+\sigma_{j+1}^-+\sigma_{j+1}^+\sigma_j^-).
+ \label{eq:h}
+\end{equation}
+\bi{Let \(\ket{\Omega}\) be the vacuum and \(\ket j\) the state with one excitation at \(j\). For the genuine single-bond quench, the end site is initially disconnected, the remaining sites are in the vacuum, and only bond \((1,2)\) is switched on. Every logical state on \(\ket{\Omega},\ket1\) is stationary before this switch. For the encoding problem we also allow prior preparation of a normalized packet \(\ket w=\sum_{j=1}^M w_j\ket j\) on a finite boundary region. Both logical preparations use the same packet \(\ket w\) and the same postquench Hamiltonian. A prepared multisite packet may already evolve under the disconnected Hamiltonian.}
+{记 \(\ket{\Omega}\) 为真空，\(\ket j\) 表示仅第 \(j\) 格有一个激发。在单键淬火中，第 1 格最初与其余真空链断开，只在 \(t=0\) 接通键 \((1,2)\)。由 \(\ket{\Omega},\ket1\) 支撑的任意逻辑态在接通之前都静止。考察编码时，也允许事先在前 \(M\) 格制备归一化波包 \(\ket w=\sum_{j=1}^M w_j\ket j\)。两次制备使用同一个波包 \(\ket w\) 和同一个后续哈密顿量。多格预制波包在断开的哈密顿量下可以有自身动力学。}
+
+\bi{In the basis \((\ket{\Omega},\ket w)\) write the excitation probability as \(p\) and the off-diagonal entry as \(b\), with \(u=|b|^2\le p(1-p)\). For the first \(\ell\ge M\) sites let \(P_\ell\) denote the one-particle projection and \(x=x_\ell(\theta)=\|P_\ell e^{-itH_{\rm XX}}w\|^2\). The normalized in-block packet and the block vacuum span the reduced state. The outside parts with zero and one excitation are orthogonal, so the partial trace gives the amplitude-damping reduction familiar from spin transmission \cite{bose}.}
+{在基底 \((\ket{\Omega},\ket w)\) 上，激发占据为 \(p\)，非对角元为 \(b\)，\(u=|b|^2\le p(1-p)\)。记 \(P_\ell\) 为前 \(\ell\ge M\) 格的单粒子投影，\(x=x_\ell(\theta)=\|P_\ell e^{-itH_{\rm XX}}w\|^2\) 为激发留在区块的概率。将区块内分量归一化后，它与区块真空张成约化态的支撑。在区块外，真空与单激发正交，取偏迹就得到自旋传输中的振幅阻尼形式 \cite{bose}。}
+\begin{align}
+ \rho_{p,b}(x)&=\begin{pmatrix}1-px&b\sqrt{x}\\ b^*\sqrt{x}&px\end{pmatrix},
+ & d&=x(p-u-p^2 x), \nonumber\\
+ \Delta_{p,u}(x)&=h(px)-h(\lambda_-),
+ &\lambda_-&=\frac{2d}{1+\sqrt{1-4d}},
+ \qquad h(z)=-z\ln z-(1-z)\ln(1-z).
+ \label{eq:entropy}
+\end{align}
+\bi{At \(x=0\) the state is the vacuum. Near \(x=0\), set \(k(p,u)=u-p\ln p+(p-u)\ln(p-u)\). Expanding the smaller eigenvalue and the binary entropy gives}
+{在 \(x=0\) 处，约化态就是真空。令 \(k(p,u)=u-p\ln p+(p-u)\ln(p-u)\)。在真空附近展开较小本征值和二元熵，得到}
+\begin{equation}
+ \Delta_{p,u}(x)=x\{u\ln(1/x)+k(p,u)\}+O\bigl(x^2[1+\ln(1/x)]\bigr).
+ \label{eq:expansion}
+\end{equation}
+\bi{Thus \(D(1)>0\) and \(u_A<u_B\) guarantee \(D(x)<0\) for every sufficiently small positive \(x\). This gives late-time reversal whenever \(x_\ell\to0\), apart from any times of exactly zero retention at which the outputs coincide. Equal-purity logical states with different initial asymmetries cannot satisfy an eventual reversed ordering as \(x\downarrow0\). Their determinants agree, so the initial order of both \(h(p)\) and \(u=p(1-p)-\det\rho\) is the order of \(p(1-p)\). More generally, the initial asymmetry alone cannot predict the threshold. The two pure choices \(p\in\{0.1,0.9\},\ b=0.3,\ u=0.09\) have the same initial \(\Delta=0.325083\) nat. Against \(p_B=0.5,\ b_B=0.35\), the numerically determined thresholds encountered from \(x=1\) are \(0.00533374\) and \(0.96382456\), respectively.}
+{因此 \(D(1)>0\) 且 \(u_A<u_B\) 足以保证在所有充分小的正 \(x\) 上有 \(D(x)<0\)。只要 \(x_\ell\to0\)，晚时便发生反转；若保留概率恰为零，两态都等于真空。两个等纯度逻辑态若初始不对称度不同，则无法在 \(x\downarrow0\) 时保持反向排序。因为它们的行列式相等，初始的 \(h(p)\) 和 \(u=p(1-p)-\det\rho\) 都随 \(p(1-p)\) 增大。仅凭初始不对称度也无法预测阈值。例如 \(p\in\{0.1,0.9\},\ b=0.3,\ u=0.09\) 的两种纯态初始均有 \(\Delta=0.325083\) nat。相对于 \(p_B=0.5,\ b_B=0.35\) 的同一参考态，从 \(x=1\) 向下求得的首个阈值分别为 \(0.00533374\) 和 \(0.96382456\)。}
+
+\bi{For comparison, the static pair in Eq.~(12) of Ref.~\cite{liu} has \((p,u)=(1/5,4/25)\) and \((1/2,1/6)\). Substituting it into Eq.~\eqref{eq:expansion} gives a late-time asymmetry ratio of \(24/25\). This illustrates how an existing ordering example already supplies a boundary reversal when placed in this channel.}
+{作为对照，文献 \cite{liu} 式 (12) 的静态态对在本文记号下为 \((p,u)=(1/5,4/25)\) 和 \((1/2,1/6)\)。将其代入式 \eqref{eq:expansion}，晚时不对称度之比趋于 \(24/25\)。这个已经发表的静态例子在本文通道下也产生边界反转。}
+
+\begin{theorem}[\bi{Unique threshold}{唯一阈值}]\label{th:entropy}
+\bi{Fix \(0<p_A<p_B\le 1/2\) and \(0<u\le p_A(1-p_A)\). Set \(u_A=u,\ u_B=u+\epsilon\), with both states physical. Write \(K_\epsilon=k(p_A,u)-k(p_B,u+\epsilon)\). For all sufficiently small \(\epsilon>0\), \(D(1)>0\), \(K_0>0\), and \(D(x)\) has a unique zero \(x_*\) in \((0,1)\). It is negative below \(x_*\) and positive above. In particular,}
+{固定 \(0<p_A<p_B\le 1/2\) 和 \(0<u\le p_A(1-p_A)\)，令 \(u_A=u,\ u_B=u+\epsilon\)，两态均满足半正定条件。记 \(K_\epsilon=k(p_A,u)-k(p_B,u+\epsilon)\)。对所有充分小的 \(\epsilon>0\)，有 \(D(1)>0,\ K_0>0\)，且 \(D(x)\) 在 \((0,1)\) 内有唯一零点 \(x_*\)。差值在阈值以下为负，在阈值以上为正，且}
+\begin{equation}
+ \ln(1/x_*)=K_\epsilon/\epsilon+o(1),\qquad
+ x_*=\frac{e^{-K_0/\epsilon}}{p_B-u}\,[1+O(\epsilon)].
+ \label{eq:threshold}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\bi{For a qubit of occupation \(y\) and squared coherence \(z\), hold \(y\) fixed and integrate the derivative with respect to squared coherence from \(v=0\) to \(v=z\) to obtain}
+{对占据概率为 \(y\)、相干模方为 \(z\) 的量子比特，固定 \(y\)，将不对称度对相干模方的导数从 \(v=0\) 积分至 \(v=z\)，得到}
+\[
+ C(y,z)=\int_0^z\frac{2\artanh R}{R}\,\dt v,\qquad
+ R=\sqrt{(1-2y)^2+4v}.
+\]
+\bi{The integrand increases strictly with \(R\), with an integrable endpoint at purity one. For \(\epsilon=0\) the two outputs have the same \(z=ux\) and \(p_Ax<p_Bx\le1/2\), hence \(D(x)>0\) for every \(x>0\). Compactness gives a positive lower bound on each \([\delta,1]\), which persists for small \(\epsilon\). Also \(\partial_pk=\ln((p-u)/p)<0\), so \(K_0>0\).}
+{被积函数随 \(R\) 严格增大，在纯态端点的奇性可积。取 \(\epsilon=0\)，此时两输出的 \(z=ux\) 相同，且 \(p_Ax<p_Bx\le1/2\)，故每个 \(x>0\) 都满足 \(D(x)>0\)。由紧致性，在任意 \([\delta,1]\) 上有一致正下界，小的正 \(\epsilon\) 保持此性质。又因 \(\partial_p k=\ln((p-u)/p)<0\)，故 \(K_0>0\)。}
+
+\bi{Set \(Y=\ln(1/x)\). Once \(Y\) is large, Eq.~\eqref{eq:expansion} gives}
+{令 \(Y=\ln(1/x)\)。当 \(Y\) 充分大时，由式 \eqref{eq:expansion} 得}
+\begin{equation}
+ G_\epsilon(Y)=D(e^{-Y})e^Y=K_\epsilon-\epsilon Y+R_\epsilon(Y),\quad
+ |R_\epsilon|+|R_\epsilon'|\le C(1+Y)e^{-Y}.
+ \label{eq:affine}
+\end{equation}
+\bi{Indeed \(\lambda_-/x=p-u+O(x)\) is analytic near zero with bounded first two derivatives and bounded away from zero uniformly in the two parameter neighborhoods. Substituting this function into \(h(xa)/x=a[\ln(1/x)-\ln a+1]+O(x)\) gives the displayed bound, also after one \(Y\)-derivative. The gap becomes negative as \(Y\to\infty\). Any root must escape every compact interval as \(\epsilon\downarrow0\), hence satisfies \(\epsilon Y\to K_0\). All roots therefore lie between \(K_0/(2\epsilon)\) and \(2K_0/\epsilon\) for small \(\epsilon\). There \(|R_\epsilon'|<\epsilon\), proving uniqueness, and \(R_\epsilon/\epsilon\) is exponentially small. Finally \(K_\epsilon=K_0+\epsilon\ln(p_B-u)+O(\epsilon^2)\).}
+{事实上，\(\lambda_-/x=p-u+O(x)\) 在原点附近解析，在两组参数的小邻域中一致远离零，前两阶导数也有界。将它代入 \(h(xa)/x=a[\ln(1/x)-\ln a+1]+O(x)\) 即得余项界，对 \(Y\) 求一次导数后仍成立。\(Y\to\infty\) 时差值转负。若 \(\epsilon\downarrow0\)，任一根都必须离开所有有界区间，所以根处有 \(\epsilon Y\to K_0\)。所有根最终都落在 \(K_0/(2\epsilon)\) 与 \(2K_0/\epsilon\) 之间。此处 \(|R_\epsilon'|<\epsilon\)，故根唯一，且 \(R_\epsilon/\epsilon\) 为指数小量。再用 \(K_\epsilon=K_0+\epsilon\ln(p_B-u)+O(\epsilon^2)\) 即得结论。}
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/crossings.pdf}
+\caption{\bi{Threshold and transport for \(p_A=0.1,\ p_B=0.5,\ u=0.09\). (a) Dividing the entropy gap by \(x\) leaves its sign unchanged and resolves the root near the vacuum. (b) At \(\epsilon=0.0325\), a single site and the packet \((3\ket1-\ket3)/\sqrt{10}\) reach the same threshold at \(\theta=69.70381\) and \(29.34576\) for \(\ell=32\). Dots mark their first crossings.}{初态取 \(p_A=0.1,\ p_B=0.5,\ u=0.09\)。（a）将熵差除以 \(x\) 后，其符号不变，仍能分辨真空附近的零点。（b）在 \(\epsilon=0.0325,\ \ell=32\) 时，单格激发与波包 \((3\ket1-\ket3)/\sqrt{10}\) 分别在 \(\theta=69.70381\) 和 \(29.34576\) 达到同一保留阈值。圆点标出首次交叉。}}\label{fig:cross}
+\end{figure}
+
+\bi{The isolated threshold also quantifies how difficult it is to resolve a reversal. Write \(\Delta_*=\Delta_{p_A,u}(x_*)\). For fixed \(a>0,\ a\ne1\), the signals at the crossing and at a specified multiplicative offset obey}
+{唯一阈值还给出了辨认反转所需的信号量级。记 \(\Delta_*=\Delta_{p_A,u}(x_*)\)。对任意固定 \(a>0,\ a\ne1\)，交叉时的不对称度和偏离阈值固定倍数后的两态差值分别满足}
+\begin{equation}
+ \Delta_*\sim u x_*\ln(1/x_*),\qquad
+ D(a x_*)=a\epsilon x_*\ln a\,[1+o(1)] .
+ \label{eq:signal}
+\end{equation}
+\bi{The second statement follows by subtracting \(G_\epsilon(Y_*)=0\) from \(G_\epsilon(Y_*-\ln a)\). The remainder in Eq.~\eqref{eq:affine} is \(o(\epsilon)\) at both arguments. Thus \(D(ax_*)/\Delta_*\sim [a\ln a/(uK_0)]\epsilon^2\). At \(\epsilon=0.01\) the numerical threshold is \(3.69994\times10^{-9}\), with \(\Delta_*=7.47961\times10^{-9}\) nat.}
+{用 \(G_\epsilon(Y_*-\ln a)\) 减去 \(G_\epsilon(Y_*)=0\) 就得到第二式。式 \eqref{eq:affine} 在这两点的余项均为 \(o(\epsilon)\)。因此，相对差值为 \(D(ax_*)/\Delta_*\sim [a\ln a/(uK_0)]\epsilon^2\)。例如 \(\epsilon=0.01\) 时，数值阈值为 \(3.69994\times10^{-9}\)，公共信号为 \(7.47961\times10^{-9}\) nat。}
+
+\section{\bi{First passage and last passage}{首次交叉与最后一次越过阈值}}
+\bi{For a threshold \(0<y<1\) define two dimensionless times}
+{给定阈值 \(0<y<1\)，定义两个无量纲时间}
+\begin{equation}
+ \theta_{\mathrm f}(\ell,y)=\inf\{\theta\ge0:x_\ell(\theta)<y\},\qquad
+ \theta_{\mathrm{last}}(\ell,y)=\sup\{\theta\ge0:x_\ell(\theta)\ge y\}.
+ \label{eq:ftime}
+\end{equation}
+\bi{At a unique entropy threshold \(y=x_*\), the first definition gives entry into reversed order. After the second time the ordering remains reversed provided \(x_\ell>0\). Neither definition assumes monotone escape. For the packets below the retention is strictly positive at every finite time whenever the block contains the first two sites and the packet.}
+{在唯一熵阈值 \(y=x_*\) 处，第一个时间对应首次进入反转区。若 \(x_\ell>0\)，则第二个时间过后反转一直保持。激发可以返回区块，故定义中保留了两种越过阈值的方式。对下面这族波包，只要区块含有前两格和整个波包，任意有限时刻的保留概率都严格为正。}
+
+\subsection{\bi{Ballistic limit for a large block}{先取大区块的弹道极限}}
+\bi{Define \(W(k)=\sum_j w_j\sin(jk)\), normalized by \((2/\pi)\int_0^\pi |W|^2\dt k=1\). A particle has dispersion \(-2J\cos k\). The weak limit of position divided by \(2\theta\) is the pushforward of the sine spectral measure by the normalized speed \(\sin k\) \cite[Eqns.~(28)–(29)]{falco}. Its distribution function on \([0,1]\) is}
+{令 \(W(k)=\sum_j w_j\sin(jk)\)，其归一化满足 \((2/\pi)\int_0^\pi |W|^2\dt k=1\)。单粒子的色散关系为 \(-2J\cos k\)。用 \(2\theta\) 归一化位置，其分布弱收敛到正弦谱测度在归一化速度 \(\sin k\) 下的像 \cite[式 (28)–(29)]{falco}。在 \([0,1]\) 上的分布函数为}
+\begin{equation}
+ F_w(s)=\frac2\pi\int_{\sin k\le s}|W(k)|^2\,\dt k,\qquad
+ \lim_{\ell\to\infty}\frac{\theta_{\mathrm f}(\ell,y)}{\ell}
+ =\lim_{\ell\to\infty}\frac{\theta_{\mathrm{last}}(\ell,y)}{\ell}
+ =\frac{1}{2F_w^{-1}(y)}=:\mathcal T_w(y).
+ \label{eq:ball}
+\end{equation}
+\bi{For a nonzero finite sine polynomial \(F_w\) is continuous and strictly increasing. Weak convergence to a continuous distribution implies uniform convergence of distribution functions. Thus along every sequence \(\theta\to\infty\) with \(\ell/(2\theta)\to s\), retention tends to \(F_w(s)\), extended by 1 above 1. This also covers \(s=0,\infty\). At bounded times the family of evolved packets is compact in the one-particle Hilbert space, giving \(x_\ell\to1\) uniformly on each bounded time interval. These facts trap both passages between any two scaled times strictly bracketing \(1/[2F_w^{-1}(y)]\).}
+{对非零有限正弦多项式，\(F_w\) 连续且严格递增。弱收敛到连续分布蕴含分布函数一致收敛。因此，沿 \(\theta\to\infty,\ \ell/(2\theta)\to s\) 的任意序列，保留概率都趋于 \(F_w(s)\)，其中在 \(s>1\) 时延拓为 1。这也包括 \(s=0,\infty\)。在有界时间内，演化后的波包形成紧集，因而 \(x_\ell\to1\) 对有界时间一致成立。取 \(1/[2F_w^{-1}(y)]\) 左右任意两个严格分离的时间比，上述结论将首次与最后一次越过阈值都夹在两者之间。}
+
+\bi{Choose integer \(r\ge0\) and \(W_r(k)=N_r\sin^{2r+1}k\), where \(N_r^2=\pi/[2\mathrm B(2r+3/2,1/2)]\). This packet is supported on the odd sites through \(2r+1\). For \(r=0\) it is \(\ket1\), and for \(r=1\) it is \((3\ket1-\ket3)/\sqrt{10}\). Changing variables to \(\sin^2k\) gives the regularized incomplete beta function}
+{现取整数 \(r\ge0\)，令 \(W_r(k)=N_r\sin^{2r+1}k\)，其中 \(N_r^2=\pi/[2\mathrm B(2r+3/2,1/2)]\)。波包仅占用第 1 格至第 \(2r+1\) 格中的奇数格。\(r=0\) 时为 \(\ket1\)，\(r=1\) 时为 \((3\ket1-\ket3)/\sqrt{10}\)。改用变量 \(\sin^2 k\) 即得到正则化不完全贝塔函数}
+\begin{align}
+ F_r(s)&=I_{s^2}(\nu/2,1/2)\sim C_\nu s^\nu,\qquad
+ \nu=4r+3,\quad C_\nu=\frac{2}{\nu\,\mathrm B(\nu/2,1/2)},\nonumber\\
+ \mathcal T_r(x_*)&\sim\tfrac12(C_\nu/x_*)^{1/\nu},\qquad
+ \lim_{\epsilon\downarrow0}\epsilon\ln\mathcal T_r(x_*)=K_0/\nu .
+ \label{eq:bscale}
+\end{align}
+\bi{For the preparations in Fig.~\ref{fig:cross}, \(K_0=0.2031884461\). At \(\epsilon=0.01\), \(\mathcal T_0=242.94\) and \(\mathcal T_1=6.7153\). Coding changes the wait at fixed \(x_*\), while Eq.~\eqref{eq:signal} fixes the entropy signal for both encodings. In fact \(\mathcal T_r(x_*)^\nu\Delta_*/\ln[\mathcal T_r(x_*)]\to u C_\nu\nu/2^\nu\).}
+{对图 \ref{fig:cross} 的制备，\(K_0=0.2031884461\)。当 \(\epsilon=0.01\) 时，\(\mathcal T_0=242.94,\ \mathcal T_1=6.7153\)。改变编码可以在同一阈值下缩短等待时间，而式 \eqref{eq:signal} 使两种编码具有相同的交叉信号。具体地，\(\mathcal T_r(x_*)^\nu\Delta_*/\ln[\mathcal T_r(x_*)]\to u C_\nu\nu/2^\nu\)。}
+
+\subsection{\bi{Fixed block and oscillatory returns}{固定区块中的振荡与返回}}
+\bi{The large-block law integrates a continuum of velocities. A detector of fixed length samples amplitudes at finitely many sites. At late times these receive contributions from both band edges. Their relative phase distinguishes the first threshold passage from the time after which no return is possible.}
+{大区块结果来自连续速度分布的积分。固定长度的探测器只采样有限个位置的振幅。在晚时，每个位置都接收到能带两端的贡献，其相对相位决定何时首次越过阈值，以及返回阈值以上的可能性何时消失。}
+\begin{theorem}[\bi{Fixed-block first and last passage}{固定区块的首次与最后通过时间}]\label{th:fixed}
+\bi{Take \(W_r\) as above and fix \(\ell\ge\max(2,2r+1)\). Let \(S_o=\sum_{j\le\ell,\ j\ {\rm odd}}j^2\) and \(S_e=\sum_{j\le\ell,\ j\ {\rm even}}j^2\), over positive site indices. Define}
+{取上述 \(W_r\)，固定 \(\ell\ge\max(2,2r+1)\)。令 \(S_o,S_e\) 分别为 \(1\le j\le\ell\) 中奇数格、偶数格的 \(j^2\) 之和，且记}
+\[
+ q=2r+3,\qquad
+ A_r=\frac{4N_r^2\Gamma(r+3/2)^2}{\pi^2},\qquad
+ L=A_r\min(S_o,S_e),\quad U=A_r\max(S_o,S_e).
+\]
+\bi{As \(y\downarrow0\), the full first- and last-passage asymptotics are}
+{当 \(y\downarrow0\) 时，首次和最后通过时间分别满足}
+\begin{equation}
+ \theta_{\mathrm f}(\ell,y)\sim (L/y)^{1/q},\qquad
+ \theta_{\mathrm{last}}(\ell,y)\sim (U/y)^{1/q}.
+ \label{eq:fixed}
+\end{equation}
+\bi{At \(y=x_*(\epsilon)\), both \(\epsilon\ln\theta_{\mathrm f}\) and \(\epsilon\ln\theta_{\mathrm{last}}\) tend to \(K_0/q\). For either time, \(x_\ell\) stays strictly positive and both compared states tend locally to the vacuum as \(\theta\to\infty\).}
+{在 \(y=x_*(\epsilon)\) 处，\(\epsilon\ln\theta_{\mathrm f}\) 与 \(\epsilon\ln\theta_{\mathrm{last}}\) 均趋于 \(K_0/q\)。在整个动力学过程中 \(x_\ell\) 保持严格为正，两种制备的局域态均随 \(\theta\to\infty\) 趋于真空。}
+\end{theorem}
+\begin{proof}
+\bi{The exact amplitude at a fixed site is}
+{任一固定格点的精确振幅为}
+\[
+ \psi_j(\theta)=\frac{2N_r}{\pi}\int_0^\pi\sin(jk)\sin^{2r+1}k\,
+                       e^{2i\theta\cos k}\,\dt k .
+\]
+\bi{Near \(k=0\) the amplitude factor is \(j k^{2r+2}+O(k^{2r+4})\). The other endpoint contributes the same factor times \((-1)^{j+1}\) and conjugates the phase. In a smooth cutoff near zero one may use \(v=2\sin(k/2)\), for which \(2\theta\cos k=2\theta-\theta v^2\) exactly. The leading endpoint integral has coefficient \(\Gamma(r+3/2)e^{-i(2r+3)\pi/4}/2\); the next even power contributes one additional inverse power of \(\theta\). Repeated integration by parts applies away from the endpoints. Writing \(\phi=2\theta-q\pi/4\), we obtain}
+{在 \(k=0\) 附近，振幅因子为 \(jk^{2r+2}+O(k^{2r+4})\)。另一端的振幅多出 \((-1)^{j+1}\)，而相位取共轭。在原点的光滑截断邻域中，可令 \(v=2\sin(k/2)\)，从而精确地有 \(2\theta\cos k=2\theta-\theta v^2\)。首项端点积分的系数为 \(\Gamma(r+3/2)e^{-i(2r+3)\pi/4}/2\)，下一个偶次项多衰减一阶 \(\theta^{-1}\)。远离端点的积分可重复分部积分。写 \(\phi=2\theta-q\pi/4\)，即得}
+\begin{align}
+ \psi_j(\theta)&=\frac{j N_r\Gamma(r+3/2)}{\pi\theta^{q/2}}
+       [e^{i\phi}+(-1)^{j+1}e^{-i\phi}]+O_{r,j}(\theta^{-q/2-1}),\nonumber\\
+ x_\ell(\theta)&=A_r\theta^{-q}
+       [S_o\cos^2\phi+S_e\sin^2\phi]+O_{r,\ell}(\theta^{-q-1}).
+ \label{eq:osc}
+\end{align}
+
+\bi{It remains to exclude a common zero at a finite time, since such a zero could determine every first passage. Set \(z=2\theta,\ n=r+1\). Poisson's integral \cite[§10.9]{dlmf} gives \(\psi_1=c_r z^{-n}J_n(z)\) with \(c_r\ne0\). Since \(\sin(2k)=2\cos k\sin k\), \(\psi_2=(2/i)\dt\psi_1/\dt z=2i c_r z^{-n}J_{n+1}(z)\). Consecutive Bessel functions have no common positive zero, also by uniqueness for the Bessel differential equation and its derivative recurrence \cite[§§10.6, 10.21]{dlmf}. Hence \(x_\ell>0\) for every \(\theta>0\), and \(x_\ell(0)=1\). Every compact time interval has a positive retention minimum.}
+{还需排除有限时刻的共同零点，否则任意小阈值的首次交叉都可能由这个零点决定。令 \(z=2\theta,\ n=r+1\)。由泊松积分 \cite[§10.9]{dlmf}，有 \(\psi_1=c_r z^{-n}J_n(z)\)，其中 \(c_r\ne0\)。又因 \(\sin(2k)=2\cos k\sin k\)，得 \(\psi_2=(2/i)\dt\psi_1/\dt z=2i c_r z^{-n}J_{n+1}(z)\)。相邻阶贝塞尔函数没有共同正零点；这也可由贝塞尔微分方程解的唯一性和导数递推式得到 \cite[§§10.6, 10.21]{dlmf}。于是对所有 \(\theta>0\) 都有 \(x_\ell>0\)，且 \(x_\ell(0)=1\)。每个紧时间区间上的保留概率均有严格正下界。}
+
+\bi{For any fixed \(\delta>0\) small enough, the large-time lower envelope in Eq.~\eqref{eq:osc} excludes a first passage before \((1-\delta)(L/y)^{1/q}\) for all small \(y\). A minimizing phase recurs with bounded spacing \(\pi/2\) in \(\theta\), so a passage occurs by \((1+\delta)(L/y)^{1/q}\). Similarly the upper envelope excludes any return after \((1+\delta)(U/y)^{1/q}\). A maximizing phase after \((1-\delta)(U/y)^{1/q}\) and within a bounded distance of that time still has retention above \(y\). Sending \(\delta\downarrow0\) proves both limits.}
+{对任意充分小的固定 \(\delta>0\)，式 \eqref{eq:osc} 的晚时下包络排除了在 \((1-\delta)(L/y)^{1/q}\) 以前首次越过充分小阈值 \(y\) 的可能。极小相位在 \(\theta\) 上每隔 \(\pi/2\) 重现，因此在 \((1+\delta)(L/y)^{1/q}\) 以前一定已经越过。类似地，在 \((1+\delta)(U/y)^{1/q}\) 之后上包络始终低于阈值，而在 \((1-\delta)(U/y)^{1/q}\) 后有界距离内仍可遇到一个高于阈值的极大相位。令 \(\delta\downarrow0\) 即得两个极限。}
+\end{proof}
+
+\bi{For the three-site code \(r=1\), a fixed block samples a fifth power in time while the large-block velocity weight has a seventh power in speed. With \(\ell=3\), \(L=72/(5\pi)\) and \(U=36/\pi\); the last-to-first time ratio tends to \((5/2)^{1/5}=1.201124\). At \(\epsilon=0.005\) direct numerical passage times are \(3838.6152\) and \(4607.5627\), giving a ratio of \(1.200319\). The restriction on the measured block is essential. For \(r=0,\ell=1\), \(x_1=[J_1(2\theta)/\theta]^2\), so its first passage tends to \(j_{1,1}/2\simeq1.91585\), half the first positive zero of \(J_1\), even as the entropy threshold tends to zero.}
+{对三格编码 \(r=1\)，固定区块中的概率包络按时间的负五次幂衰减，大区块低速权重则按速度的七次幂消失。取 \(\ell=3\)，有 \(L=72/(5\pi),\ U=36/\pi\)，最后通过与首次通过的时间比趋于 \((5/2)^{1/5}=1.201124\)。在 \(\epsilon=0.005\) 时，直接数值求得两次通过时间为 \(3838.6152\) 和 \(4607.5627\)，其比值为 \(1.200319\)。定理对区块长度的要求起实质作用。若 \(r=0,\ell=1\)，则 \(x_1=[J_1(2\theta)/\theta]^2\)。即使熵阈值趋于零，首次交叉时间仍趋于 \(J_1\) 首个正零点的一半 \(j_{1,1}/2\simeq1.91585\)。}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/limits.pdf}
+\caption{\bi{Two orders of limits. (a) The exact ballistic velocity weights for \(r=0,1\) approach \(C_\nu s^\nu\) (dotted). (b) For \(r=1,\ \ell=3\), compare two periods of the exact Bessel amplitudes with Eq.~\eqref{eq:osc} (dotted). The phase is \(2\theta-5\pi/4=n\pi+\phi_{\rm red}\); \(n\) counts half-turns of the underlying phase (periods of the squared envelope), and the horizontal coordinate is \(\phi_{\rm red}/\pi\). At \(n=1024\) the scaled retention at the two predicted extrema is 4.58373 and 11.45910, versus limiting values 4.58366 and 11.45916.}{两种取极限次序。（a）\(r=0,1\) 的精确弹道速度分布趋近 \(C_\nu s^\nu\)（点线）。（b）在 \(r=1,\ \ell=3\) 时，比较精确贝塞尔振幅的两个周期与式 \eqref{eq:osc} 的极限曲线（点线）。相位为 \(2\theta-5\pi/4=n\pi+\phi_{\rm red}\)，整数 \(n\) 计数原相位跨过的半周期（平方包络的整周期），横轴为 \(\phi_{\rm red}/\pi\)。在 \(n=1024\) 的两个预测极值相位上，归一化保留概率分别为 4.58373、11.45910，相应极限值为 4.58366、11.45916。}}\label{fig:limits}
+\end{figure}
+
+\ifEnglish\input{joint-en.tex}\else\input{joint-zh.tex}\fi
+\input{bulk-xx.tex}
+
+\section{\bi{How rapidly can a boundary packet cross?}{有限制备范围内的最快交叉}}
+\bi{The exponent achievable by an \(\epsilon\)-independent packet supported on the first \(M\) sites follows from a polynomial degree bound. Write \(W(k)=\sin k\,P(\cos k)\), with \(\deg P\le M-1\). If the zero multiplicities at \(+1,-1\) are \(r_+,r_-\), the two endpoints contribute positive terms of order \(s^{4r_++3}\) and \(s^{4r_-+3}\). Since \(r_++r_-\le M-1\),}
+{对支撑在前 \(M\) 格且系数与 \(\epsilon\) 无关的波包，可达低速幂由多项式次数决定。写 \(W(k)=\sin k\,P(\cos k)\)，其中 \(\deg P\le M-1\)。若 \(P\) 在 \(+1,-1\) 两端的零点重数为 \(r_+,r_-\)，则两端分别贡献 \(s^{4r_++3},s^{4r_-+3}\) 阶正项。利用 \(r_++r_-\le M-1\)，得到}
+\begin{equation}
+ \nu_{\max}=4\left\lfloor(M-1)/2\right\rfloor+3 .
+ \label{eq:max}
+\end{equation}
+\bi{Equality is attained by \(P(z)=(1-z^2)^{\lfloor(M-1)/2\rfloor}\). At a fixed threshold, optimizing the whole distribution can further reduce the waiting time. For \(a=\arcsin s\), define}
+{取 \(P(z)=(1-z^2)^{\lfloor(M-1)/2\rfloor}\) 即可达到上界。在给定阈值处，优化整个分布可以进一步缩短等待。令 \(a=\arcsin s\)，定义}
+\begin{equation}
+ B_{mn}(s)=\frac{2[1+(-1)^{m+n}]}{\pi}\int_0^a\sin(mk)\sin(nk)\,\dt k .
+ \label{eq:gram}
+\end{equation}
+\bi{Then \(F_w(s)=w^\dagger B(s)w\). The smallest eigenvalue increases strictly from 0 to 1 because every nonzero sine polynomial has positive mass in every open band. Thus \(\lambda_{\min}B(s)=y\) has one solution and the fastest ballistic coefficient is \(1/(2s)\). This is spectral concentration with a band fixed by the entropy threshold \cite{slepian}; related work optimized a velocity moment-generating function with the same support constraint \cite{liuchen}. There is an exact parity consequence. In \(z=\cos k\) the slow band is \(|z|\ge\sqrt{1-s^2}\) with weight \(\sqrt{1-z^2}\). Even and odd parts of \(P\) are orthogonal on the band and on its complement. Every odd polynomial is \(zQ(z)\) with \(Q\) even and of lower degree. Reweighting the \(|Q|^2\) measure by \(z^2\) increases its high-\(|z|\) fraction, since the indicator of that set and \(z^2\) are comonotone. Thus an optimal \(P\) can be even, and increasing \(M\) from \(2m-1\) to \(2m\) gives the same optimum in the ballistic limit.}
+{此时 \(F_w(s)=w^\dagger B(s)w\)。每个非零正弦多项式在任意开频带上的质量都为正，故最小本征值从 0 严格增至 1。方程 \(\lambda_{\min}B(s)=y\) 有唯一解，最快弹道时间系数为 \(1/(2s)\)。这是由熵阈值指定频带的谱集中问题 \cite{slepian}。已有工作曾在同一支撑约束下优化速度矩母函数 \cite{liuchen}。这个问题还有精确的奇偶效应。取 \(z=\cos k\)，低速带为 \(|z|\ge\sqrt{1-s^2}\)，积分权重为 \(\sqrt{1-z^2}\)。\(P\) 的奇偶部分在带内和带外都分别正交。每个奇多项式可写成 \(zQ(z)\)，其中 \(Q\) 为偶多项式且次数更低。用 \(z^2\) 对 \(|Q|^2\) 所诱导的测度重新加权会提高大 \(|z|\) 区域的占比，因为该区域的示性函数与 \(z^2\) 同序。因此可取偶的最优 \(P\)，制备范围从 \(2m-1\) 格增加到 \(2m\) 格时，最优弹道系数完全相同。}
+
+\bi{At fixed \(\ell\), let \(U_{\ell M}\) be the first \(\ell\) rows and \(M\) columns of the one-particle propagator. Its elements are \(i^{j-m}J_{j-m}(2\theta)-i^{j+m}J_{j+m}(2\theta)\). The variational principle gives}
+{固定 \(\ell\) 时，记 \(U_{\ell M}\) 为单粒子传播子的前 \(\ell\) 行与前 \(M\) 列。其矩阵元为 \(i^{j-m}J_{j-m}(2\theta)-i^{j+m}J_{j+m}(2\theta)\)。由变分原理有}
+\begin{equation}
+ \inf_{\|w\|=1}\theta_{\rm f}(\ell,y;w)=
+ \inf\{\theta\ge0:\lambda_{\min}(U_{\ell M}^\dagger U_{\ell M})<y\}.
+ \label{eq:finiteopt}
+\end{equation}
+\bi{This uses the same singular-value principle as optimal spin-transfer encoding \cite{haselgrove}. In Table~\ref{tab:opt} the ballistic parity degeneracy is lifted at finite length. For example, at \(\ell=32,\ M=3\) an optimal vector is \((0.895354,0.064903i,-0.440600)\) to the precision shown. The fixed code of Fig.~\ref{fig:cross} and the finite-length optimum reach the same entropy threshold.}
+{这一方法与最优自旋传输编码的奇异值原理相同 \cite{haselgrove}。表 \ref{tab:opt} 显示，大区块极限中的奇偶简并在有限长度时解除。以 \(\ell=32,\ M=3\) 为例，最优向量约为 \((0.895354,0.064903i,-0.440600)\)。它与图 \ref{fig:cross} 的固定编码在同一熵阈值处反转。}
+
+\begin{table}[htbp]\centering
+\caption{\bi{Support-constrained optima for \(p_A=0.1,\ p_B=0.5,\ u=0.09,\ \epsilon=0.0325\). The last three columns each optimize the encoding in the specified geometry.}{\(p_A=0.1,\ p_B=0.5,\ u=0.09,\ \epsilon=0.0325\) 时的支撑受限最优解。后三列分别在对应几何下独立优化编码。}}\label{tab:opt}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+ \(M\)&\(\nu_{\max}\)&\(\min_w\mathcal T_w\)&\(\min_w \theta_{\rm f}\) (\(\ell=32\))&\(\min_w \theta_{\rm f}\) (\(\ell=128\))\\\midrule
+1&3&2.16236&69.703810&277.675303\\
+2&3&2.16236&69.685932&277.670297\\
+3&7&0.76767&25.093625&98.442125\\
+4&7&0.76767&25.010655&98.420754\\
+5&11&0.60997&18.987958&77.845024\\\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{\bi{Reversal at an initially asymmetric site in an interacting chain}{相互作用链中初始已不对称格点的反转}}
+\subsection{\bi{A field at the end of a half-line}{半无限链的端点纵场}}
+\bi{Outside the prepared packet the XX example starts locally in the vacuum in both runs. To test a site that distinguishes the two preparations before any disturbance arrives, take a ferromagnetic XXX chain with uniformly tilted, pure product ground states \(\ket{a_p}^{\otimes N}\), where \(\ket{a_p}=\sqrt{1-p}\ket0+\sqrt p\ket1\). Compare \(p_A=1/2\) and \(p_B=1/4\). The open XXX chain with a diagonal boundary field belongs to a Bethe-solvable family \cite{cao}. The tilted initial state spans many charge sectors. Computing its one-site entropy calls for information about the time-dependent reduced state in addition to the energy spectrum. Here we bound this entropy at specified times. At time zero switch on only a longitudinal field at site 1. In units of \(J\) the postquench Hamiltonian is}
+{XX 模型在预制波包以外的格点上，两次实验都从局域真空出发。要考察扰动尚未到达时就具有不同破缺程度的位置，改用铁磁 XXX 链的均匀倾斜纯直积基态 \(\ket{a_p}^{\otimes N}\)，其中 \(\ket{a_p}=\sqrt{1-p}\ket0+\sqrt p\ket1\)。比较 \(p_A=1/2,\ p_B=1/4\)。开边界 XXX 链加端点纵场属于可用贝特拟设求谱的模型族 \cite{cao}。倾斜纯态覆盖多个电荷扇区，计算其单格熵还需要含时约化态的信息。下面在指定时刻直接包围熵差。在初始时刻只打开第 1 格的纵场。以 \(J\) 为单位，淬火后的哈密顿量为}
+\begin{equation}
+ K_N=n_1+\sum_{j=1}^{N-1}h_j,\qquad n_1=(\ket1\!\bra1)_1,\qquad
+ h_j=\tfrac12(I-\mathrm{SWAP}_{j,j+1})
+     =\tfrac14-\mathbf S_j\cdot\mathbf S_{j+1}.
+ \label{eq:xxx}
+\end{equation}
+\bi{Here \(n_1\) acts solely at the first site. All exchange terms annihilate the initial state, and \(\langle K_N\rangle=p\) for all times. At distance \(d\) bonds from the field, let \(G_d(\theta)\) denote the difference of one-site asymmetries. Initially \(G_d(0)=\ln2-h(1/4)=0.130812\ldots\) nat at every site.}
+{其中 \(n_1\) 仅作用在第 1 格。各交换项均湮灭初态，且任意时刻均有 \(\langle K_N\rangle=p\)。用 \(G_d(\theta)\) 记距端点 \(d\) 条键处的单格不对称度之差。最初每个格点都满足 \(G_d(0)=\ln2-h(1/4)=0.130812\ldots\) nat。}
+
+\begin{theorem}[\bi{Half-line sign reversals}{半无限链上的符号反转}]\label{th:xxx}
+\bi{In the half-line limit of Eq.~\eqref{eq:xxx}, \(G_1(5/2)<0<G_1(7/2)\), \(G_2(5/2)<0\), and \(G_3(7/2)<0\). Sites at distances one, two and three therefore each undergo a reversal. Site \(d=1\) crosses back in \(5/2<\theta<7/2\).}
+{对式 \eqref{eq:xxx} 的半无限链，有 \(G_1(5/2)<0<G_1(7/2)\)、\(G_2(5/2)<0\) 和 \(G_3(7/2)<0\)。故距边界一、二、三条键的位置均发生过反转。距边界一条键的格点在 \(5/2<\theta<7/2\) 之间再次交叉。}
+\end{theorem}
+\begin{proof}
+\bi{For fixed \(p\), embed every \(N\)-site solution \(\Psi_N(\theta)\) in the same infinite product space by appending unperturbed \(\ket{a_p}\)'s. Write \(\Psi_0\) for the unevolved product and \(\delta_n=\|\Psi_n-\Psi_{n-1}\|\). Duhamel's formula gives \(\delta_1(\theta)\le\sqrt p\,\theta\) since \(\|n_1a_p\|=\sqrt p\). For \(n\ge2\) the two Hamiltonians differ by \(h_{n-1}\). This projector kills \(\Psi_{n-2}\), whose last two affected spins are both \(\ket{a_p}\). Its norm is one, hence}
+{对固定 \(p\)，在每个 \(N\) 格解 \(\Psi_N(\theta)\) 的末端补上未扰动的 \(\ket{a_p}\)，将不同长度的波函数嵌入同一无穷直积空间。用 \(\Psi_0\) 表示未经演化的直积态，令 \(\delta_n=\|\Psi_n-\Psi_{n-1}\|\)。因 \(\|n_1 a_p\|=\sqrt p\)，由杜哈梅尔公式得 \(\delta_1(\theta)\le\sqrt p\,\theta\)。在 \(n\ge2\) 时，两种哈密顿量只相差 \(h_{n-1}\)。该投影湮灭 \(\Psi_{n-2}\)，因为涉及的最后两个自旋此时均为 \(\ket{a_p}\)。投影范数为 1，因此}
+\begin{align}
+ \delta_n(\theta)&\le\int_0^\theta\|h_{n-1}\Psi_{n-1}(s)\|\,\dt s
+ \le\int_0^\theta\delta_{n-1}(s)\,\dt s,\nonumber\\
+ \|\Psi_\infty(\theta)-\Psi_N(\theta)\|
+ &\le\sqrt p\sum_{n=N+1}^\infty\frac{\theta^n}{n!}
+ \le \frac{\sqrt p\,\theta^{N+1}}{(N+1)!\,[1-\theta/(N+2)]}
+ \quad(0\le\theta<N+2).
+ \label{eq:tail}
+\end{align}
+\bi{The telescoping series constructs the half-line solution uniformly on compact time intervals. The one-site trace distance, with the factor \(1/2\), is bounded by the same norm difference. For any two qubits at trace distance at most \(\delta\le1/2\), both the state entropy and the dephased-state entropy differ by at most \(h(\delta)\) \cite{aud}. Thus each asymmetry incurs at most \(2h(\delta)\) error. For the two preparations, the corresponding bounds add. Applying these estimates to the exact rational enclosures described in Appendix~\ref{app:cert} gives Table~\ref{tab:sign}. Continuity in time and the initial positive gap complete the proof.}
+{望远镜求和在每个紧时间区间上一致收敛，从而构造出半无限链解。带 \(1/2\) 因子的单格迹距离不超过同一个波函数范数差。若两个量子比特的迹距离不超过 \(\delta\le1/2\)，其态熵与去相干态熵的误差分别不超过 \(h(\delta)\) \cite{aud}，因此每个不对称度的误差最多为 \(2h(\delta)\)。两种制备的误差界相加，将其用于附录 \ref{app:cert} 的有理数包围区间，即得表 \ref{tab:sign}。由初始差值为正以及时间连续性，得到所述交叉。}
+\end{proof}
+
+\begin{table}[htbp]\centering
+\caption{\bi{Outward enclosures of the half-line entropy gap \(G_d\) in nats. Site \(j=d+1\) is observed. Both finite-volume and numerical errors are included.}{半无限链上的熵差 \(G_d\)（nat），表中上下端点均向外取整，含有限体积和计算误差。测量位置为 \(j=d+1\)。}}\label{tab:sign}
+\begin{tabular}{@{}rcc@{}}\toprule
+ \(d\)&\(\theta=5/2\)&\(\theta=7/2\)\\\midrule
+ 1&\([-0.04250,-0.04243]\)&\([+0.02380,+0.03090]\)\\
+ 2&\([-0.05850,-0.05842]\)&\([-0.14757,-0.14048]\)\\
+ 3&\([+0.10352,+0.10360]\)&\([-0.02251,-0.01541]\)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\bi{For context, finite-chain propagation at \(N=18\) gives first detected crossings \(\theta=4.587971,\ 1.316780,\ 4.741917,\ 9.391131,\ 13.904950\) for \(d=0,1,4,7,8\), respectively. These are finite-time numerical estimates. The proof above transfers signs at specified times to the half-line. The nonmonotone change of the first crossing from \(d=0\) to \(d=1\) also shows why it cannot, by itself, define a propagation speed.}
+{作为对照，在 \(N=18\) 的有限链上，数值演化对 \(d=0,1,4,7,8\) 探测到的首次交叉分别为 \(\theta=4.587971,\ 1.316780,\ 4.741917,\ 9.391131,\ 13.904950\)。这些是有限时间的数值估计。上述证明显式地将指定时刻的符号传递到半无限链。第一个相邻格点竟比端点本身更早交叉，也说明仅凭首次交叉时间无法直接读出传播速度。}
+
+\bi{Energy conservation also bounds the spatial variation of the local spin. For a bond with singlet weight \(s_j=\langle h_j\rangle\), the operator \(\mathbf n\cdot(\mathbf S_j-\mathbf S_{j+1})\) is odd under exchange and has norm one. Cauchy--Schwarz bounds its expectation by \(2\sqrt{s_j(1-s_j)}\). Choosing \(\mathbf n\) along each mean-spin difference and summing gives \(\sum_j|\langle\mathbf S_j\rangle-\langle\mathbf S_{j+1}\rangle|^2\le4\sum_j s_j\le4p\). For any \(a>0\) at most \(4p/a^2\) bonds can have a mean-spin jump of magnitude at least \(a\) at the same time. A rotation spread over many bonds costs little in this bound, leaving the asymptotic sign of \(G_d\) undetermined.}
+{能量守恒还约束局域自旋的空间变化。对单态权重 \(s_j=\langle h_j\rangle\) 的键，算符 \(\mathbf n\cdot(\mathbf S_j-\mathbf S_{j+1})\) 在交换下为奇，范数为 1。由柯西–施瓦茨不等式，其期望的模不超过 \(2\sqrt{s_j(1-s_j)}\)。对每条键沿平均自旋差取 \(\mathbf n\) 并求和，得 \(\sum_j|\langle\mathbf S_j\rangle-\langle\mathbf S_{j+1}\rangle|^2\le4\sum_j s_j\le4p\)。这意味着在同一时刻，平均自旋跃变量达到 \(a>0\) 的键至多有 \(4p/a^2\) 条。分散在许多条键上的缓慢转向仍可满足该界，\(G_d\) 的渐近符号仍待确定。}
+
+\input{bulk-xxx.tex}
+
+\ifEnglish\input{far-en.tex}\else\input{far-zh.tex}\fi
+\ifEnglish\input{poly-en.tex}\else\input{poly-zh.tex}\fi
+
+\section{\bi{Discussion}{讨论}}
+\bi{A boundary-only change can reverse symmetry ordering. In the XX construction both states converge locally to the same vacuum and the entropy expansion fixes their late-time order. Near degeneracy a subleading, nonzero entropy offset must be balanced by the small coherence mismatch, which forces the retention threshold exponentially close to zero. The propagation problem then selects the waiting time. For the three-site code the coefficient of \(1/\epsilon\) in the logarithm of the waiting time changes from \(K_0/7\) (block enlarged first) to \(K_0/5\) (block fixed). At fixed size the odd- and even-site contributions set separate first- and last-passage prefactors. The XX chain is already infinite in both protocols. Equation~\eqref{eq:joint-three} gives the leading time when the block and inverse threshold grow together.}
+{仅改变边界确实可以颠倒局域对称性恢复的排序。在 XX 链构造中，两态都局域趋于同一真空，而熵展开决定了晚时谁更接近对称。接近简并时，微小的相干差需要补偿熵展开中有限的次领先项，这迫使保留阈值指数接近零；激发的传播随后决定等待时间。对三格编码，等待时间对数中 \(1/\epsilon\) 的系数由先增大区块时的 \(K_0/7\) 变为固定区块时的 \(K_0/5\)。固定长度下，奇偶格点的贡献还分别决定首次与最后通过的前因子。两种协议中的 XX 链都已是半无限链。式~\eqref{eq:joint-three} 给出同时增大区块与阈值倒数时的领先通过时间。}
+
+\bi{A direct measurement can hold \((p_A,p_B,u_A,u_B)\) fixed, prepare the one- and three-site packets, and reconstruct \(x_\ell\) and the effective block coherence at successive times. At \(\ell=32\) the predicted time changes by a factor of about \(2.38\), while the retention at the crossing stays \(0.00533374\). Resolving the difference between the states requires the signal in Eq.~\eqref{eq:signal}.}
+{一个直接检验是固定 \((p_A,p_B,u_A,u_B)\)，依次制备单格、三格波包，并在不同时刻重建 \(x_\ell\) 和有效区块相干。在 \(\ell=32\) 时，两种制备的交叉时间相差约 2.38 倍，交叉处的保留概率均为 0.00533374。区分两态需要分辨式 \eqref{eq:signal} 给出的差值。}
+
+\input{observables.tex}
+
+\bi{The estimates in Eqs.~\eqref{eq:mass} and~\eqref{eq:four} address complementary parts of the long-distance problem. A negative $B_\beta$ on one window for each of an unbounded sequence of spatial shells would prove reversals at unbounded distances. Reaching every sufficiently distant site requires a window for each site or a bound that controls exceptional sites. At a fixed site the issue is temporal. Even at the field, a vanishing time average of the complex coherence allows a nonvanishing rotating coherence. A proof of permanent ordering needs control of the instantaneous magnitudes of the two preparations, or a direct late-time comparison of their entropies.}
+{式~\eqref{eq:mass} 与式~\eqref{eq:four} 从两个方向限制远端问题。若能在无穷多个越来越远的空间壳层上各找到一个满足 $B_\beta<0$ 的窗，即可证明任意远处总有格点反转。若要证明每个充分远格点都反转，还须给每格建立时间窗，或控制所有例外格点。固定格点则要解决时间问题。即使在场点，复相干的时间均值趋零也允许模长非零的相干持续旋转。要证明永久排序，需要控制两组制备的瞬时相干模长，或直接比较熵的晚时项。}
+
+\appendix
+\section{\bi{Numerical checks in the XX chain}{XX 链的数值复核}}\label{app:xx}
+\bi{To verify the example \((p_A,p_B,u_A,u_B)=(0.1,0.5,0.09,0.1225)\) for every \(0<x\le1\), set \(Y=\ln(1/x)\), \(a_0=p-u\), and \(a(x)=\lambda_-/x\). Its determinant identity implies \(a=a_0+x(a^2-p^2)\). Since \(0\le\lambda_-\le px\), \(a_0-p^2 x\le a\le a_0\). For \(x\le10^{-4}\) both preparations give \(a>0.0099\) and \(|\ln a|<5\). The inequality \(|h(z)-z[\ln(1/z)+1]|\le z^2\) holds on \(0\le z\le1/2\) by the convergent logarithm series. The mean-value theorem for \(a[Y-\ln a+1]\) then bounds the absolute remainder in Eq.~\eqref{eq:affine} by \(x(Y+7)\) for the pair. At the cutoff, \(K_\epsilon-\epsilon Y+x(Y+7)<-0.12\), and this upper bound decreases as \(Y\) increases.}
+{为在全部 \(0<x\le1\) 上验证算例 \((p_A,p_B,u_A,u_B)=(0.1,0.5,0.09,0.1225)\)，令 \(Y=\ln(1/x),\ a_0=p-u,\ a(x)=\lambda_-/x\)。行列式恒等式给出 \(a=a_0+x(a^2-p^2)\)。因 \(0\le\lambda_-\le px\)，有 \(a_0-p^2x\le a\le a_0\)。在 \(x\le10^{-4}\) 时，两态均有 \(a>0.0099,\ |\ln a|<5\)。由对数级数可知，在 \(0\le z\le1/2\) 上有 \(|h(z)-z[\ln(1/z)+1]|\le z^2\)。对 \(a[Y-\ln a+1]\) 应用中值定理，可将式 \eqref{eq:affine} 中两态差值的余项控制在 \(x(Y+7)\) 之内。在截断点有 \(K_\epsilon-\epsilon Y+x(Y+7)<-0.12\)，此上界随 \(Y\) 增大而下降。}
+
+\bi{For the remaining interval we bounded each \(h(px)\) by monotonicity, and \(h(\lambda_-)\) using the endpoint and vertex extrema of the quadratic determinant. Rational endpoints and outward 45-decimal interval arithmetic give \(D<0\) on 2,314 subintervals covering \([10^{-4},0.00533373]\) and \(D>0\) on 2,197 covering \([0.00533374,1]\). Between the inner endpoints the two signs differ and \(0.03021<D'(x)<0.03022\). Evaluating Eq.~\eqref{eq:entropy} at 90-decimal working precision yields \(x_*=0.00533373550614\ldots\). This numerical certificate proves uniqueness for the illustrated nonasymptotic \(\epsilon\).}
+{在其余区间内，用单调性包围各个 \(h(px)\)，用二次行列式在端点和顶点的极值包围 \(h(\lambda_-)\)。采用有理端点和 45 位向外舍入区间运算，在覆盖 \([10^{-4},0.00533373]\) 的 2314 个子区间上得到 \(D<0\)，在覆盖 \([0.00533374,1]\) 的 2197 个子区间上得到 \(D>0\)。两内端点异号，且中间有 \(0.03021<D'(x)<0.03022\)。以 90 位工作精度求解式 \eqref{eq:entropy}，得 \(x_*=0.00533373550614\ldots\)。这就为给定的非渐近 \(\epsilon\) 严格核定了唯一阈值。}
+
+\bi{For Table~\ref{tab:opt}, adaptive subdivision excludes earlier passages up to \(10^{-6}\) before the reported root at floating-point precision. For any fixed unit \(w\), \(|x_\ell''|\le4\) follows from the double commutator, since \(\|H_{\rm XX}/J\|\le2\) in the one-particle space and \(\|[H_{\rm XX}/J,P_\ell]\|=1\). On a time cell of width \(b-a\), the smaller of the endpoint minima minus \((b-a)^2/2\) bounds the retention throughout, also after minimization over \(w\). At each reported crossing, a fixed minimizing vector changes sign in its retention gap on the two sides. A 1,024-site independent sine-transform propagation reproduces the threshold for all ten entries to within \(2\times10^{-15}\). These transport times are numerical estimates. For Fig.~\ref{fig:limits}(b) we checked the three-site closed form independently against direct sine quadrature and the image propagator at five times for each of \(r=0,1\); their absolute probability differences were below \(2\times10^{-13}\).}
+{表 \ref{tab:opt} 采用自适应细分，在浮点工作精度下逐段排查直至所报根前 \(10^{-6}\) 的时刻。对固定单位向量 \(w\)，由于单粒子空间上 \(\|H_{\rm XX}/J\|\le2\) 且 \(\|[H_{\rm XX}/J,P_\ell]\|=1\)，双对易子给出 \(|x_\ell''|\le4\)。在 \([a,b]\) 内，两端的最优保留概率取较小者再减 \((b-a)^2/2\)，即为全段下界；对 \(w\) 取极小后仍成立。对每个所报交叉，固定极小本征向量后，均检验了保留概率减去阈值在两侧变号。用 1024 格开链的独立离散正弦传播，在十个表项上得到的保留概率与阈值之差均小于 \(2\times10^{-15}\)。这些传播时间为数值估计。对图 \ref{fig:limits}（b），使用直接正弦积分与镜像传播子独立检验三格闭式解，在 \(r=0,1\) 各五个时刻的概率绝对差都小于 \(2\times10^{-13}\)。}
+
+\bi{The first and last passages at \(\ell=3,\ r=1\) can be evaluated without subtracting neighboring Bessel functions of almost equal magnitude. Differentiate Poisson's integral twice. With \(z=2\theta\) and \(f=2N_1\Gamma(5/2)/(\sqrt\pi\,\theta^2)\), this gives}
+{对 \(\ell=3,\ r=1\) 可用一个数值稳定的表达式求两种通过时间。将泊松积分求导两次，取 \(z=2\theta\) 及 \(f=2N_1\Gamma(5/2)/(\sqrt\pi\,\theta^2)\)，得到}
+\[
+ (\psi_1,\psi_2,\psi_3)=f\left(J_2(z),\,2iJ_3(z),\,3J_2(z)-\frac{20}{z}J_3(z)\right).
+\]
+\bi{Since \(|J_n(z)|\le1\) for integer \(n\), \(x_3(\theta)<76/\theta^4\) for \(\theta\ge10\). The search therefore ends at \(\max(10,(76/y)^{1/4})\). Mesh widths \(1/64\) and \(1/128\) give matching roots at the quoted precision. Nearby periods are also checked for grazing extrema.}
+{整数阶贝塞尔函数满足 \(|J_n(z)|\le1\)。由此得到晚时上界 \(x_3(\theta)<76/\theta^4\)，适用范围是 \(\theta\ge10\)。搜索上限取 \(\max(10,(76/y)^{1/4})\)。两种网格的宽度取 \(1/64\) 和 \(1/128\)，细化后在所报精度内吻合。此外在根附近的若干周期中搜索了可能擦过阈值的极值。}
+
+\section{\bi{A reproducible sign enclosure for the XXX chain}{XXX 链符号区间的可复算构造}}\label{app:cert}
+\bi{Use \(N=14\) and a Taylor polynomial of degree \(m=192\) for \(e^{-i\theta K_N}\). Self-adjointness and \(\|K_N\|\le N\) bound the error on a unit vector by \(\eta=(N\theta)^{m+1}/(m+1)!\) via the integral remainder. Normalizing the polynomial vector introduces at most another \(\eta\) in norm. Thus a valid trace-distance input for each preparation is the right side of Eq.~\eqref{eq:tail} plus \(2\eta\).}
+{取 \(N=14\)，以 \(m=192\) 阶泰勒多项式逼近 \(e^{-i\theta K_N}\)。由自伴性与 \(\|K_N\|\le N\)，积分余项给出单位向量上的误差 \(\eta=(N\theta)^{m+1}/(m+1)!\)。多项式向量归一化至多再引入 \(\eta\) 的范数误差。因此，对每种制备，可取迹距离上界为式 \eqref{eq:tail} 右端加 \(2\eta\)。}
+
+\bi{The finite calculation can be performed with integers. A bit string of weight \(k\) initially has amplitude \(p^{k/2}(1-p)^{(N-k)/2}\), constant inside its conserved charge sector. Strip this factor and start from the all-ones vector. The matrix \(2K_N\) has integer entries. At \(\theta=a/b\) the real and imaginary parts of the Taylor vector after removing the initial weights have common denominator \((2b)^m m!\). For \(p=1/2,1/4\), the diagonal entries and modulus squared of the off-diagonal entry of a normalized one-site marginal are rational. For the off-diagonal sum, pairing strings differing only at the measured bit gives a common factor \(\sqrt{p(1-p)}\) times rational sector weights. Squaring its modulus removes the square root.}
+{有限维计算可用整数完成。含 \(k\) 个激发的比特串具有初始振幅 \(p^{k/2}(1-p)^{(N-k)/2}\)，这一振幅在守恒电荷扇区内恒定。提出此因子，便可从全 1 向量开始计算。矩阵 \(2K_N\) 的元素均为整数。在 \(\theta=a/b\) 时，去掉初始权重后的泰勒向量实部与虚部共有分母 \((2b)^m m!\)。当 \(p=1/2,1/4\) 时，归一化单格约化态的对角元与非对角元模方均为有理数。计算非对角元时，将仅在观测比特上不同的两条串配对，每对产生公因子 \(\sqrt{p(1-p)}\) 和有理扇区权重。取模方即可消除根号。}
+
+\bi{Enclose the Bloch-vector length on a \(10^{-32}\) rational grid using integer square roots. Bound the binary entropies by monotonicity on \([0,1/2]\). For a positive logarithm argument, reduce to \(v\in[1,2]\) by a power of two and set \(z=(v-1)/(v+1)\). Truncating \(2\sum_{k\ge0}z^{2k+1}/(2k+1)\) after 40 terms leaves a nonnegative remainder bounded by \(2z^{81}/[81(1-z^2)]\); the same formula encloses \(\ln 2\). The six gap intervals then follow using rational arithmetic and outward rounding. Including the volume error, the absolute half-line gap uncertainty relative to the normalized polynomial value is below \(0.00003154\) nat at \(\theta=5/2\) and \(0.00354398\) nat at \(\theta=7/2\). An independent floating-point sparse matrix exponential of the full 14-spin problem falls inside all six printed finite-polynomial intervals.}
+{用整数平方根在间距 \(10^{-32}\) 的有理格上包围布洛赫向量长度，再用二元熵在 \([0,1/2]\) 上的单调性给出熵界。对数的正参数先用 2 的幂归约到 \(v\in[1,2]\)，令 \(z=(v-1)/(v+1)\)。级数 \(2\sum_{k\ge0}z^{2k+1}/(2k+1)\) 截取前 40 项后，非负余项至多为 \(2z^{81}/[81(1-z^2)]\)，同式亦可包围 \(\ln2\)。全程采用有理算术并向外取整，即得六个熵差区间。计入体积误差后，半无限链熵差相对归一化多项式结果的绝对误差在 \(\theta=5/2\) 时小于 \(0.00003154\) nat，在 \(\theta=7/2\) 时小于 \(0.00354398\) nat。独立对 14 自旋完整空间做浮点稀疏矩阵指数传播，六个结果均落在给出的有限维多项式区间内。}
+
+\input{bulk-certificate.tex}
+\ifEnglish\input{joint-proof-en.tex}\else\input{joint-proof-zh.tex}\fi
+\ifEnglish\input{window-proof-en.tex}\else\input{window-proof-zh.tex}\fi
+
+\paragraph{\bi{Data and code.}{数据与代码。}}
+\bi{The companion archive includes the half-line and full-line certificates, full-interval threshold check, independent propagation, data tables in CSV format and source files for the figures. All input parameters are specified in the text.}{随稿材料提供半无限链和双向无限链的整数区间计算、全区间阈值验证、独立传播程序、CSV 数据表与作图源码。全部输入参数已在正文给出。}
+
+\bi{The supplement adds a 27-site witness index, time-splitting and readout budgets, and scripts for the joint XX limit and the four-copy test.}{补充材料附有 27 个格点的负值见证索引、时间分裂与读出误差预算，以及 XX 联合极限和四副本判据的复算程序。}
+\paragraph{\bi{Use of generative AI.}{生成式人工智能的使用。}}
+\bi{OpenAI ChatGPT (Codex) assisted with the mathematical development, computational implementation and preparation of the text and figures. Responsibility for the manuscript and verification of its claims rests with the submitting authors.}{在数学推导、数值程序实现及文字与图件制作过程中使用了 OpenAI ChatGPT（Codex）辅助。投稿作者对稿件内容与校核承担责任。}
+
+\clearpage
+\begin{thebibliography}{99}\small
+\ifEnglish\else\fontspec{Latin Modern Roman}\fi
+\bibitem{ares} F. Ares, S. Murciano and P. Calabrese, Entanglement asymmetry as a probe of symmetry breaking, \emph{Nat. Commun.} \textbf{14}, 2036 (2023). \DOI{10.1038/s41467-023-37747-8}.
+\bibitem{rylands} C. Rylands, K. Klobas, F. Ares, P. Calabrese, S. Murciano and B. Bertini, Microscopic origin of the quantum Mpemba effect in integrable systems, \emph{Phys. Rev. Lett.} \textbf{133}, 010401 (2024). \DOI{10.1103/PhysRevLett.133.010401}.
+\bibitem{mixed} F. Ares, V. Vitale and S. Murciano, Quantum Mpemba effect in free-fermionic mixed states, \emph{Phys. Rev. B} \textbf{111}, 104312 (2025). \DOI{10.1103/PhysRevB.111.104312}.
+\bibitem{heis} C. Rylands, E. Vernier and P. Calabrese, Dynamical symmetry restoration in the Heisenberg spin chain, \emph{J. Stat. Mech.} (2024) 123102. \DOI{10.1088/1742-5468/ad97b3}.
+\bibitem{chalas} K. Chalas, F. Ares, C. Rylands and P. Calabrese, Multiple crossings during dynamical symmetry restoration and implications for the quantum Mpemba effect, \emph{J. Stat. Mech.} (2024) 103101. \DOI{10.1088/1742-5468/ad769c}.
+\bibitem{olivier} M. Olivier, F. Ares and P. Calabrese, Entanglement asymmetry and the quantum Mpemba effect in inhomogeneous quenches (2026). \arxiv{2611.32934}.
+\bibitem{fossati} M. Fossati, C. Rylands, E. Grosfeld, E. Sela and P. Calabrese, Boundary quenches in \((1+1)\)-dimensional conformal field theory (2026). \arxiv{2607.19166}.
+\bibitem{liu} C. L. Liu, X.-D. Yu, G. F. Xu and D. M. Tong, Ordering states with coherence measures, \emph{Quantum Inf. Process.} \textbf{15}, 4189–4201 (2016). \DOI{10.1007/s11128-016-1398-5}.
+\bibitem{zhang} F.-G. Zhang and Y.-M. Li, Sufficient conditions of the same state order induced by coherence, \emph{Commun. Theor. Phys.} \textbf{70}, 137–144 (2018). \DOI{10.1088/0253-6102/70/2/137}.
+\bibitem{falco} D. de Falco and D. Tamascelli, Speed and entropy of an interacting continuous time quantum walk, \emph{J. Phys. A} \textbf{39}, 5873 (2006), Eqs.~(28)–(29). \DOI{10.1088/0305-4470/39/20/016}.
+\bibitem{bose} S. Bose, Quantum communication through an unmodulated spin chain, \emph{Phys. Rev. Lett.} \textbf{91}, 207901 (2003). \DOI{10.1103/PhysRevLett.91.207901}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, Chapter 10, Bessel functions, §§10.6, 10.9, 10.17 and 10.21. \url{https://dlmf.nist.gov/10}.
+\bibitem{slepian} D. Slepian, Prolate spheroidal wave functions, Fourier analysis, and uncertainty—V: The discrete case, \emph{Bell Syst. Tech. J.} \textbf{57}, 1371–1430 (1978). \DOI{10.1002/j.1538-7305.1978.tb02104.x}.
+\bibitem{liuchen} K. Liu and D. Chen, Maximal-velocity deficit under a finite-support constraint in a hard-wall half-line continuous-time quantum walk, \emph{Phys. Rev. A} \textbf{114}, 032434 (2026). \DOI{10.1103/dyyr-z1k8}.
+\bibitem{haselgrove} H. L. Haselgrove, Optimal state encoding for quantum walks and quantum communication over spin systems, \emph{Phys. Rev. A} \textbf{72}, 062326 (2005). \DOI{10.1103/PhysRevA.72.062326}.
+\bibitem{aud} K. M. R. Audenaert, A sharp continuity estimate for the von Neumann entropy, \emph{J. Phys. A} \textbf{40}, 8127--8136 (2007). \DOI{10.1088/1751-8113/40/28/S18}.
+\bibitem{konno} N. Konno, Limit theorem for continuous-time quantum walk on the line, \emph{Phys. Rev. E} \textbf{72}, 026113 (2005). \DOI{10.1103/PhysRevE.72.026113}.
+\bibitem{joshi} L. K. Joshi et al., Observing the quantum Mpemba effect in quantum simulations, \emph{Phys. Rev. Lett.} \textbf{133}, 010402 (2024). \DOI{10.1103/PhysRevLett.133.010402}.
+\bibitem{cao} J. Cao, W.-L. Yang, K. Shi and Y. Wang, Off-diagonal Bethe ansatz solution of the XXX spin chain with arbitrary boundary conditions, \emph{Nucl. Phys. B} \textbf{875}, 152–165 (2013). \DOI{10.1016/j.nuclphysb.2013.06.022}.
+\end{thebibliography}
+\end{document}

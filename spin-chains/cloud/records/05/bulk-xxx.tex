@@ -1,0 +1,43 @@
+\subsection{\bi{Moving the field from an end to the interior}{从端点纵场到双向无限链的体内纵场}}\label{sec:bulkxxx}
+\bi{Keep the two tilted preparations and field strength in Eq.~\eqref{eq:xxx}. For both geometries relabel the field site as 0. On the full line the Hamiltonian is \(K_{\mathbb Z}=n_0+\sum_{j\in\mathbb Z}h_j\). The exchange is present on every bond throughout, and only \(n_0\) is switched on. Reflection makes the one-site gap equal at \(+d\) and \(-d\). The half-line begins at 0 and has only the positive branch.}
+{保留式 \eqref{eq:xxx} 的两种倾斜制备与纵场强度，将场所在格统一标为 0。双向无限链的哈密顿量为 \(K_{\mathbb Z}=n_0+\sum_{j\in\mathbb Z}h_j\)，所有交换键始终接通，淬火只打开 \(n_0\)。由反射对称性，\(+d\) 和 \(-d\) 处的单格熵差相等。半无限链则从 0 起仅保留正向一支。}
+
+\begin{theorem}[\bi{Finite-time crossings on both infinite geometries}{两种无限链上的有限时交叉}]\label{th:both}
+\bi{On the full line each site at distance \(d=2,3,4,5\) undergoes a reversal. At each of the sites \(\pm2\) there are at least four distinct sign changes before \(\theta=13/2\). On the half-line every distance \(1\le d\le8\) has a strict negative witness. In particular, both \(d=6\) and \(d=7\) have at least three distinct sign changes by \(\theta=13\).}
+{在双向无限链上，距纵场 \(d=2,3,4,5\) 的格点均发生过反转。格点 \(+2\) 和 \(-2\) 各自在 \(\theta=13/2\) 以前至少发生四次变号交叉。在半无限链上，距端点 \(1\le d\le8\) 的每个格点都出现过严格负熵差，其中 \(d=6,7\) 处在 \(\theta=13\) 以前各自至少变号三次。}
+\end{theorem}
+\begin{proof}
+\bi{Appendix~\ref{app:bulk} bounds the distance between a finite polynomial and the exact infinite-chain state by integrating the residual in the full Hilbert space. The squared-norm weights and all entropy enclosures are rationally bounded. Table~\ref{tab:bulk} gives the resulting signs at \(d=2\). The initial gap is positive. Four disjoint open time intervals with opposite endpoint signs follow, even if unobserved additional crossings occur between samples. At \(\theta=5/2\), \(G_1^{\mathbb Z}\in[0.10161,0.10163]\), whereas the half-line has \(G_1<0\). The removal of the end can therefore change the observed ordering even at the same time and distance.}
+{附录 \ref{app:bulk} 在完整希尔伯特空间中积分残差，控制有限多项式近似与无限链精确态之间的距离，再以有理数包围单格熵差。表 \ref{tab:bulk} 给出 \(d=2\) 的符号。结合初始正值，可取四个互不相交的开时间区间，每个区间两端异号，内部都发生过交叉。采样时刻之间也可能有更多交叉。同在 \(\theta=5/2\)，双向链给出 \(G_1^{\mathbb Z}\in[0.10161,0.10163]\)，半无限链的 \(G_1<0\)。纵场从端点移到体内，仅一条键外的排序便发生改变。}
+
+\begin{table}[htbp]\centering\small
+\caption{\bi{Full-line one-site asymmetry gaps in nat. All endpoints are rounded outwards. The right column gives one additional negative witness when listed.}{双向无限链的单格不对称度差（nat）。区间端点向外舍入。最右栏另列其他距离的负值。}}\label{tab:bulk}
+\begin{tabular}{@{}rcc@{}}\toprule
+\(\theta\)&\(G_2^{\mathbb Z}(\theta)\)&\bi{Other sites}{其他格点}\\\midrule
+\(0\)&\([+0.13081,+0.13082]\)&\bi{same for every site}{各格点相同}\\
+\(5/2\)&\([-0.03160,-0.03159]\)&\textemdash\\
+\(7/2\)&\([-0.04032,-0.04031]\)&\(G_3\in[-0.01942,-0.01941]\)\\
+\(9/2\)&\([+0.00977,+0.00978]\)&\textemdash\\
+\(11/2\)&\([-0.00689,-0.00657]\)&\(G_4\in[-0.07839,-0.07808]\)\\
+\(13/2\)&\([+0.00731,+0.01543]\)&\(G_5\in[-0.03022,-0.02209]\)\\\bottomrule
+\end{tabular}
+\end{table}
+\bi{On the half-line, sites four and five bonds away have negative gaps at \(5\) and \(13/2\), respectively. At distances six, seven and eight the corresponding negative samples occur at \(17/2\), \(10\) and \(29/2\). For example, \(-0.04350<G_8(29/2)<-0.02771\). At \(d=6\) the signs at \(17/2,10,11\) are \(-,+,-\). At \(d=7\) the same signs occur at \(10,23/2,13\). Combining these with the initial ordering and Theorem~\ref{th:xxx} proves the half-line statements.}
+{对半无限链，距离 \(d=4,5,6,7,8\) 的负值依次出现在 \(\theta=5,13/2,17/2,10,29/2\)。例如 \(-0.04350<G_8(29/2)<-0.02771\)。在 \(d=6\) 处，\(17/2,10,11\) 三个时刻符号依次为负、正、负。在 \(d=7\) 处，\(10,23/2,13\) 三个时刻也依次为负、正、负。结合初始正值及定理 \ref{th:xxx}，得到半无限链的结论。}
+\end{proof}
+
+\subsection{\bi{How early can a distant spin reverse its ordering?}{远端格点最早何时可能反转？}}\label{sec:cone}
+\bi{For either geometry define \(\tau_d=\inf\{\theta\ge0:G_d(\theta)<0\}\), with \(\inf\varnothing=+\infty\). In the units of Eq.~\eqref{eq:xxx},}
+{对两种几何均定义 \(\tau_d=\inf\{\theta\ge0:G_d(\theta)<0\}\)，并约定 \(\inf\varnothing=+\infty\)。用式 \eqref{eq:xxx} 的时间单位，有}
+\begin{equation}
+ \liminf_{d\to\infty}\frac{\tau_d}{d}\ \ge\ 1 .\label{eq:cone}
+\end{equation}
+\bi{Rotate the local basis so that \(\ket{a_p}\) is its vacuum. In each basis configuration let \(R\) be the largest occupied positive site, or 0 if there is none. First work on an arbitrary finite interval containing the field. The Hamiltonian has the form \(B+T+T^\dagger\), where \(B\) preserves \(R\) and \(T\) raises it by one. The raising move transfers the rightmost defect across one bond with matrix element \(-1/2\). Its destinations are distinct, including for the move from 0 to 1. Thus \(\|T\|\le1/2\). The field at 0 preserves \(R\). The norm of the imaginary part of \(e^{\mu R} K e^{-\mu R}\) is bounded by \(2\|T\|\sinh\mu\). Differentiating the squared norm of the weighted state from its initial value 1 gives, for all \(\mu>0\) and \(d\ge1\),}
+{在各格点取 \(\ket{a_p}\) 为新基底的真空。对每个基态配置，令 \(R\) 为正半轴上最右侧偏离真空的格点，正半轴全为空时取 0。先在含场点的任意有限区间上计算。哈密顿量可分为 \(B+T+T^\dagger\)，其中 \(B\) 保持 \(R\)，\(T\) 使其加一。向右移动只涉及最右缺陷跨越一条键，矩阵元为 \(-1/2\)，不同起始配置到达不同终态，从 0 到 1 的移动也满足此条件。故 \(\|T\|\le1/2\)，原点的场保持 \(R\)。加权哈密顿量 \(e^{\mu R} K e^{-\mu R}\) 的虚部算符范数至多为 \(2\|T\|\sinh\mu\)。加权态的初始范数为 1，对其范数平方求导再积分，对任意 \(\mu>0,d\ge1\) 得}
+\[
+ \big\|e^{\mu R}\Psi(\theta)\big\|\le e^{|\theta|\sinh\mu},\qquad
+ \tfrac12\big\|\rho_{p,d}(\theta)-\ket{a_p}\!\bra{a_p}\big\|_1
+ \le \sqrt{\Pr(R\ge d)}\le e^{-\mu d+|\theta|\sinh\mu}.
+\]
+\bi{Here the probability of a defect at site \(d\) is at most \(\Pr(R\ge d)\), and trace distance to a pure state is bounded by the square root of the probability of its orthogonal complement. These bounds are volume independent. Fix \(0<c<1\) and choose \(\mu\) so that \(c\sinh\mu<\mu\). Uniformly for \(0\le\theta\le cd\), the right-hand side decays exponentially in \(d\). Once it is at most \(1/2\), entropy continuity bounds the change in the gap by four times its binary entropy. The positive initial gap then proves Eq.~\eqref{eq:cone}. In particular, infinitely far from a quench of bounded duration the initial ordering is retained. The speed bound leaves open which sites actually cross and how often they do so at late times.}
+{第 \(d\) 格偏离初态的概率至多为 \(\Pr(R\ge d)\)，而局域态到纯态的迹距离至多为其落入正交补概率的平方根。界与体积无关，故可取无限链极限。固定任意 \(0<c<1\)，取充分小的 \(\mu>0\) 使 \(c\sinh\mu<\mu\)。在全部 \(0\le\theta\le cd\) 上，右侧随 \(d\) 指数衰减。它小于 \(1/2\) 后，熵连续性将两态熵差的变化限制在该上界的二元熵的四倍以内。初始熵差严格为正，故得式 \eqref{eq:cone}。固定任意有限时窗再移向无穷远，格点保留初始排序。交叉究竟能到达多远、固定格点晚时还会变号多少次，仍需其他动力学信息。}
