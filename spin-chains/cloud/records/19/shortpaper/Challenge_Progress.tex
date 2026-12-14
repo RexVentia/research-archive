@@ -1,0 +1,90 @@
+% !TeX program = XeLaTeX
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,xcolor,hyperref,booktabs}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh" \XeTeXlinebreakskip=0pt plus .7pt \XeTeXgenerateactualtext=1
+\linespread{1.13}\setlength{\parskip}{5pt}\setlength{\parindent}{2em}\setlength{\emergencystretch}{3em}
+\definecolor{ink}{HTML}{204954}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={边界淬火后的远距离反转与晚时排序}}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 边界淬火后的远距离反转与晚时排序}\\[4pt]
+{\small 半无限铁磁 XXX 链研究记录\qquad 2026 年 11 月 26 日}
+\end{center}
+格点从端场所在的 $d=0$ 起算，时间 $\theta=Jt$。端场强度与交换常数之比为 1，初始每格为 $\sqrt{1-p}\lvert0\rangle+\sqrt p\lvert1\rangle$。记 $C_{p,d}=S(\rho_{\rm diag})-S(\rho)$，原两组制备取 $p_A=1/2,\ p_B=1/4$，$G_d=C_{A,d}-C_{B,d}$。初始每格均为 $G_*=\log2-h(1/4)=0.130812\ldots$ nat；观察到 $G_d<0$ 即构成严格反转。首次反转时间记为 $\tau_d$，若始终未出现则置 $\tau_d=\infty$。
+
+\hd{1\quad 原倾角的有限距离纪录}
+\input{verified_distances}
+结合此前的结果，连续距离纪录为 $1\le d\le19$。表中使用原两种制备与同一个半无限哈密顿量。计算在开链上提议矩阵乘积态，从两格门实际的重构残差逐门包围误差。一次扫描中，落在已保留前缀正交补的不同残差两两正交，可按平方和相加。四格对易子、有限链外侧与熵的误差再计入总区间。局部门运算采用通常的 IEEE 754 双精度舍入模型，奇异值分解仅生成试探张量，误差由独立重构给出。程序对矩阵幂、平方根与最终熵界使用整数或有理数。
+
+\hd{2\quad 反转到达以前的严格正序区}
+在各自初始自旋方向上测量，令 $q_p$ 为第 $d$ 格偏离这一方向的概率。若两态的 $q_p$ 都不超过 $q$，在靠近初态的小球帽中有
+\[
+ G_d\ge\log2-h(q)-h\!\left(\tfrac14+\tfrac q2+\tfrac12\sqrt{3q(1-q)}\right).
+\]
+右端在 $q_*=0.00940513793\ldots$ 首次为零。这个极值在球帽约束下可达。A 的最小相干熵由沿原方向缩短 Bloch 向量达到，B 的最大值由将纯态朝赤道转动达到。
+
+在倾斜基中给最右缺陷的位置 $R$ 赋权 $\exp(\mu R)$。场只在端点作用，向右推进一格的算符范数至多 $1/2$，从初始真空出发得到 $q_p\le\exp(-2\mu d+2\theta\sinh\mu)$。优化 $\mu$，对每个 $d\ge1$ 都有
+\[
+ \boxed{\ \tau_d\ \ge\ d-1.830\,d^{1/3}.\ }
+\]
+例如第 100 格在 $\theta\le91.5$ 保持正序。这个下界约束可以开始找反转的时间，实际首达的量级仍待确定。
+
+\newpage
+\hd{3\quad 怎样把判号推广到每个远格点}
+对原倾角在同一格、同一时刻定义
+\[
+ m_j=\det\rho_{A,j}+|(\rho_{B,j})_{01}|^2-\tfrac14 .
+\]
+若 $m_j>0$，则 $G_j\le-2m_j$。第一个量是两份 A 制备在该格的单态概率，第二个量等于两份 B 制备中两个单激发 Bell 结果概率差的一半。取连续 $n$ 格的区间，记 $\bar m$ 为均值，$E=\sum_{j}(m_{j+1}-m_j)^2$ 仅在区间内部相邻点上求和。离散求和及 Cauchy–Schwarz 不等式给出
+\[
+   \min_j m_j\ge\bar m-\sqrt{C_n E}\ge
+   L:=\bar m-\tfrac1{40}-10C_n E,\qquad C_n=\frac{(n-1)(2n-1)}{6n}.
+\]
+系数 $C_n$ 在端点达到最优。$L$ 可以写成至多四份独立制备上可观测量的线性组合。它同时检验两件事：平均反转信号足够强，且相邻格之间的起伏足够小，因而没有格点从平均值中漏掉。
+
+令 $\theta_k=50\cdot4^k$，在该时刻只观察 $\sqrt{\theta_k}\le d+1/2\le2\sqrt{\theta_k}$。这些格点区间首尾相接。\textbf{只要能在每个充分大的 $k$ 证明一个数 $L_k>0$，便证明原倾角的每个充分远格点至少反转一次。} 它不要求先猜出整条自相似曲线。
+\begin{center}
+\begin{tabular}{@{}crl@{}}\toprule
+$\theta$ & 格点区间 & $L$ 的检查结果\\\midrule
+$265/16$ & 4 至 7 & 真实半无限链，$L>0.0047973$\\
+50 & 7 至 13 & 九套数值参数，最小值 $>0.01549$\\
+200 & 14 至 27 & 九套数值参数，最小值 $>0.04083$\\
+800 & 28 至 56 & 九套数值参数，最小值 $>0.06014$\\\bottomrule
+\end{tabular}
+\end{center}
+第一行可延拓至该时刻左右各 $1/1024$，整窗均有 $L>0.00273$。另对第 15 至 18 格，直接用两副本单格量，在 $|\theta-68|\le1/200$ 的每一时刻四格均有 $m_j>0.0018$。后三行依据有限链、有限时间步与键维的旧轨迹重新计算，尚无这三个整段的半无限链误差证书。特别要控制 $C_nE$ 随区间长度如何变化，单靠守恒总能量还推不出它始终足够小。
+
+\hd{4\quad 固定格点晚时还能怎样翻转}
+给定仪器所能分辨的幅度 $a>0$，只有当 $G_d$ 从至少 $+a$ 达到至多 $-a$（或反向）才数一次。对任意长度 $T$ 的时间窗 $I$，计数 $N_{d,a}(I)$ 满足
+\[
+ N_{d,a}(I)\le C(1+T)[1+\log(1/a)],\qquad 0<a\le1/4 .
+\]
+常数与起始时间、格点和两种制备无关。证明先对行列式与对角行列式做局域 Taylor 逼近；再用 Rolle 定理逐次消去二元熵导数中的四个对数，将交叉数控制为多项式阶数的常数倍。这个上界在局域态任意接近纯态时仍有效。固定格点仍可能以越来越长的间隔再交叉；该估计没有判定它的最终符号。
+
+\newpage
+\hd{5\quad 一个能解析求解的邻近问题}
+保留同一条相互作用链和均匀初态，只调两种倾角。对给定 $0<p<1/2$ 保持 B 在 $p$，令 A 为 $q=1-p-\eta$，$\eta>0$ 足够小，使初始熵差 $\delta=h(q)-h(p)>0$。例如取 $p=1/4$，便是保留了原稿中 B 的制备。固定一个充分小的 $\epsilon>0$，只在每格早期区间 $0<\theta\le\epsilon d$ 寻找反转，所得最远格点满足
+\[
+ \boxed{\quad R_\epsilon(\delta)=
+ \frac{\log(1/\delta)-\tfrac12\log\log(1/\delta)}
+ {\operatorname{arcosh}(1/\epsilon)-\sqrt{1-\epsilon^2}}+O_{p,\epsilon}(1)
+ \quad (\delta\downarrow0).\quad}
+\]
+因此，对任意大的目标距离，都能取一对\textbf{严格有初始排序、全链均匀、在随后演化中固定}的倾角，使反转到达那个距离。在 $d_0\le d\le c\log(1/\delta)$ 的内部，每格在上述早期区间至少有 $c'd$ 次真正的变号。若改为固定 A 在 $1/2$，令 B 为 $1/2-\eta$，同一半径公式用 $\eta$ 取代 $\delta$ 成立；此时 $\delta\sim2\eta^2$，以 $\log(1/\delta)$ 表示的首项系数减半。两种情形均保持严格初始排序。
+
+\textbf{为什么会出现对数距离。} 在倾斜基中，局域横向相干满足一个精确的受驱动离散薛定谔方程。相互作用余项是相邻缺陷电流，其大小受到相邻两格缺陷振幅乘积的控制。令 $B_d(\theta)=\theta J_d(\theta)/(d+1)$、$\phi=(d-1)\pi/2-\theta$，小斜率区间内的首项为
+\[
+ C_{p,d}(\theta)-h(p)
+ =B_d(\theta)\{2p(1-p)h'(p)\cos\phi+O_p(\theta/d+\mathrm e^{-cd})\}.
+\]
+最后一个有利相位峰离 $\epsilon d$ 至多 $2\pi$。由大阶贝塞尔函数的 Debye 展开，$B_d(\epsilon d)$ 正比于 $d^{-1/2}\exp[-I(\epsilon)d]$ 的首阶，其中 $I(\epsilon)$ 为框中分母\,[1]。取对数比较这个振幅与初始熵差，就得到主项及双对数修正。靠近相同倾角时，对倾角再求一次导数即可控制两份几乎相同的余项之差。一个直接的整数校验为 $p_A=0.5,\ p_B=0.4999$：初始差约 $+2.0000\times10^{-8}$ nat，第 6 格在 $\theta=2$ 的差介于 $-5.028\times10^{-8}$ 与 $-4.198\times10^{-8}$ nat。
+
+\textbf{与原问题的关系。} 原倾角 $(1/2,1/4)$ 的初始差固定。在上述小斜率区间，足够远格点的振荡可以多次穿过 $G_*$，仍然保持 $G_d>0$。近互补族揭示了怎样让同一传播尾引起真正的排序互换。要判定原倾角在任意远处的排序，仍须控制更晚时刻的信号，第 3 节给出了能直接完成这一判定的量。固定格点的永久排序也仍待证明。
+
+\smallskip\noindent{\small [1] NIST DLMF，\href{https://dlmf.nist.gov/10.19.E3}{§10.19(ii), Eq. (10.19.3)}。各条证明、区间程序与原始复算输入见随附材料。}
+\end{document}

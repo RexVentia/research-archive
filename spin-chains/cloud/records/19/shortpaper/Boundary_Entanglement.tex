@@ -1,0 +1,116 @@
+% !TeX program = XeLaTeX
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,xcolor,hyperref}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .7pt
+\XeTeXgenerateactualtext=1
+\linespread{1.12}
+\setlength{\parskip}{4.5pt}\setlength{\parindent}{2em}\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\definecolor{ink}{HTML}{204954}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={半无限铁磁 XXX 链边界淬火后的即时纠缠}}
+\newcommand{\hd}[1]{\par\bigskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\dd}{\mathrm d}\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\N}{\mathbb N_0}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 半无限铁磁 XXX 链边界淬火后的即时纠缠}\\[6pt]
+{\small Instantaneous entanglement after a boundary quench in a half-infinite XXX ferromagnet}
+\end{center}
+\noindent\textbf{摘要}\quad 在均匀倾斜的自旋积态上突然开启端点纵场。我们证明，对任意非零场强及每一个非零实时间，半无限各向同性铁磁链的纯态跨任意非平凡空间二分均有纠缠。证明把乘积分解化为组态振幅的二阶行列式，再求出其双粒子碰撞尾。在一个固定格点与一个远格点之间，该尾部按距离的阶乘衰减。对原场强，端点传播核中的相邻阶贝塞尔函数排除了所有例外时刻；对一般场强，传播核在零点处的首个非零导数承担同一作用。固定非零时间、距离 $x\to\infty$ 时，真实单格纠缠熵满足 $\log S(\rho_x)=-2x\log x+O(x)$。
+
+\hd{1\quad 问题与结论}
+有限程相互作用的传播界限制远处相关的大小\,[1]。在有限反铁磁链上，边界键淬火可以产生弹道扩张的纠缠区域\,[2]。这里问一个更细的问题：对铁磁积态只改变端点哈密顿量，某个远端格点能否在某一正时间精确恢复为纯态？单格行列式是双副本上单态投影的期望。对半有界生成元，正算符的期望一旦非恒为零，一般定理给出几乎处处为正\,[3]。排除孤立零点需要模型本身的信息。
+
+格点为 $j\in\N$，以交换能为单位，记无量纲时间为 $t$，$n=\ket1\langle1\rvert$。在 $t=0$ 开启实纵场 $b$，令
+\begin{equation}
+ K(b)=b n_0+\sum_{j\ge0}h_j,\qquad h_j=(I-\mathrm{SWAP}_{j,j+1})/2,
+ \qquad \Omega_p=\bigotimes_{j\ge0}\big(\sqrt{1-p}\ket0+\sqrt p\ket1\big).
+\end{equation}
+半无限演化取开链逐格极限。全文的熵用自然对数。
+
+\noindent\textbf{定理 1.}\quad 给定 $0<p<1$ 与 $b\in\mathbb R\setminus\{0\}$。对每个有限实数 $t\ne0$ 以及 $\N$ 的每个非平凡二分，演化向量均不能跨该二分分解为乘积。因此每个格点的约化密度矩阵均严格正定。若 $b=0$，或 $p$ 为 0、1，初态只获得整体相位。
+
+\hd{2\quad 从无限乘积态到双粒子振幅}
+在 $\mathcal X=\{0,1\}^{\N}$ 上取伯努利乘积测度 $\mu_p$。守荷使前 $N$ 格的振幅写成 $\sqrt{\mu_{p,N}(\eta)}f_N(t,\eta)$，其中 $f_N=\exp(-\ii tK_N)\mathbf1$ 与 $p$ 无关。把它视为 $L^2(\mu_p)$ 中的柱函数。记 $D_N=\|f_N-f_{N-1}\|_{L^2(\mu_{1/2})}$。因为新增键 $h_{N-2}$ 湮灭前 $N-2$ 格演化后外接的相同两自旋，Duhamel 公式给 $D_N(t)\le\int_0^{|t|}D_{N-1}(s)\,\dd s$，且 $D_1(t)\le |bt|$。乘上 $2^{N/2}$ 就得到上确界估计。故 $f_N$ 一致收敛于连续函数 $f_t$，并同时代表所有 $p$ 的物理振幅。
+若状态跨二分为乘积，拼接两份左右组态所成的 $2\times2$ 振幅行列式几乎处处为零。连续性与 $\mu_p$ 满支撑将此等式延拓至每个组态，包括概率为零的全空背景。用集合标识仅在该集合取 1 的组态，置 $g_j=f_t(\{j\})$。由于 $f_t(\varnothing)=1$，若 $d,x$ 位于二分的两侧，则乘积分解要求
+\begin{equation}
+ H_{d,x}(t):= f_t(\{d,x\})-g_d(t)g_x(t)=0 .
+\end{equation}
+每个非平凡切分至少有一侧无界，故只须固定另一侧的一格 $d$，证明对所有充分大的 $x$ 有 $H_{d,x}\ne0$。固定粒子数时生成元的绝对行和有界；有限链 Taylor 系数逐阶稳定，因此可直接在半线的一、二粒子图上求这些振幅。
+
+\hd{3\quad 碰撞源与远端尾}
+令 $K_1,K_2$ 为一、二粒子生成元，$U(t)=\exp(-\ii tK_1)$，$\beta_a=(a,a+1)$。独立两粒子的外积生成元 $K_F$ 在邻接组态多保留两条各 $1/2$ 的对角逃逸率，故 $K_2=K_F-\sum_a\ket{\beta_a}\langle\beta_a\rvert$。将 $g_dg_x$ 代入真实两粒子方程，相邻格给出
+\begin{equation}
+ \ii\dot H=K_2 H+\tfrac12\sum_a\ket{\beta_a}(g_a-g_{a+1})^2,\qquad H(0)=0 .
+\end{equation}
+平方保留复相位。写 $B_a=(g_a-g_{a+1})^2/2-H_{a,a+1}$。外积传播子的矩阵元为二阶行列式，从而对 $u=t-s$、$t>0$，
+\begin{equation}
+ H_{d,x}(t)=-\ii\int_0^t\sum_{a\ge0}
+ [U_{d,a}(u)U_{x,a+1}(u)-U_{d,a+1}(u)U_{x,a}(u)]B_a(s)\,\dd s .
+\end{equation}
+由 $K_1\mathbf1=b\delta_0$，$g_a-1$ 至少是 $s^{a+1}$ 阶。从 $\beta_j$ 到 $\beta_a$ 至少需要 $2|j-a|$ 跳，式 (3) 遂给 $H_{a,a+1}=O_a(s^{2a+3})$。有界行和控制 Taylor 导数，故在 $0\le s\le T$ 上
+\[
+ B_0=-b^2s^2/2+O_T(s^3),\qquad
+ |B_a(s)|\le C_T(Cs)^{2a+2}/(2a+2)! .
+\]
+
+先取原场强 $b=1$。端点相当于镜像条件 $\psi_{-1}=-\psi_0$。整线核的贝塞尔展开\,[4] 给出
+\begin{equation}
+ U_{x,j}(u)=\ee^{-\ii u}[\ii^{x-j}J_{x-j}(u)-\ii^{x+j+1}J_{x+j+1}(u)] .
+\end{equation}
+写 $D_x=t^{x+2}/[2^{x-1}(x+2)!]$。在有界时间上 $J_n(u)=(u/2)^n(1+O_T(1/n))/n!$。对 $1\le a<x$，式 (4) 的第 $a$ 项除以 $D_x$，用 Beta 积分取绝对值，至多为 $C_T[2C^2T/(x+3)]^a$。对 $a\ge x$ 用 $|U_{ij}|\le1$，尾和至多为 $C_T\sum_{a\ge x}(CT)^{2a+2}T/(2a+3)!$，对每个固定 $L$ 均为 $o(D_x x^{-L})$。在 $a=0$ 处含 $U_{x,0}$ 的项也为 $O_T(D_x/x)$。剩余主项的积分权重正比于 $s^2(t-s)^{x-1}$，其均值为 $3t/(x+3)$。用 $s=0$ 的值代替平滑因子，便得
+\begin{equation}
+ H_{d,x}(t)=\ii^x\ee^{-\ii t}D_x[U_{d,0}(t)+O_{d,t}(x^{-1})].
+\end{equation}
+此处 $U_{d,0}(t)=\ee^{-\ii t}\ii^d[J_d(t)-\ii J_{d+1}(t)]$。若它在非零实点消失，递推式给出 $J_d=J_d'=0$，与贝塞尔方程初值唯一性矛盾\,[4]。式 (2) 因而在所有充分远的 $x$ 失效，证明 $b=1$ 的定理。实哈密顿量的复共轭对称性涵盖负时间。一般 $b$ 的零点由附录处理。
+
+\hd{4\quad 远处的纠缠有多小}
+\noindent\textbf{推论 2.}\quad 对固定 $b\ne0$、$0<p<1$、$t\ne0$，有
+\begin{equation}
+ \log\det\rho_{p,x}(t)=-2x\log x+O_{b,p,t}(x),\qquad
+ \log S(\rho_{p,x}(t))=-2x\log x+O_{b,p,t}(x).
+\end{equation}
+上界可直接在物理态中看出。只演化前 $x$ 格时，格点 $x$ 保持原始纯态；逐键估计给真实向量与该截断向量的范数差至多 $|b|\sum_{k>x}|t|^k/k!$。格点 $x$ 落在初态正交方向的概率至多为此界的平方，亦上界其局域行列式。
+
+下界须保留原始满密度态。固定 $d=0$，把前 $M=2x$ 格中除 $d,x$ 外的自旋在电荷基测量，并保留全零结果。按第 2 节，一旦前 $M$ 位固定，振幅相对全零尾背景的一致误差至多 $2\epsilon_M=2|b|\sum_{k>M}(\sqrt2|t|)^k/k!$。两格未归一化条件态因而等于
+\[
+ (1-p)^{M-2}\,[vv^*+O_{p,b,t}(\epsilon_M)] ,
+ \qquad |\det(v_{ij})|=p(1-p)|H_{0,x}(t)| ,
+\]
+其中余项按迹范数计，$v_{00}=1-p$。两比特纯态的未归一化负性等于系数行列式的模。负性在有限维 Lipschitz，故此单一结果对平均负性的贡献至少为
+$(1-p)^{M-2}[p(1-p)|H_{0,x}|-O(\epsilon_M)]$。由式 (6) 或附录式 (8)，$\epsilon_{2x}=o(|H_{0,x}|)$，下界为 $\exp[-x\log x-O(x)]$。另一方面每个结果的负性至多为该结果单格行列式的平方根，由负性凸性及 $\sqrt{\det\rho}$ 的凹性，平均负性至多为 $\sqrt{\det\rho_{p,x}}$。两界夹逼即得行列式的结论。小特征值渐近等于行列式，二元熵 $h(z)\sim z\log(1/z)$，故同一对数首阶也适用于熵。
+
+\noindent\textbf{操作含义。}\quad 对任意指定的两格 $d,e$，取足够远的 $y$ 使 $H_{d,y}H_{e,y}\ne0$。在全零外背景下，三格纯振幅沿 $y$ 有两个矩阵切片 $A,B$。若 $\det(A+zB)$ 恒为零，两切片秩均至多一，且共享左因子或右因子（展开一次项即得），将强迫上述某个 $H$ 为零。因此在 $y$ 选一个投影就能产生两格纠缠，再由柱函数一致逼近把外部全零背景换成有限次测量的正概率结果。这个结论指可局域化纠缠\,[5]。式 (7) 则描述未经后选的单格熵；它说明每个非零时刻的严格纠缠可以与极小的远场响应同时存在。
+
+\hd{附录\quad 端点传播振幅有零点时}
+令 $F(u)=U_{d,0}(u)$。从 0 到 $d$ 的唯一最短路径给出非零 Taylor 系数，故整函数 $F$ 不恒为零。在固定 $t>0$ 处令 $m=\operatorname{ord}_{t} F$，取 $m=0$ 表示 $F(t)\ne0$。我们证明
+\begin{equation}
+ H_{d,x}(t)=\ii^x\ee^{-\ii t}b^2(-1)^m F^{(m)}(t)
+ \frac{t^{x+m+2}}{2^{x-1}(x+m+2)!}\,[1+O_{b,d,t}(x^{-1})].
+\end{equation}
+以 $b=1/2$ 为基准，镜像项为 $-\ii^{x+j+2}J_{x+j+2}$。一般端场只增加秩一势 $(b-1/2)\ket0\langle0\rvert$，Duhamel 给核的修正上界 $C_{b,T}u^{x+1}/[2^x(x+1)!]$。故 $j\le x$ 时仍有 $|U_{x,j}|\le C_{b,T}(u/2)^{x-j}/(x-j)!$；固定 $j$ 时，其首项为 $\ee^{-\ii u}\ii^{x-j}(u/2)^{x-j}/(x-j)!$，相对余项 $O_{j,b,T}(1/x)$。
+
+由最短路径及邻接源的消失阶，
+\[
+ B_a(s)=-\frac{b^2(-1)^a s^{2a+2}}{2^{2a+1}(a+1)!^2}+O_a(s^{2a+3}).
+\]
+由 $\ii\partial_uU=UK_1$ 递推，$U_{d,a}=(-2\ii)^a F^{(a)}+\sum_{k<a}c_{ak}F^{(k)}$。当 $a\le m$ 时，$U_{d,a}(t-s)$ 的首项为 $(-2\ii)^a(-1)^{m-a}F^{(m)}(t)s^{m-a}/(m-a)!$。在式 (4) 中，$a>m$ 的总贡献由第 3 节的几何级数界控制在 $O(D_x x^{-m-1})$。在余下的有限项中，每多一个 $s$，Beta 积分给出额外的 $O(1/x)$。因此只需在第一乘积保留 $a\le m$，第二乘积保留 $a<m$。除去式 (8) 的公共因子（包括导数，但暂不计 $(-1)^m$），两部分的系数之和为
+\[
+ \frac12\sum_{a=0}^m\frac{(-1)^{m-a}(a+m+2)!}{(a+1)!^2(m-a)!}
+ +\frac12\sum_{a=0}^{m-1}\frac{(-1)^{m-a}(a+m+1)!}{(a+1)!^2(m-a-1)!}=(-1)^m .
+\]
+等号来自 $\sum_{k=0}^n(-1)^k\binom nk\binom{n+k}k=(-1)^n$，可在 $(1+z)^n[1-(1+z)]^n$ 中取 $z^n$ 的系数核对。首项因此严格非零，定理 1 得证。在 $b=1/2$ 时 $F(t)=\ee^{-\ii t}\ii^d\,2(d+1)J_{d+1}(t)/t$ 确有非零实根，说明此处需保留高阶碰撞项。
+
+\hd{参考文献}
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+[1] S. Bravyi, M. B. Hastings, F. Verstraete, Lieb–Robinson bounds and the generation of correlations and topological quantum order, \href{https://doi.org/10.1103/PhysRevLett.97.050401}{Phys. Rev. Lett. \textbf{97}, 050401 (2006)}.\par
+[2] B. Alkurtass et al., Ballistic entanglement cloud after a boundary quench, \href{https://doi.org/10.1103/PhysRevResearch.7.013268}{Phys. Rev. Research \textbf{7}, 013268 (2025)}.\par
+[3] G. C. Hegerfeldt, Instantaneous spreading and Einstein causality in quantum theory, \href{https://arxiv.org/abs/quant-ph/9809030}{Ann. Phys. (Leipzig) \textbf{7}, 716–725 (1998)}.\par
+[4] NIST Digital Library of Mathematical Functions, §§\href{https://dlmf.nist.gov/10.6}{10.6}, \href{https://dlmf.nist.gov/10.12}{10.12}, \href{https://dlmf.nist.gov/10.21}{10.21}.\par
+[5] F. Verstraete, M. Popp, J. I. Cirac, Entanglement versus correlations in spin systems, \href{https://doi.org/10.1103/PhysRevLett.92.027901}{Phys. Rev. Lett. \textbf{92}, 027901 (2004)}.
+\endgroup
+\end{document}

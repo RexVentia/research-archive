@@ -1,0 +1,91 @@
+% !TeX program = XeLaTeX
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,xcolor,hyperref,booktabs,graphicx}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC}]
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh" \XeTeXlinebreakskip=0pt plus .6pt \XeTeXgenerateactualtext=1
+\linespread{1.14}\setlength{\parskip}{5pt}\setlength{\parindent}{2em}
+\definecolor{ink}{HTML}{1A5056}\hypersetup{colorlinks=true,allcolors=ink,pdftitle={边界淬火后首次反转的空间密度与连续时间证书}}
+\newcommand{\hd}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\kl}{\operatorname{KL}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 边界淬火后首次反转的空间密度}\\[4pt]
+{\large 半无限铁磁 XXX 链的解析约束与连续时间证书}\\[6pt]
+{\small 研究记录\qquad 2026 年 11 月 26 日}
+\end{center}
+在半线 $d=0,1,\ldots$ 上取 $K=n_0+\frac12\sum_{j\ge0}(1-\mathrm{SWAP}_{j,j+1})$，在 $\theta=Jt_{\mathrm{phys}}$ 演化。两种初态都是均匀纯乘积，每格为 $a_p=\sqrt{1-p}|0\rangle+\sqrt p|1\rangle$，取 $p_A=1/2$、$p_B=1/4$。记 $G_d$ 为两种单格态的电荷去相干熵增之差，顺序取 A 减 B，全部对数均为自然对数。起初 $G_d=G_*=\log2-h(1/4)=0.130812\ldots$ nat。令 $\tau_d=\inf\{\theta\ge0:G_d(\theta)<0\}$，若从未反转则取无穷。
+\hd{1\quad 首次反转受一个全距离定理约束}
+对每个预先固定的有限 $C>0$，
+\[
+ \boxed{\displaystyle\lim_{D\to\infty}
+ \frac{\#\{D\le d\le2D:\ \tau_d\le C d\}}{D}=0.}
+\]
+在距离 $D$ 到 $2D$ 之间，允许每格在各自的 $Cd$ 时间内自行寻找反转。随着区间远移，成功的比例仍趋于零。例如 $C=100$ 也成立。若所有远格点最终均会反转，则在自然密度意义下，其首达时间必须比任意固定倍数的距离增长得更快。结论也容许无限多个稀疏的格点较早反转。
+
+更强地，对任意固定 $C,\zeta>0$，将计数事件替换为“在 $0\le\theta\le Cd$ 存在 $|G_d(\theta)-G_*|\ge\zeta$”，所得比例仍趋于零。接近最大传播速度时还可量化例外数目。对任意 $W\ge0$，
+\[
+ \#\bigl\{D\le d\le2D:\exists\,0\le\theta\le d+W, |G_d(\theta)-G_*|\ge\zeta\bigr\}
+ \ \le C_\zeta(D^{1/3}+W).
+\]
+特别地，直到 $d+A d^{1/3}$，每个倍增区间中只有 $O_A(D^{1/3})$ 格可能反转。这个幂描述例外格数；真实反转带的空间宽度仍待确定。
+
+\hd{为何要允许每格自行选时间}
+每张快照都只出现一个负号，仍可能由同一个脉冲逐格经过而使每格最终都出现负号。直接累计同一时刻的反转格数，无法排除这样的运动。证明转而追踪一个能携带有限量缺陷的远处扰动，检验它在整段时间内能否多次保持局域集中。空间平移、动力学复现和自旋波色散共同排除了它以弹道时间遍历正比例格点的可能。
+\newpage
+\hd{2\quad 从远处的缺陷流到齐次链的色散}
+对一个固定的制备记 $q_j=1-\langle a_p|\rho_j|a_p\rangle$。只要两种 $q_j$ 都不超过 $1/128$，就有 $G_j>0.013$ nat。交换能量为正给出已有先验
+\[
+ \sum_j j^2q_j(\theta)\le\sqrt{2p}\,\theta+\tfrac52p\theta^2 .
+\]
+因此，$\theta\le C D$ 时，距离超过 $D/2$ 的全部缺陷概率之和有与 $D$ 无关的上界。以下四步把这一同刻约束升级为首达约束。
+
+\textbf{从任意远处格点观察。} 在远处倍增区间平移空间原点，并对长度趋于无穷的时间窗平均。对局部可区别于真空的状态，每一时刻能贡献的中心数一致有界。若相当比例的时间在远处某格出现固定幅度的缺陷，就可以得到一个非零时空占据测度。有限程相互作用保证在固定时差内，端场对远处的局部影响一致趋零。极限测度于是同时对空间平移与齐次全线演化不变。
+
+\textbf{在扰动自身的坐标中观察。} 每个非真空极限态的总缺陷数 $N=\sum_j q_j$ 有限。将其最左侧的最大缺陷位置移至原点。以 $q_0$ 加权再作这一平移，即得有限的非零测度。齐次链的连续性方程 $\dot q_0=I_{-1}-I_0$ 和 $|I_j|\le(q_j+q_{j+1})/2$ 保证加权后的测度在重新选中心后仍随时间不变。
+
+\textbf{复现要求整个局域扰动能够回来。} Poincaré 复现将迫使某个非真空态在时间 $n_k\to\infty$、重新选择原点后，回到自身的每个局部邻域。齐次动力学保总缺陷数，且极限态保有同样的 $N$。这保证区间外的总缺陷尾和可以同时取小，故所得正规密度矩阵实际上在迹范数下返回自身。
+
+\textbf{联合能量与动量谱排除复现。} 齐次链大小 $r$ 的磁振子簇有色散 $(1-\cos P)/r$。Babbitt–Thomas 的完整谱展开包括全部有限粒子扇区及束缚簇。任意整体平移只在相位中加入 $mP$。在每个动量区间，能量的二阶或三阶导数至少有一个远离零，故正粒子部分的矩阵元随时间消失，对整数平移 $m$ 一致。这与上述迹范数复现冲突。最后，$|\dot q_j|\le2$ 使一次达到固定幅度的事件至少持续一个确定的短时间，同刻远处能有的事件数又有界，因而得到第一页的首达计数。[1]
+
+在临界速度附近，可直接使用更精确的不等式 $|I_j|\le\sqrt{q_j q_{j+1}}$。与算术平均的差等于 $(\sqrt{q_{j+1}}-\sqrt{q_j})^2/2$。将其乘以速度为 1、宽度为 $L$ 的平滑截断并对时间积分，所得空间梯度预算为 $O(L+D/L^2)$。选 $L$ 为 $W+D^{1/3}$ 的常数量级，给出第一页的定量式。
+\newpage
+\hd{3\quad 有限时间内，反转形成连续的移动区间}
+对单格约化态定义 $m_d=\det\rho_{A,d}+|(\rho_{B,d})_{01}|^2-1/4$。只要 $m_d>0$，就有 $G_d\le-2m_d$。用有限链截断、实际张量门的重构残差，以及四至十节点插值的严格余项界，得到下表。每一行覆盖所列时间窗中的\textbf{每个实时间}和当时满足 $\sqrt\theta\le d+1/2\le2\sqrt\theta$ 的\textbf{每个整数格点}。
+\begin{center}\begin{tabular}{@{}lcc@{}}\toprule
+时间 $\theta$ & $m_d$ 的保证下界 & $G_d$ 的保证上界（nat）\\\midrule
+$[15.4375,51.5]$ & 0.0002513 & $-0.0005026$\\
+$[20,51.5]$   & 0.0057578 & $-0.0115156$\\
+$[40,51.5]$   & 0.0152216 & $-0.0304432$\\
+$50$，第 7 至 13 格 & 0.0329237 & $-0.0658474$\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\includegraphics[width=.95\linewidth]{moving-band.pdf}\end{center}
+{\small\noindent 图 1. 每条横带对应一个整数格点。颜色给出 $-G_d$ 的认证下界。白色区域位于本图选取的时空带之外。每个时间单元内的误差包含插值余项，色阶只表示证书强度。}
+\par
+\input{distance-result}
+原稿的整段判据 $L$ 也得到独立认证：$L(50)\ge0.0062163$；在 $|\theta-50|\le1/256$ 的整个时间窗仍有 $L\ge0.0019722$。这里 $L=\bar m-1/40-10C_n\sum_{j}(m_{j+1}-m_j)^2$，$C_n=(n-1)(2n-1)/(6n)$，$n$ 为区间格数。
+
+三个严格符合几何倍增规则的时刻也可逐格核验。取 $\theta=3,12,48$，上式选出的空间区间依次恰好为第 2 格、第 3 至 6 格、第 7 至 13 格，三段在各自时刻全部反转。用 $\theta=12.5$ 作起点，把第 $d$ 格与上一尺度的 $\lfloor d/2\rfloor$ 格比较（超界时取最近端点），到 $\theta=50$ 所有子格的 $m$ 增量至少为 0.0073906。此后继续加倍时，若每一级的最大向下损失之和小于 0.0329237，就能逐级推出全部远格反转。在九组旧数值轨迹上，$50\to200$ 和 $200\to800$ 的逐格比较全部上升。这两个转移目前只经过数值检验；无穷级数估计仍待证明。现有计算采用标准 IEEE 754 双精度舍入模型，最后的判号用向外舍入的有理界完成。
+\newpage
+\hd{4\quad 固定格点的晚时约束}
+固定 $d$ 与 $0<p<1$，记 $D_{p,d}(\theta)=\det\rho_{p,d}(\theta)$。借用半有界哈密顿量的复时间方法 [2]，可以把一个实时间问题转成虚时间的两粒子碰撞问题。对两份独立系统在同一格测单态，其概率恰好为 $D_{p,d}$。复时间半平面中的 Poisson 不等式以及半线交换过程的热核给出，对 $T\ge2$，
+\[
+ \int_{\mathbb R}\frac{T}{\pi(\theta^2+T^2)}
+       \log\frac1{D_{p,d}(\theta)}\,\mathrm d\theta
+       \le C_{p,d}\sqrt{T\log(2+T)} .
+\]
+因此，对任意 $\alpha>1/2$，在晚窗 $[T,2T]$ 中，满足 $D_{p,d}\le e^{-T^\alpha}$ 的时间比例趋于零。同一有限组格点、原来的两个倾角可同时成立。这里控制的是本征值接近纯态的程度。一个充分混合的态仍可电荷对角，所以这个估计留下了两种态的相干熵差 $G_d$ 的最终符号问题。
+\input{late-result}
+\hd{5\quad 远距离判号仍需控制的量}
+若在宽为 $N\asymp\sqrt\theta$ 的远区中，平均见证量 $\overline m$ 能以固定的正裕量维持，则 A 制备的两格平均互信息必须在相距 $c\sqrt N$ 时仍有正下界，其中 $c$ 要取得足够小。证明利用路径上相隔 $s$ 格的单态概率可由中间键的交换能量乘 $s$ 控制；在整个区间求平均后，误差为 $O(s^2/N)$ [3]。这为候选机制提供了可测的检验：要靠这项混合度见证持续认证宽反转带，远处的自旋关联必须至少延伸到 $\theta^{1/4}$ 的尺度。
+\par
+决定全部远格点的问题仍需逐尺度的\textbf{反转下界}。第一页控制的是过早反转格数，第三页控制的是已达到的有限尺度，两者之间仍有从 $\theta=O(d)$ 到候选 $\theta=O(d^2)$ 的空白。
+\hd{短时的纠缠首先落在哪一对自旋上}
+对每个固定 $x\ge1$，记 $\mathcal C_{0x}$ 为直接对其余格点取偏迹后，边界格与第 $x$ 格之间的双比特 concurrence。两粒子碰撞首项还给出
+$\mathcal C_{0x}^2/(4\det\rho_{p,x})\to1$（$\theta\to0$）。因此，第 $x$ 格与整条链初生的纠缠，在领先阶上可由它与边界格之间的双体纠缠完全解释。这个极限先固定距离，适用于 $0<p<1$，且无需测量环境。
+\hd{参考文献}
+{\small\noindent [1] D. Babbitt and L. E. Thomas, Commun. Math. Phys. \textbf{54}, 255–278 (1977), Cor. 3.2.1. \href{https://doi.org/10.1007/BF01614088}{doi:10.1007/BF01614088}.\\{}
+[2] P. Facchi and D. Lonigro, J. Phys. A \textbf{57}, 015302 (2024). \href{https://doi.org/10.1088/1751-8121/ad0f48}{doi:10.1088/1751-8121/ad0f48}.\\{}
+[3] J. P. Chen, Electron. Commun. Probab. \textbf{22}, no. 47 (2017). \href{https://doi.org/10.1214/17-ECP82}{doi:10.1214/17-ECP82}.}
+\end{document}

@@ -1,0 +1,2 @@
+first undecided [27.0, 27.5] -0.00463237076636519
+d 20 strict through 27.0 lower 0.00275042

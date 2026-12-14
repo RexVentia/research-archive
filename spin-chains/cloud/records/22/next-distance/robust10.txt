@@ -1,0 +1,8 @@
+1/2 width 1/1000 lambda 3/100000 lower>= 0.72490039
+1/2 width 1/100 lambda 3/1000 lower>= 0.50299763
+1/2 width 1/20 lambda 3/100 lower>= 0.33724916
+1/2 width 1/10 lambda 3/10 lower>= 0.26304107
+1/4 width 1/1000 lambda 3/100000 lower>= 0.29112005
+1/4 width 1/100 lambda 3/1000 lower>= 0.14148906
+1/4 width 1/20 lambda 1/10 lower>= 0.07040942
+1/4 width 1/10 lambda 1 lower>= 0.05069518
