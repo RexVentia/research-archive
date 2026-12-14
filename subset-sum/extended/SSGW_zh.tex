@@ -1,0 +1,333 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,graphicx,booktabs,tabularx,array,xcolor}
+\usepackage[inner=24mm,outer=24mm,top=22mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,enumitem,titlesec,caption}
+\captionsetup[figure]{labelsep=quad}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=teal]{hyperref}
+% A single Unicode text run preserves the reading order of the few displayed formulas that are also used for copyout.
+% The second argument retains the same expression in mathematical TeX for the MathML edition.
+\newfontfamily\linearformfont{DejaVu Serif}
+\newfontfamily\setdiffglyph{DejaVu Sans}
+\newcommand{\mathlinear}[2]{\text{\linearformfont #1}}
+\setmainfont[ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=.15}]{Noto Serif CJK SC}
+\newfontfamily\referencefont[Ligatures=TeX]{Liberation Serif}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .8pt
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.75em}
+\setlength{\parskip}{2pt plus 1pt}
+\linespread{1.16}
+\definecolor{deep}{HTML}{143E46}
+\definecolor{rulecol}{HTML}{8AA4A3}
+\titleformat{\section}{\large\sffamily\bfseries\color{deep}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{deep}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .25ex}{.8ex}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .5ex}{.45ex}
+\setlist[itemize]{nosep,topsep=3pt,leftmargin=1.8em}
+\setlist[enumerate]{topsep=2pt,itemsep=1pt,leftmargin=2.1em}
+\fancyhf{}\fancyhead[L]{\footnotesize\sffamily 星形传递约简上的弱约束子集和}
+\fancyhead[R]{\footnotesize\sffamily 组合优化}\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\pagestyle{fancy}
+\newtheoremstyle{han}{7pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{deep}}{。}{.35em}{}
+\theoremstyle{han}\newtheorem{theorem}{定理}\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}\newtheorem{cor}[theorem]{推论}
+\renewcommand{\proofname}{证明}\renewcommand{\refname}{参考文献}\renewcommand{\figurename}{图}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep6\p@\@plus6\p@\relax\trivlist
+  \item[\hskip\labelsep\normalfont\bfseries #1。]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\Pclass}{\mathsf P}\newcommand{\NP}{\mathsf{NP}}\newcommand{\FPT}{\mathsf{FPT}}
+\newcommand{\Wone}{\mathsf{W[1]}}\newcommand{\eps}{\varepsilon}
+\newcommand{\term}[1]{\textbf{#1}\enspace}
+\hypersetup{pdftitle={星形传递约简上弱约束子集和的复杂性分界},pdfsubject={恰满判定、近似阈值与有序前驱},pdfauthor={}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\sffamily\bfseries\color{deep} 星形传递约简上弱约束子集和的复杂性分界\par}
+\vspace{.4em}{\large 恰满判定、近似阈值与有序前驱\par}
+\vspace{.55em}{\small 符号校定稿\quad 2026 年 11 月 26 日}
+\end{center}
+\smallskip
+\noindent\term{摘要}有向图上的弱约束子集和要求，只要一个非源点的直接前驱全部入选，该点也须入选。本文研究传递约简为定向星的图。至多两种重量时，最优解可在多项式时间求出。允许三种随实例变化的连续整数重量，判断能否恰好装满已是强 NP 完全问题。由此可知，除非 $\Pclass=\NP$，极小串并联有向图上的伪多项式精确算法无法推广到一般串并联有向图。
+
+对每个固定整数 $r\ge2$，若每个输出在公共中心以外至多依赖 r 个输入，则确定性算法在所有输出均能单独装入时保证最优值的 $(3r-1)/(4r-2)$。若保留超容量输出及其规则，则保证为 $r/(2r-1)$。在唯一游戏猜想与 $\Pclass\ne\NP$ 下，这两种保证均为多项式时间算法所能取得的最佳常数。若按同一给定的直线或圆周次序，每个输出的输入前驱最多占 $q\ge2$ 个连续区间，两式中的参数可改用 q。单段情形有完全多项式时间近似方案。允许两段时，除非 $\Pclass=\NP$，已无多项式时间近似方案。
+
+\smallskip\noindent\textbf{关键词}\quad 弱约束子集和，传递约简，近似算法，超图顶点覆盖，区间击中
+
+\section{问题的来由与直接前驱}\label{sec:model}
+容量为 $C$，每个物品 v 的重量 $w(v)$ 为正整数。所有数值按二进制给出。记 $N^-(v)$ 为原图中直接指向 v 的顶点集合。集合 $S$ 须满足
+\[
+ w(S)\le C,\qquad N^-(v)\ne\varnothing,\ N^-(v)\subseteq S\ \Longrightarrow\ v\in S.
+\]
+目标是最大化 $w(S)$，记最大值为 $T=\OPT$。源点可自由选取。Gourvès、Monnot 与 Tlilane 研究了一般有向图上的这一问题（SSGW）\cite{gmt}。Gurski、Komander 与 Rehs 给出极小串并联有向图的伪多项式算法，并在第 5 节询问一般串并联有向图上的 SSGW\cite{gkr}。这里的串并联按其定义 4 判定，即原图与某一极小串并联有向图具有同一传递闭包。
+
+用 I 表示输入集合，用 z 表示中心顶点，用 O 表示输出集合。每个输入 $i\in I$ 有一条弧指向中心，每个输出 $y\in O$ 有一条弧来自中心。原图还可有从输入直达输出的弧。记 $S_y=\{i\in I:i\to y\}$，则输出 y 的直接前驱集为 $N^-(y)=\{z\}\cup S_y$。这些额外弧都能绕经中心，在传递约简中全部消失。反过来，具有这一定向星约简的图只能增加这种弧。把输入并联，再与中心串联，最后与并联的输出串联，便得到该星，可见这一图类包含在上述一般串并联图内。
+
+先固定已选输入 $X\subseteq I$。若选中心，必须选的输出恰为 $F(X)=\{y:S_y\subseteq X\}$，其余输出可以主动选来填容量。若不选中心，输出全自由，但 $I\ne\varnothing$ 时必须漏掉至少一个输入。例如，若 $S_y=\{u,v\}$，选中中心 z 和输入 u，暂时漏选输入 v，便可省下输出 y。若再选中 v，输出 y 的三个直接前驱 z、u、v 就全部入选，此时 y 必选。直接删去 $u\to y,v\to y$ 会改变这道题。
+
+近似比 ρ（rho）表示算法总能构造重量至少 $\rho T$ 的可行解。下表的“输出可装”仅要求所有输出各自不超过容量，当然包括文献中所有单件都能装入的标准模型。“可有超重输出”保留那些永远装不入的输出及其原规则。顶点总数记为 $\mathlinear{N = |I| + |O| + 1}{N=|I|+|O|+1}$，弧数记为 L。
+\begin{center}\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcc@{}}\toprule
+额外前驱的限制 & 输出可装 & 可有超重输出\\\midrule
+至多一个额外前驱，或所有输出各占一段 & 任意 $1-\eps$ & 任意 $1-\eps$\\
+至多两个额外前驱，或各占至多两段 & $5/6$ & $2/3$\\
+至多三个额外前驱，或各占至多三段 & $4/5$ & $3/5$\\
+前驱数上界 $r\ge2$，区间数用 q 代入 & $(3r-1)/(4r-2)$ & $r/(2r-1)$\\
+没有前驱数或段数限制 & $3/4$ & $1/2$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{恰满判定与原文问题}\label{sec:exact}
+\begin{theorem}\label{thm:exact}
+定向星约简的 SSGW 在至多两种重量时有精确多项式算法。允许三种连续重量 $\{B,B+1,B+2\}$ 时，恰满判定已强 $\NP$ 完全，即使每个输出恰有两个额外前驱、每个单件均可装入。这里 $B$ 可以随实例增长。
+\end{theorem}
+\begin{proof}
+先证困难方向。从简单无向图 $H$ 中是否有 $k$ 个两两不相邻的点出发，$1\le k\le n=|V(H)|$。每个顶点建一个输入，每条边 $uv$ 建一个输出 y，取 $S_y=\{u,v\}$。置
+\[
+ B=2k+3,\qquad w(i)=B,\quad w(z)=B+1,\quad w(y)=B+2,\qquad C=(k+1)B+1 .
+\]
+至多 $k$ 件总重小于 $C$，至少 $k+2$ 件又会超过 $C$。恰满解有 $k+1$ 件，扣去每件的 $B$ 后只余 $1$。故必须选中心，不能选任何输出，其余 $k$ 件必须是独立的输入。反过来每个 $k$ 点独立集与中心构成唯一的对应恰满解。容量为 $O(n^2)$，可行性可在多项式时间内检验，故为强 $\NP$ 完全。
+
+再证至多两种重量时的算法。只按数值将顶点分为 $A,B'$ 两类，约定中心属于 $A$。两类都允许有输入和输出。对每对候选件数 $(a,b)$，先判断是否有满足规则的集合恰选 a 个 A 类物品和 b 个 B′ 类物品，最后才按总重量检验预算。记 $\mathrm{cl}(D)$ 为包含 $D$ 的最小强制闭包，即反复加入所有直接前驱已齐的非源点，直至不再变化。
+
+\term{一类全选。}设该类为 $D$。任何候选集合都含有 $Q=\mathrm{cl}(D)$。从闭包 Q 出发，依全图的逆拓扑序逐个添加差集 $\mathlinear{V {\setdiffglyph ∖} Q}{V\setminus Q}$ 中的顶点。添加顶点 v 时，它的每个直接后继要么本就在 $Q$ 中，要么在该顺序中更早补入。即使选中 v 触发一条规则，该规则要求的后继也已在集合内。由归纳，每个前缀都满足规则，哪怕 v 是输入也一样。由于补入的点全属另一重量类，从闭包件数到该类总件数的每个整数都可达到。只有一种重量时同理。
+
+\term{两类各有漏选名额。}先漏选中心。若 I 为空，则所有输出自由。若 $B'$ 中有输入，或 $A$ 有至少两个漏选名额且含输入，就能再漏一个输入，其余叶子可任意补足配额。尚未覆盖的唯一情形是输入非空、全部输入属于 $A$，且 $A$ 只能漏一件。逐一枚举该件 $a_0\in A$，求 $Q=\mathrm{cl}(A\setminus\{a_0\})$。若 $a_0\in Q$ 就舍弃此次枚举。否则，$B'$ 类在此情形全是输出，向 $Q$ 加入其中任意可选输出都不会触发别的规则。因此可实现的 $B'$ 类件数恰为 $|Q\cap B'|$ 至 $|B'|$。各闭包可由所有配额共用，合计最多 $N+2$ 次闭包计算和 $O(N^2)$ 个件数对判定。
+
+\end{proof}
+因此，若 $\Pclass\ne\NP$，Gurski 等极小串并联图的伪多项式时间保证无法推广到其定义下的全部串并联有向图。例如 $k=3$ 时，三种重量为 $9,10,11$，容量为 $37$，唯一可能的重量组合是 $10+9+9+9$。能否装满，只取决于能否找出三个互不相邻的输入。下节转向星形约简类的近似优化。
+
+\section{把遗漏重输出变成顶点覆盖}\label{sec:algorithm}
+给定整数 $r\ge2$，用 ρ（rho）和 σ（sigma）分别表示两种模型的保证，下标 r 表示额外前驱数的上界。具体定义为
+\begin{equation}\label{eq:ratios}
+ \mathlinear{ρᵣ = (3r − 1)/(4r − 2)}{\rho_r=\frac{3r-1}{4r-2}},\qquad \mathlinear{σᵣ = r/(2r − 1)}{\sigma_r=\frac{r}{2r-1}}.
+\end{equation}
+\begin{theorem}\label{thm:upper}
+若所有输出均可单独装入，且每个重量严格大于 $(1-\rho_r)C$ 的输出 y 都满足 $|S_y|\le r$，则存在确定性多项式时间 $\rho_r$ 近似算法。若保留超重输出，只须对重量严格大于 $(1-\sigma_r)C$ 的输出施加同一限制，即可得到 $\sigma_r$ 近似。两种情形都只计额外输入，公共中心不计入。轻输出的前驱数任意。不限制前驱数时，两种保证分别为 $3/4$ 和 $1/2$。
+
+\end{theorem}
+\term{枚举。}把目标近似比写为 $1-\theta$。重量严格大于 $\theta C$ 的输入或输出称为重叶子，其余称为轻叶子。若全集能装下就全取。否则 $I\ne\varnothing$ 时，任何可行解都要漏掉至少一个输入。枚举一个漏选输入和全部被选重叶子，其余重叶子固定不选。可行解至多选 $\lfloor1/\theta\rfloor\le6$ 件重叶子，共 $O(N^7)$ 个猜测。若没有输入，则选中心必选全集，此时只需求不选中心的分支。
+
+不选中心时按猜测先选重件，再依次加入能装下的轻叶子。匹配最优无中心解的猜测若装下了全部轻件，就达到该分支最优值 $T_{\mathrm{off}}$。若有轻件装不下，当前值已超过 $(1-\theta)C$。故可得至少 $\min\{T_{\mathrm{off}},(1-\theta)C\}$。
+
+\term{选中心的分支。}令 $H$ 是已选重输入，$U$ 是尚可选择的轻输入，$A=w(U)$。每个未选重输出 y 至少需要一个遗漏前驱。若已固定漏选的输入满足它，就不再考虑。其余未选重输出各产生一条超边 $e=S_y\cap U$。出现空边便舍弃猜测。去掉重复边，得到残余超图 $\mathcal E$。它的顶点是 $U$，每条超边都出自一个未选的重输出。故定理中的条件给出 $|e|\le |S_y|\le r$。这才是下文用到的秩上界。边族为空时约定其秩为零。可行的漏选输入集必须与每条残余边相交。
+
+先选中中心 z，再选中所有猜中的重叶子和 H 已强制的轻输出。若超预算则舍弃。接着尝试加入其余轻输出，第一件装不下时就可返回当前可行解，其值已超过 $(1-\theta)C$。若全部装下，把此时已选物品的总重量记为 b。现在加入轻输入只需避免完整选中某条 $e$，并遵守容量。
+
+\begin{lemma}\label{lem:loss}
+令 $\tau$ 为残余超图的最小权顶点击中集的重量，亦即选出的点须击中每一条边。若有算法可在多项式时间求出重量至多 $\gamma\tau$ 的击中集，其中 $\gamma\ge1$，则在与选中心最优解一致的猜测中，可得到至少
+\[
+ \min\{(1-\theta)C,\ T-dA\},\qquad d=1-1/\gamma .
+\]
+若能精确求覆盖，可取 $d=0$。不加结构条件时可取 $d=1$。
+\end{lemma}
+\begin{proof}
+一个集合 $J\subseteq U$ 不含任何完整超边，当且仅当其补集 $U\setminus J$ 击中每条超边。因此在尚未施加背包容量时，两端的最优值满足严格的等式
+\[
+ \max_{J\subseteq U:\ \forall e\in\mathcal E,\ e\not\subseteq J} w(J)=A-\tau.
+\]
+若 $K$ 是算法给出的击中集，则 $\tau\le w(K)\le\min\{A,\gamma\tau\}$。用 $U\setminus K$ 代替最重的无完整边输入集，损失恰为 $w(K)-\tau$，故
+\[
+ 0\le w(K)-\tau\le\min\{A-\tau,(\gamma-1)\tau\}\le (1-1/\gamma)A.
+\]
+最后一步在 $\tau\le A/\gamma$ 时取第二项，在 $\tau\ge A/\gamma$ 时取第一项。边族为空时取 $K=\varnothing$，两端的最优输入重量同为 $A$。
+
+匹配最优解的其他物品总重至多为 b，故 $T\le b+A-\tau$。把 $U\setminus K$ 的点依次尝试加入。有轻输入装不下便超过 $(1-\theta)C$，否则至少得 $T-dA$。精确覆盖使损失为零。任意超图取 $K=U$，则损失至多 $A$。
+\end{proof}
+每条残余边至多含 r 个点时，原始–对偶法给出 $\gamma=r$ 的顶点击中集。每点余量初为其重量，每遇未覆盖边便从边上各点同时扣去该边最小余量，并将新归零的各点列入覆盖。记各次扣减为 $\lambda_e$。每个覆盖的成本至少 $\sum_e\lambda_e$，算法所选点均已用尽余量，故其总成本至多 $r\sum_e\lambda_e$。图上的经典算法见 \cite{be}。若 $\mathcal E$ 至多两条边，直接比较一个共同见证与各取一个见证，可求最轻覆盖。
+
+\subsection{为什么恰好是 \texorpdfstring{$5/6$}{5/6}}
+设所有输出单独装得下，$\theta=1-\rho_r\ge1/6$。至多两条残余边时，引理 \ref{lem:loss} 的精确分支已经足够。否则取三条不同边对应的三个重输出，其总重超过 $C/2\ge T/2$。不选中心且保持一个输入漏选时，每个输出均可单独装入，故每件至多重 $T$。若有一件重至少 $T/2$ 就单取它。否则累加到首次达到 $T/2$，所得总重属于 $[T/2,T]$。从这个无中心起点尝试装入全部 $U$，便有一个无中心解重量至少为 $\min\{(1-\theta)C,T/2+A\}$。此处构造的是一个可行的无中心解，故无中心最优值 $T_{\mathrm{off}}$ 至少与它一样大。对达到 $T_{\mathrm{off}}$ 的猜测，前述枚举最多再截到同一门槛 $(1-\theta)C$，所得下界仍然成立。
+令 $g=(1-\theta)C$。对选中心的最优解，两个分支中较好的一个至少达到
+\[
+ \min\{g,\max\{T-dA,\ T/2+A\}\}.
+\]
+两条线在 $A=T/[2(1+d)]$ 相遇，交点高度为 $(2+d)T/(2+2d)=\rho_rT$。又有 $g\ge\rho_rT$，证得第一列。特别地，$r=2$ 时，覆盖所造成的损失至多 $A/2$。当 $A=T/3$，两条保证同时达到 $5T/6$，见图 \ref{fig:cross}。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.68\linewidth]{branch-bounds.pdf}
+\caption{双前驱且所有输出都可装时的两个分支。横轴 $x=A/T$，纵轴为分支下界除以最优值 $T$。实线 $1-x/2$ 对应选中心，虚线 $1/2+x$ 对应不选中心。两线尚未取容量门槛与下界中的较小值。较高一条在交点 $x=1/3$ 处达到最低值 $5/6$。}\label{fig:cross}
+\end{figure}
+
+若有超重输出，以上无中心起点可能装不下。无中心分支仍可直接尝试从空集装入 $U$，保证 $\min\{g,A\}$。故比较 $T-dA$ 与 $A$，交点为 $T/(1+d)=\sigma_rT$，取 $\theta=1-\sigma_r$ 即得第二列。若无秩限制，在这两段证明中直接取 $d=1$，分别用 $\theta=1/4,1/2$，即得定理 \ref{thm:upper} 的两个无界情形。全部步骤只依赖输入位长的多项式。
+
+\term{超重输出只有少数时。}若有 $b_0$ 个超重输出，且阈值 $(1-\rho_r)C$ 以上的输出各有至多 r 个额外前驱，可在 $r^{b_0}\operatorname{poly}(\text{输入位长})$ 时间恢复 $\rho_r$。选中心时先替每个超重输出指定一个必须漏选的输入顶点。若它没有额外前驱，此分支不可行。在匹配最优解的猜测中，剩余重输出全可单独装入，第一列证明适用。不选中心分支另行求解。
+\section{用容量传递独立集的困难性}\label{sec:hard}
+给定无空边的无权超图 $J$，有 $n\ge1$ 个顶点，$\alpha$ 为不完整包含任何超边的最大顶点集大小。每个顶点建一个单位重输入，每条边建一个输出，端点作其额外前驱。用整数 $k\in[0,n]$ 控制选择中心后的剩余容量。
+\begin{lemma}\label{lem:clip}
+同一依赖图在以下两套赋重下的全局最优值分别为
+\[
+\begin{array}{l|ccc|l}
+ & w(z) & w(y) & C & \OPT\\ \hline
+\text{输出可装}&2n+k&n+k+1&2n+2k&2n+k+\min\{\alpha,k\}\\
+\text{超重输出}&n&n+k+1&n+k&n+\min\{\alpha,k\}.
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+选中心后两种情形均只剩 $k$ 个容量，无法加入任何输出，所以恰能取得至多 $k$ 个独立的输入。不选中心时至少漏一个输入。第一行至多能装一个输出，总重至多 $(n-1)+(n+k+1)=2n+k$。第二行连一个输出也装不下，至多得 $n-1$。故两行都由选中心分支达到表中数值。
+\end{proof}
+假定对任意小的固定 $\delta>0$，区分 $\alpha/n\ge a-\delta$ 和 $\alpha/n\le\delta$ 已经困难。取 $k=\lfloor an\rfloor$。输出可装时，前一类的最优值至少为 $(2+2a-\delta)n-2$，后一类至多为 $(2+a+\delta)n$。超重输出时，相应界为 $(1+a-\delta)n-1$ 与 $(1+\delta)n$。所以，对任意固定 $\eta>0$，若算法在相应模型中总能达到 $F(a)+\eta$ 或 $G(a)+\eta$，便可区分这两类，其中
+\begin{equation}\label{eq:density}
+ \mathlinear{F(a) = (2 + a)/(2 + 2a)}{F(a)=\frac{2+a}{2+2a}},\qquad
+ \mathlinear{G(a) = 1/(1 + a)}{G(a)=\frac1{1+a}}.
+\end{equation}
+先固定增量，再取足够小的正数 δ（delta）和足够大的整数 n。有限个小 $n$ 可直接处理，或用不交并扩大规模。本文用到的 a 均可有效取整。
+
+\begin{theorem}\label{thm:hard}
+在唯一游戏猜想（UGC）下，对每个固定 $r\ge2$ 和每个固定 $\eta>0$，达到 $\rho_r+\eta$ 或相应模型中 $\sigma_r+\eta$ 的多项式时间算法将推出 $\Pclass=\NP$。当额外前驱数不受限制时，只用已发表的无条件 $\NP$ 困难性结果，即可对 $3/4+\eta$ 与 $1/2+\eta$ 得到相同的推论。
+\end{theorem}
+\begin{proof}
+Khot 与 Regev 在 UGC 下给出 r 一致超图 $a=1-1/r$ 的密度间隙，并说明如何无权化\cite[第 4 节]{kr}。代入式 \eqref{eq:density} 即得 $\rho_r,\sigma_r$。对不受限的图类，Dinur、Guruswami、Khot 与 Regev 给出每个固定 $r\ge3$ 在 $a=1-1/(r-1)$ 处的无条件间隙\cite[引理 5.1、5.2]{dgkr}。针对给定 $\eta$，先选择足够大的固定 r，使两条界分别逼近 $F(1)=3/4$ 和 $G(1)=1/2$，再应用同一个归约。
+\end{proof}
+\term{已发表文献给出的界。}上面的定理完整使用已发表的密度间隙结果。其中，固定秩的匹配下界以 UGC 为前提，无秩限制的匹配下界只需 $\Pclass\ne\NP$。若固定秩也只假设 $\Pclass\ne\NP$，则在 $r=2$ 时可结合独立集归约和已证的 Grassmann 图膨胀定理\cite{kms,kexp}，取 $a=1-1/\sqrt2$，排除严格好于 $F(a)\simeq0.886730$ 或 $G(a)\simeq0.773459$ 的任一固定比值。对 $r\ge3$，文献 \cite{dgkr} 相应给出 $\rho_{r-1},\sigma_{r-1}$。
+
+\term{两篇预印本支持的进一步推论。}OpenAI 于 2026 年 9 月 23 日公开的顶点覆盖预印本中，定理 1.1 给出从 3SAT 到简单无权图的归约，满足实例的独立集密度逼近 $1/2$，不满足实例的密度逼近零\cite{vc26}。若采用该定理，式 \eqref{eq:density} 在 $r=2$ 时就能仅用 $\Pclass\ne\NP$ 排除超过 $5/6$ 或 $2/3$ 的固定比值。若采用同日唯一游戏预印本中的间隙定理\cite{ug26}，结合 \cite{kr} 可对每个固定 $r\ge2$ 得到相应强化结论。这里核对了所引命题的量词与参数，尚未独立复验两篇预印本的完整证明。定理 \ref{thm:exact}、\ref{thm:upper}、\ref{thm:hard} 及引理 \ref{lem:clip} 本身均不依赖这两篇预印本。
+
+\term{这套算法自身也有紧例。}取 $t\ge4$ 条互不相交的二元边，$n=2t,\ \alpha=k=t$。对本稿明确写出的原始–对偶规则，猜定一个漏选输入后，该边的另一点可以选，其余每条边的两个端点同时耗尽余量，均进入覆盖。选中心分支得到 $w(z)+1$，不选中心至多得 $w(z)$。两套模型的实际比值因而是 $(5t+1)/(6t)$ 和 $(2t+1)/(3t)$。取 $t=24$ 即 $121/144$ 和 $49/72$。该族的最优解可以直接求出，定理 \ref{thm:hard} 才是对其他算法的排除依据。对每条恰含 r 个点且两两不交的超边，同一计算给出 $(w(z)+r-1)/(w(z)+(r-1)t)$，两列极限均与式 \eqref{eq:ratios} 一致。
+
+\section{从两个前驱到两个连续区间}\label{sec:order}
+若输入按一条共同直线或圆周次序排列，一个长区间能包含任意多个前驱。所谓 q 段，是指各集合 $S_y$ 均可写为该次序中至多 q 个连续区间的并。允许空集。
+\begin{theorem}\label{thm:interval}
+对于给定次序与 $q\ge2$，若相应重输出的前驱各占至多 q 段，定理 \ref{thm:upper} 与定理 \ref{thm:hard} 的有限秩结论均可将 r 替换成 q。若所有输出各占至多一段，则有伪多项式精确算法和 FPTAS。单段 FPTAS 也适用于二进制正整数成本与独立的非负整数收益。
+\end{theorem}
+\begin{proof}
+在选中心的匹配猜测中，圆周情形可在已固定漏选的输入处切开。含该输入的重输出已取得遗漏见证。其余 $S_y$ 切开后至多有 q 个线性区间，限制到 $U$ 并保留诱导顺序也不会增加段数。剩余的最小加权击中问题可按 Ben-David 等的方法做 q 近似\cite{bgms}。
+
+具体地，解分数线性规划 $\min\sum_i w_i x_i$，约束为每条残余边的 $\sum_{i\in e}x_i\ge1$，且 $0\le x_i\le1$。每条边至少有一段的 $x$ 总量达到 $1/q$。取 $t_i=\min\{1,qx_i\}$，该段的 $t$ 总量至少为一。令 $P_i=\sum_{j\le i}t_j,\ P_0=0$。均匀选 $u\in[0,1)$，当 $(P_{i-1},P_i]$ 包含某个 u 加整数时选点 i。每条上述区间均被击中，点 i 的入选概率为 $t_i$。期望重量至多为 q 倍分数最优值。列出所有 $P_i$ 的小数部分，补入 $0,1$，比较相邻断点间的中点即可得到不高于期望的确定性解。将此覆盖代入引理 \ref{lem:loss}，其余证明不变。反向归约中任意 q 元边在任何给定次序下都可写为至多 q 个单点区间，所以同一困难性仍然成立。
+
+\term{单段的精确动态规划。}先看直线次序并固定选中心。空额外前驱的输出必选。在直线上从左向右扫输入，记录最近一次漏选输入的下标 j（起初 $j=0$）。扫描到第 i 个输入时，若选中它，最近漏选位置 j 保持原值。若略过它，则更新为 j = i。随后处理右端点为 i 的所有输出。若其区间为 $[a,i]$，它被强制恰当且仅当 $j<a$。否则可自由选或漏。每个输出只处理一次。对每个 j 记录 $0,\ldots,C$ 上的所有可达重量。直线次序下需要 $O((|I|+1)N(C+1)+L)$ 次基本运算。容量 $C$ 用二进制编码，故这是伪多项式时间。若成本与收益分开，则在每个可达真实成本上存最大收益。中心不选时另用普通背包表的一位标志记录是否已有输入顶点被略过。圆周上先处理能选全集的情形，再枚举漏选输入并在此处切开，原前驱区间包含该点的输出均自由。若 I 非空，至多需 $|I|$ 次线性扫描。空输入集直接按中心的两种状态处理。若所有 $|S_y|\le1$，还可按唯一输入分组，将选该输入的转移一次加入整组，精确时间降为 $O(N(C+1)+L)$。
+
+\term{单段的收益舍入和 FPTAS。}精度参数 ε（epsilon）为介于零和一之间的有理数。对每件物品 v 求从单点 $\{v\}$ 出发的最小强制闭包。闭包成本超过 $C$ 时固定 v 漏选并保留它在原规则中的作用。记其余物品的最大单件收益为 $P$。闭包本身可行，故 $P\le\OPT$。若 $P=0$ 则空集最优。否则以 $\mathlinear{εP/N}{\eps P/N}$ 为单位向下取整收益，在各状态的每个整数收益上存最小真实成本。令 $D=1+\lfloor N^2/\eps\rfloor$。每件的舍入收益至多 $\lfloor N/\eps\rfloor$，整张表的收益轴至多 $D$ 格，与容量的数值大小无关。线性次序的一次扫描用 $O((|I|+1)ND+L)$ 次基本运算，单点闭包可合计用 $O(N(N+L))$ 次操作预处理。按真实成本检查容量并回溯，所得解实际可装。最优解至多有 $N$ 件，舍入总损失至多 $\eps P\le\eps\OPT$。因表项的位长为输入位长的多项式，运行时间对输入位长及 $1/\eps$ 同时为多项式。这一舍入算法给出 FPTAS。
+\end{proof}
+\term{一段与两段的分界为何不依赖 UGC。}当 $q=1$，恰满仍弱 $\NP$ 完全。普通子集和实例中舍弃超过目标 $t\ge1$ 的数 $a_i$，若剩余总和小于 $t$ 可直接判否。让唯一输入和中心各重一，输出重 $2a_i$，均取该输入为额外前驱，容量 $2t$。选输入会强制超重的全集，仅选中心再配输出则为奇数，故恰满恰好对应原实例。若次序未知，可对输出—输入矩阵检验连续 1 性或圆周连续 1 性来找出顺序\cite{hsu}。当 $q=2$，每一对输入已可作两个单点区间，引理 \ref{lem:clip} 和已发表的密度间隙\cite{kms,kexp} 即排除 PTAS，除非 $\Pclass=\NP$。多段算法仅假设次序已给定。
+
+\subsection{双前驱的输入图为二部图时}\label{sec:bip}
+当 $|S_y|\le2$，把每个双前驱输出的两输入连边，得到输入上的冲突图 $G$。它与一边为输入、另一边为输出的\emph{关联图}不同。后者无论实例如何总是二部图。PTAS 指对每个固定 $\eps>0$ 均可在多项式时间达到 $(1-\eps)\OPT$。若时间形如 $f(1/\eps)\operatorname{poly}(\text{输入位长})$，则称 EPTAS。
+\begin{prop}\label{prop:bip}
+若 $G$ 为二部图，两种重量约定均有 $\mathlinear{N\textasciicircum(O(1/ε))}{N^{O(1/\eps)}}\operatorname{poly}(\text{输入位长})$ 时间的 PTAS。即使每件可装、中心重 $3$、总共只有四种重量，恰满仍强 $\NP$ 完全，且除非 $\FPT=\Wone$，此类也没有 EPTAS。
+\end{prop}
+\begin{proof}
+取 $\theta=\eps$。枚举重叶后，残余单点边指定必须漏掉的顶点，删去被命中的边。其余二元边仍连接二部图的两侧。源到左侧、右侧到汇的容量各用对应点重，左到右的冲突边容量大于全部输入总重。最小割给出精确最小权覆盖，引理 \ref{lem:loss} 可取 $d=0$，只剩轻件装不下时的 $\eps C$ 门槛。
+
+给定二部图 $Q$，对每条缺失的跨侧边建一输出，其两端是额外输入。设 $B=k+1$，左右输入重 $2B,2(B+1)$，中心重 $3$，容量 $C=3+2(2kB+k)=4k^2+6k+3$，输出重 $C-1$。奇数容量迫使恰满解选中心，随后容不下输出。把输入重量除以二，目标 $2kB+k$ 只能由 $2k$ 件达到，因为 $(2k-1)(B+1)<2kB+k<(2k+1)B$。其中必有 $k$ 个右输入。恰满解与 $Q$ 的 $k$ 对 $k$ 完全二部子图逐一对应。该问题为 $\NP$ 完全且关于 $k$ 是 $\Wone$ 困难的\cite{lin}。若有 EPTAS，取 $\eps=1/(2C)$ 就能在固定参数时间判定恰满。数值的多项式界也给出强 $\NP$ 完全性。
+\end{proof}
+已发表的指定重量独立集在二部图上也有强困难性结果\cite{mm}。这里还需处理可主动选择并占用容量的输出，且归约容量只依赖 $k$，从而区分 PTAS 与 EPTAS。
+
+\section{结果的范围与优先权}\label{sec:scope}
+问题的推进用到了同一条规则的两种读法。正向读，“两个输入被选就强制一个边输出”把独立集嵌入恰满。逆向读，“一个重输出漏选就要漏掉它的一个前驱”把近似算法接到了顶点覆盖。引理 \ref{lem:loss} 将覆盖的乘法误差变成装包的加法误差，而不选中心时可以重新利用这些输入。两条保证的交点给出第一组分数。引理 \ref{lem:clip} 调整剩余容量，把独立集密度变成第二组分数。在 $a=1-1/r$ 时两组数值相同。这两步合在一起，才同时说明算法可以做到多少、以及在何种假设下再提高会遇到障碍。
+
+截至 2026 年 11 月 26 日，在核对的 SSGW 原文、特殊邻居背包、加权顶点覆盖、独立集密度间隙、区间击中与知识编译文献中，未定位到同一星形约简模型上的式 \eqref{eq:ratios} 及其匹配归约。已有工作包括邻居约束与冲突图背包的结构算法\cite{special,ps}、一般 DAG 上的边输出构造\cite{gmt}、区间击中近似\cite{bgms}，以及可推出单段可解性的知识编译工具\cite{capelli,amc}。本稿将三连续重量的受限构造、两列秩阈值与相应归约列为主要贡献。优先权判断以以上检索范围为限。
+
+尚有两个直接由证明留下的问题。其一，若成本和收益各自独立，不能再把轻件的成本空隙换算为收益保证。第 \ref{sec:order} 节和附录 \ref{app:struct} 已处理若干结构化情形，一般双前驱的最佳比值仍待确定。其二，二部输入图的 PTAS 使用 $\mathlinear{N\textasciicircum(O(1/ε))}{N^{O(1/\eps)}}$ 次枚举，而命题 \ref{prop:bip} 排除固定指数的 EPTAS。两者之间，指数对精度的最佳依赖仍未确定。
+
+\clearpage
+\appendix
+\section{重量受限的精确算法与轻中心}\label{app:exchange}
+\term{等和交换。}把输入和输出的重量同时除以它们的最大公约数 $g$，令所得最大叶重为 $W$，中心重量另计。两组取自 $\{1,\dots,W\}$ 且各有至少 $W$ 项的正整数，各有一个非空子多重集等和。这是 1993 年 Putnam A4 一般解法的对称特例\cite{scholes}，也与背包邻近性研究中的等和引理相通\cite{paw}。为见其成立，每组仅留 $W$ 项，从差值零出发，差非正取一项左数相加，差为正取一项右数相减。差一直在 $1-W,\dots,W$ 间。同一差值重现时，中间必在两侧都用过项且两和相等。若至今尚无重复，非正与正的出发状态分别至多出现 $W$ 次，在要求某侧第 $W+1$ 项前必已重复。
+
+固定中心已选与可达总重，取其中已选输入总重最小的实现。若已选输入和未选输出都至少有 $W$ 件，则换出一组输入、换入等重输出仍可行，这与极小性冲突。故两者之一至多有 $W-1$ 件。可以枚举这组少数输入，固定强制输出，再做普通子集和。也可以枚举少数遗漏输出，并在输入动态规划中记录哪些遗漏输出已得到未选前驱作见证。后一路只有 $2^{W-1}$ 个覆盖状态，重量轴至多 $NW$。取两路并集，乘回 $g$ 并加上中心重，再并入不选中心的普通分支，就得全部可达重量。时间为 $2^{O(W)}N^{W+O(1)}$，另计整数位运算。单点情形直接求解。这说明定理 \ref{thm:exact} 中 $B$ 能增长的重要性。若希望所有重量之比至多 $1+N^{-a}$，对任一固定正整数 a，该归约取 $B\ge\max\{2k+3,2N^a\}$ 仍是强困难构造。
+
+\term{少量内部点或无内部点。}对任意无自环有向图，令 $h$ 为既有入弧又有出弧的顶点数，其余点分为源点（含孤立点）和非孤立汇点。只用源点与汇点定义 $g,W$，两类点皆无时取 $g=W=1$。枚举内部点的选取状态。上述交换在源点和汇点间照常成立，因为删源点只可能解除规则，增汇点不会改变其他点的前驱。若选中的源点少，枚举后直接核验未选内部点，再对可选汇点装包。若遗漏的汇点少，则未选内部点和这些汇点至多留下 $h+W-1$ 条见证要求，按遗漏源点的覆盖位图动态规划。具体计数如下。内部点共有 $2^h$ 种选择。每种选择下，两条分支分别枚举至多 $W-1$ 个源点或汇点，候选数总计至多 $2\sum_{j=0}^{\min\{W-1,N\}}\binom{N}{j}\le 2(N+1)^{W-1}$（把不足的项用空位补齐即可编码）。每个候选至多需要 $2^{h+W-1}$ 个见证位图，每张位图的归一化重量轴至多 $NW+1$ 格。固定内部点的总重仅在输出时加回，不扩张重量轴。相乘并计入逐点扫描，总时间为 $2^{O(h+W)}N^{W+O(1)}$ 乘输入位长的多项式。所用状态只记录选取与否，内部点有向成环时证明仍成立。
+
+若没有内部点，每件同重时可先选汇点，再选源点，每个件数都能实现。允许两种连续重量就已经强 $\NP$ 完全。在独立集实例中令 $B=k+1$，输入重 $B$，每条边新建一个由其两端直接指向的汇点，重 $B+1$，目标 $kB$（取 $k\ge2$）。少于 $k$ 件总重至多 $(k-1)(B+1)<kB$，多于 $k$ 件则超重。恰满的 $k$ 件必须全是源点且互不相邻。这一图类没有公共中心，与定理 \ref{thm:exact} 的两种重量可解情形相区分。
+
+\term{中心很轻时。}若有叶子，记 $\lambda=w(z)/\min_{\mathrm{leaf}} w$。先处理能装下的全集，然后用 $\mathlinear{ε/2}{\eps/2}$ 的精度求不选中心的普通背包（附漏选输入标志），并枚举选中心且至多带 $\lfloor2\lambda/\eps\rfloor$ 件叶子的解。若 $T\le2w(z)/\eps$，最优解在枚举范围或无中心分支之内。若 $T>2w(z)/\eps$，从选中心的最优解中拿掉中心仍可行，损失小于 $\eps T/2$。所以总保证至少为 $(1-\eps)T$，时间为 $N^{O(1+\lambda/\eps)}$ 加多项式开销。固定 $\lambda$ 即得 PTAS。
+
+从 $k$ 点独立集还可用“输入、中心、边输出、容量”四元组 $(2,3,2k+2,2k+3)$，奇偶性迫使选中心且不能选边输出，恰满对应独立集。另一组 $(3,1,3k-1,3k+1)$ 在 $k\ge2$ 时同样可用。选一个输出后剩余容量 $2$，无法补齐，否则按模 $3$ 必须选中心。两组的容量只线性依赖 $k$。前者说明容量参数 $\Wone$ 困难。后者即便 $\lambda=1/3$ 也排除 EPTAS，除非 $\FPT=\Wone$。在前者至少有一条边时 $W=k+1$。故如果有 $f(W)N^{o(W)}$ 算法，就能得到 $k$ 点独立集的 $f'(k)n^{o(k)}$ 算法。此精细界仅作为时间界之间的蕴含记录。
+
+\subsection*{早期算法与困难性检查}
+还有两个独立验证过的无秩算法。其一在线性次图操作内达到 $1/2$，允许超重输出。先处理可装的全集。从所有可装叶子中，在输入非空且均可装时删去一个最轻输入，得到叶集 $Q$。若已有超重输入，它已是漏选见证。若无输入也无须删除。$Q$ 的任何子集都能在不选中心时使用。若 $w(Q)\ge C/2$，单取重至少 $C/2$ 的一件，或逐件加至首次达到 $C/2$，便已足够。若 $w(Q)<C/2$，比较整个 $Q$ 与中心的最小闭包（若能装下）。任一可行解的叶重至多 $w(Q)$，选中心解另加至多 $w(z)$，故至少一项达到 $\OPT/2$。
+
+其二在所有物品可装时达到 $3/4$。枚举不选中心、选中心且至多选三个输入、选中心且至多漏一个输出这三类分支。第三类若漏一个输出，则指定其一名额外前驱不选。各分支在固定必选点后只剩自由物品，枚举重量超过 $C/4$ 的已选件，再贪心补轻件，可达到分支最优值与 $3C/4$ 中的较小者。为证覆盖足够，取选中心最优解，只留其中重于 $T/4$ 的输入，至多三个。若所得底重 $b<3T/4$，拿掉的轻输入重 $T-b>T/4$。若原解遗漏至少两个重于 $T/4$ 的输出，可在无中心时用其中一个或两个取得 $[T/2,T]$ 内的起点，再补轻输入至 $3T/4$。若原解至多遗漏一个此类输出，则从底重先补遗漏的轻输出，再加回轻输入，两阶段分别落在第二、第三类分支。每步至多 $T/4$，首次跨过 $3T/4$ 时不超 $T$。正文引理 \ref{lem:loss} 提供了同时适用于有限秩的另一种证明。
+
+在最大度三的图取引理 \ref{lem:clip} 第一行 $k=n$。中心选中则返回其输入独立集，未选中心则返回空集。独立集的损失至多等于背包目标的损失，且 $\alpha\ge n/4$ 给出 $3n+\alpha\le13\alpha$。这是常数 $(13,1)$ 的 L-归约。由三次图最大独立集的 APX 完全性\cite{ak} 可知，两个额外前驱、每输入至多进入三个检查点、仅三种重量的受限优化已 APX 完全。因此，从一段放宽到两段即失去 PTAS 也有这条较短的证明。
+
+\section{树宽、平面分层与逻辑编译}\label{app:struct}
+以下允许各点具有分别指定的成本与非负整数收益。令 $J$ 为去掉中心后、以 $i\in S_y$ 为边的输入—输出关联图。若 $J$ 有宽 $t$ 的树分解，固定中心选中时，袋内输入只记选或未选。输出可选中，亦可漏选且已见证，或漏选且尚待见证。引入一条 $iy$ 边时，若输入及输出均漏选，将该输出标为已见证。忘记一个漏选输出时要求已见证。合并时统一选取状态，并对见证取逻辑或。物品费用和收益只在忘记时计一次。中心单独计入，空 $S_y$ 的输出必须选。按真实重量合并表可精确求解。对含 $K_0$ 个结点的标准化树分解，基本运算数为 $O(K_0\,9^{t+1}(C+1)^2+N(C+1)+L)$。也可采用第 \ref{sec:order} 节的收益舍入和最小真实成本表，故固定 $t$ 时有 FPTAS。
+
+\term{平面关联图的 EPTAS。}在 $J$ 各非平凡分量从输入作无向广度优先分层。输入在偶数层。对 $q=\lceil2/\eps\rceil$ 和每个余数 b，固定所有满足“层号除以二模 q 等于 b”的输入漏选。遇到被删输入的输出已有未选前驱，可自由选取并照常收费。其他输出保留原规则。一个最优解直接丢掉这些输入仍可行。各输入分属唯一余数，故有一次损失至多 $\OPT/q$。删除后各分量落在至多 $2q-1$ 个连续层，平面分层树宽定理给出 $O(q)$ 的树宽\cite{dmw}。可用单指数树宽近似算法构造相应分解\cite{kor}。用原图闭包定出 $P$，在每个分支以 $\eps P/(2N)$ 向下取整收益，又至多损失 $\eps\OPT/2$。与不选中心的分支比较，即在 $2^{O(1/\eps)}\operatorname{poly}(\text{输入位长})$ 时间内得到 $(1-\eps)\OPT$，预算严格满足。
+
+平面独立集判定仍 $\NP$ 完全\cite{gj}。定理 \ref{thm:exact} 的 $J$ 恰是每条原边细分一次，因而保持平面性。其容量为多项式大小，取 $\eps=1/(2C)$ 的 FPTAS 将恢复整数最优值，故除非 $\Pclass=\NP$，此处没有 FPTAS。另取引理 \ref{lem:clip} 第一行的 $k=n$，则 $T=3n+\alpha$。选中心的解提取所选输入，其他解返回空独立集，所损失的独立点数不超过装包目标的损失。平面图 $\alpha\ge n/6$，故 $(1-\eps/19)$ 的装包解给出 $(1-\eps)$ 的平面独立集解。借此可转移 Marx 在 ETH 下的精度参数时间界\cite{marx}。这个映射本身不依赖 ETH。
+
+\term{整张图平面时的源点路径。}现在考虑底图平面的 DAG，在各分量固定无向广度优先层号 $\ell$。设每个点 v 有一条从原图源点至 v 的有向路径，路径上的点 $x$ 均满足 $|\ell(x)-\ell(v)|\le s$。可在对应层带中搜索得到路径。取 $q=\lceil2(2s+1)/\eps\rceil$，对每个余数删去以该余数层的点为终点的全部所选路径。每个新漏选的非源点有同一路径上已删的前驱。原解投影到余点仍可行，已有被删前驱的点始终记作已有漏选见证。每个点仅在至多 $2s+1$ 个余数中被删，有一次损失至多 $\eps\OPT/2$。余图至多跨越 $q-1$ 个连续层的各个层带。对所有点使用上段的三态见证表及收益舍入，即得 $\mathlinear{2\textasciicircum(O((s+1)/ε))}{2^{O((s+1)/\eps)}}\operatorname{poly}(\text{输入位长},1/\eps)$ 时间保证。若最近源点的有向距离至多 $d$，则可取 $s\le d$。也可在网格中令各行向右，竖边从奇行指向偶行，并在顶行外加一个有顶行全部点作前驱的汇点。以该汇点分层，有 $s\le1$，而树宽与最近源点的最大有向距离皆可任意增长。
+
+\term{规则超图的 $\beta$ 无环性。}对任意有向图，每个非源点 v 给出一条子句 $x_v\lor\bigvee_{u\in N^-(v)}\neg x_u$。若这些子句的变量集合可按某顺序依次消元，使每步含当前变量的剩余集合嵌套，则称规则超图 $\beta$ 无环。Capelli 的定理 8 可在多项式时间把该合取式编译成决策型可分解否定范式电路\cite{capelli}。“且”门的两侧使用不交变量。在“或”门各侧为缺少的变量加入恒真式 $x\lor\neg x$，根部也补自由变量，并将“且”门二叉化，电路规模仍为多项式。每个门按舍入收益存最小实际成本。“或”取逐项最小，“且”在两个子收益之和上取最小成本\cite{amc}。原图最小单点闭包对有向环仍可用反复传播计算。若整理后电路大小为 $s_0$，表长 $D=1+\lfloor N^2/\eps\rfloor$，计算量为 $O(s_0D^2)$ 次多项式位长运算，得保容量 FPTAS。
+
+在星形约简中，若 $\{S_y\}$ 自身 $\beta$ 无环，则先删只属于一条规则的各个输出。剩余各集合都有共同中心，另有涵盖全部输入的一条中心规则。沿原嵌套次序删输入、最后删中心即可。一个线性区间族从最左输入开始删就是这种次序，提供单段算法的另一证明。圆周单段可先按第 \ref{sec:order} 节切开。三个输入对 $\{a,b\},\{a,c\},\{a,d\}$ 也可按 $b,c,d,a$ 消元，却不能全部是同一圆周次序中的相邻对。
+
+\section{计数、抽样和复核}\label{app:checks}
+令 $A_k$ 为恰选 $k$ 件的可行集数，先不加容量。单位重量时任何 DAG 的逆拓扑序前缀都可行，故每个可能件数都有解。在星形约简上计数全部可行集已是 $\#\mathsf P$ 完全（单次查询加多项式后处理），按件数计算 $A_k$ 亦是 $\#\mathsf P$ 完全（多项式时间图灵归约）。给带 $n\ge1$ 点、$m$ 边的图 $H$ 的每个边输出复制 $n+1$ 份，记 $\mathlinear{D = 2\textasciicircum(n+1)}{D=2^{n+1}}$ 为每组复制输出的自由选法数。不选中心有 $(2^n-1)D^m$ 种方案。选中心时，记 $e(X)$ 为输入集 $X$ 内的边数，则方案数为
+\[
+ Z_{\mathrm{on}}=\sum_{X\subseteq V(H)}D^{m-e(X)} .
+\]
+每项幂的系数不超过 $2^n<D$，无进位。因此 $\lfloor Z_{\mathrm{on}}/D^m\rfloor$ 就是 $H$ 的独立集总数\cite{vadhan}。$A_k$ 求和给出总计数。两个任务的证书均可在多项式时间检验。
+
+\term{均匀抽样与分层计数。}令 $h=N-k$。当 $h\ge2$ 时，从所有 $k$ 元子集中等概率抽取一个，若违反规则就拒绝。条件于被接受，每个可行 $k$ 元集的概率相同。若输入非空，只要中心和指定的一个输入均漏选就一定可行，故接受概率至少 $p_0=h(h-1)/(N(N-1))$。若输入为空，漏选中心就已足够，可取 $p_0=h/N$。若 $h=1$，等概率漏选一个源点，层大小恰为源点数。若 $h=0$，唯一方案是全集。这给出了期望多项式时间的精确均匀抽样器。
+
+令 $M$ 为独立抽样次数，$H$ 为获接受的次数。从 $N$ 件中选 $k$ 件的候选总数为二项式系数 $\mathlinear{binom(N,k)}{\binom{N}{k}}$。真实接受概率为 $p=A_k/\operatorname{binom}(N,k)$。按层计数的估计量以及它的误差保证为
+\[
+ \mathlinear{Âₖ = binom(N,k) × H/M}{\widehat A_k=\operatorname{binom}(N,k)\,(H/M)},\qquad
+ \mathlinear{Pr(|Âₖ − Aₖ| > ε Aₖ) ≤ δ}{\Pr\!\left(\lvert\widehat A_k-A_k\rvert>\eps A_k\right)\le\delta}.
+\]
+对 $0<\eps,\delta<1$，取 $M=\lceil3\log(2/\delta)/(p_0\eps^2)\rceil$ 即由乘法 Chernoff 界得到上式。由于 $h\ge2$ 时 $1/p_0$ 至多是 $N$ 的二次多项式，这给出了按层计数的全多项式随机近似方案（FPRAS）。
+
+\term{反向单邻居规则。}在原图漏掉一个非源点，意味着至少漏掉它的一个直接前驱。取补集并反转弧，恰得到“每一选中的非汇点须有选中的出邻点”的单邻居规则\cite{neighbor}。恰满目标从 $C$ 变为 $w(V)-C$，件数从 $k$ 变为 $N-k$，可行集逐一对应。因此，定理 \ref{thm:exact} 的三连续重量恰满困难性也传到反向类。可把独立集实例限于至少三条边，以保证新容量足够装入任一单件。预算不等号会随取补而翻转，式 \eqref{eq:ratios} 的乘法近似保证不由这一双射直接转移。
+
+\subsection*{复算范围}
+十三个验证程序各用原图的直接前驱规则、独立穷举或精确证书作参照。下列数字是容量、参数或模型组合的检查次数，各行可重复使用相同图。平面分层的逐项数据见随稿记录。
+\begin{center}\small\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+对象 & 规模与单位 & 比较内容与结果\\ \midrule
+恰满判定 & 1,099 个简单图 & 两种构造各核对 5,405 个目标\\
+双重量配额 & 1,372,456 次判定 & 比较配额算法与直接枚举\\
+有限秩等五组算法 & 14,729 次容量比较 & 含少量超重输出及二部图等情形\\
+无秩算法 & 两种输出模型 & 每种模型另做 350 次容量比较\\
+引理 \ref{lem:clip} 的最优值 & 2,174 个一致超图实例 & 遍历 $0\le k\le n$ 及两种赋重，共核对 25,872 次\\
+单段动态规划 & 1,212 个有序结构 & 精确算法与舍入算法各核对 4,848 次\\
+区间击中 & 500 份线性规划证书 & 核查可行性与最优性证书\\
+二部图归约 & 1,850 个目标 & 核对完全二部子图与恰满解的对应\\
+等和交换 & 115,646 对有界多重集 & 每对均找到等和的非空子多重集\\
+重量谱 & 4,165 个小有向图 & 共核对 12,495 组重量谱\\
+计数与电路 & 10,132 个计数层 & 另有 2,214 次可分解电路装包比较\\ \bottomrule
+\end{tabularx}
+\end{center}
+源码包含两种语言的可编辑稿、全部程序、运行说明与逐程序输出。有限枚举检验实现与归约的取值，定理的全称断言由正文证明给出。区间程序的小例求解器用有理数单纯形和原始—对偶证书，位复杂度结论可采用多项式时间线性规划。电路验证使用小例编译器，通用规模界来自 \cite{capelli}。
+
+
+\phantomsection\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}\small\referencefont\raggedright
+\bibitem{gmt} L. Gourvès, J. Monnot and L. Tlilane. Subset sum problems with digraph constraints. \emph{Journal of Combinatorial Optimization} \textbf{36} (2018), 937–964. \href{https://doi.org/10.1007/s10878-018-0262-1}{doi:10.1007/s10878-018-0262-1}.
+\bibitem{gkr} F. Gurski, D. Komander and C. Rehs. Solutions for subset sum problems with special digraph constraints. \emph{Mathematical Methods of Operations Research} \textbf{92} (2020), 401–433. \href{https://doi.org/10.1007/s00186-020-00718-6}{doi:10.1007/s00186-020-00718-6}.
+\bibitem{be} R. Bar-Yehuda and S. Even. A linear-time approximation algorithm for the weighted vertex cover problem. \emph{Journal of Algorithms} \textbf{2} (1981), 198–203. \href{https://doi.org/10.1016/0196-6774(81)90020-1}{doi:10.1016/0196-6774(81)90020-1}.
+\bibitem{kr} S. Khot and O. Regev. Vertex cover might be hard to approximate to within $2-\epsilon$. \emph{Journal of Computer and System Sciences} \textbf{74} (2008), 335–349. \href{https://doi.org/10.1016/j.jcss.2007.06.019}{doi:10.1016/j.jcss.2007.06.019}.
+\bibitem{dgkr} I. Dinur, V. Guruswami, S. Khot and O. Regev. A new multilayered PCP and the hardness of hypergraph vertex cover. \emph{SIAM Journal on Computing} \textbf{34} (2005), 1129–1146. \href{https://doi.org/10.1137/S0097539704443057}{doi:10.1137/S0097539704443057}.
+\bibitem{kms} S. Khot, D. Minzer and M. Safra. On independent sets, 2-to-2 games and Grassmann graphs. \emph{Theory of Computing} \textbf{21} (2025), art. 10, 1–55. \href{https://doi.org/10.4086/toc.2025.v021a010}{doi:10.4086/toc.2025.v021a010}.
+\bibitem{vc26} OpenAI. The Factor-Two Hardness Threshold for Vertex Cover. Preprint, 23 September 2026. \href{https://github.com/openai/math/tree/main/preprints/The-Factor-Two-Hardness-Threshold-for-Vertex-Cover-September-23-2026}{Manuscript}. \href{https://github.com/openai/math/blob/main/lean/docs/102.md}{Formalization statement}.
+\bibitem{ug26} OpenAI. The Unique Games Theorem. Preprint, 23 September 2026. \href{https://github.com/openai/math/tree/main/preprints/The-Unique-Games-Theorem-September-23-2026}{Manuscript}.
+\bibitem{bgms} S. Ben-David, E. Grant, W. Ma and M. Sharpe. The approximability and integrality gap of interval stabbing and independence problems. In \emph{24th Canadian Conference on Computational Geometry (CCCG)}, 2012, pp. 47–52. \href{https://www.columbia.edu/~wm2428/papers/interval_stabbing.pdf}{Proceedings paper}.
+\bibitem{hsu} W.-L. Hsu and R. M. McConnell. PC trees and circular-ones arrangements. \emph{Theoretical Computer Science} \textbf{296} (2003), 99–116. \href{https://doi.org/10.1016/S0304-3975(02)00435-8}{doi:10.1016/S0304-3975(02)00435-8}.
+\bibitem{lin} B. Lin. The parameterized complexity of the $k$-biclique problem. \emph{Journal of the ACM} \textbf{65} (2018), art. 34, 1–23. \href{https://doi.org/10.1145/3212622}{doi:10.1145/3212622}.
+\bibitem{mm} M. Milanič and J. Monnot. The exact weighted independent set problem in perfect graphs and related classes. \emph{Electronic Notes in Discrete Mathematics} \textbf{34} (2009), 317–322. \href{https://doi.org/10.1016/j.endm.2009.11.052}{doi:10.1016/j.endm.2009.11.052}.
+\bibitem{special} S. Goebbels, F. Gurski and D. Komander. The knapsack problem with special neighbor constraints. \emph{Mathematical Methods of Operations Research} \textbf{95} (2022), 1–34. \href{https://doi.org/10.1007/s00186-021-00767-5}{doi:10.1007/s00186-021-00767-5}.
+\bibitem{ps} U. Pferschy and J. Schauer. Approximation of knapsack problems with conflict and forcing graphs. \emph{Journal of Combinatorial Optimization} \textbf{33} (2017), 1300–1323. \href{https://doi.org/10.1007/s10878-016-0035-7}{doi:10.1007/s10878-016-0035-7}.
+\bibitem{capelli} F. Capelli. Understanding the complexity of \#SAT using knowledge compilation. In \emph{32nd Annual ACM/IEEE Symposium on Logic in Computer Science (LICS)}, 2017, pp. 1–10. \href{https://doi.org/10.1109/LICS.2017.8005121}{doi:10.1109/LICS.2017.8005121}.
+\bibitem{amc} A. Kimmig, G. Van den Broeck and L. De Raedt. Algebraic model counting. \emph{Journal of Applied Logic} \textbf{22} (2017), 46–62. \href{https://doi.org/10.1016/j.jal.2016.11.031}{doi:10.1016/j.jal.2016.11.031}.
+\bibitem{scholes} J. Scholes. Solution to Problem A4 of the 1993 Putnam Competition. Online solution, 12 December 1998. \href{https://prase.cz/kalva/putnam/psoln/psol934.html}{Author manuscript}.
+\bibitem{paw} J. Pawlewicz. Multiple-choice knapsack with small items. In \emph{34th Annual European Symposium on Algorithms (ESA), LIPIcs 388}, 2026, pp. 29:1–29:12. \href{https://doi.org/10.4230/LIPIcs.ESA.2026.29}{doi:10.4230/LIPIcs.ESA.2026.29}.
+\bibitem{ak} P. Alimonti and V. Kann. Some APX-completeness results for cubic graphs. \emph{Theoretical Computer Science} \textbf{237} (2000), 123–134. \href{https://doi.org/10.1016/S0304-3975(98)00158-3}{doi:10.1016/S0304-3975(98)00158-3}.
+\bibitem{dmw} V. Dujmović, P. Morin and D. R. Wood. Layered separators in minor-closed graph classes with applications. \emph{Journal of Combinatorial Theory, Series B} \textbf{127} (2017), 111–147. \href{https://doi.org/10.1016/j.jctb.2017.05.006}{doi:10.1016/j.jctb.2017.05.006}.
+\bibitem{kor} T. Korhonen. A single-exponential time 2-approximation algorithm for treewidth. In \emph{62nd Annual IEEE Symposium on Foundations of Computer Science (FOCS 2021)}, 2022, pp. 184–192. \href{https://doi.org/10.1109/FOCS52979.2021.00026}{doi:10.1109/FOCS52979.2021.00026}.
+\bibitem{gj} M. R. Garey and D. S. Johnson. The rectilinear Steiner tree problem is NP-complete. \emph{SIAM Journal on Applied Mathematics} \textbf{32} (1977), 826–834. \href{https://doi.org/10.1137/0132071}{doi:10.1137/0132071}.
+\bibitem{marx} D. Marx. On the optimality of planar and geometric approximation schemes. In \emph{48th Annual IEEE Symposium on Foundations of Computer Science (FOCS)}, 2007, pp. 338–348. \href{https://doi.org/10.1109/FOCS.2007.26}{doi:10.1109/FOCS.2007.26}.
+\bibitem{vadhan} S. P. Vadhan. The complexity of counting in sparse, regular, and planar graphs. \emph{SIAM Journal on Computing} \textbf{31} (2001), 398–427. \href{https://doi.org/10.1137/S0097539797321602}{doi:10.1137/S0097539797321602}.
+\bibitem{neighbor} G. Borradaile, B. Heeringa and G. Wilfong. The knapsack problem with neighbour constraints. \emph{Journal of Discrete Algorithms} \textbf{16} (2012), 224–235. \href{https://doi.org/10.1016/j.jda.2012.04.011}{doi:10.1016/j.jda.2012.04.011}.
+\bibitem{kexp} S. Khot, D. Minzer and M. Safra. Pseudorandom sets in Grassmann graph have near-perfect expansion. \emph{Annals of Mathematics} \textbf{198} (2023), 1–92. \href{https://doi.org/10.4007/annals.2023.198.1.1}{doi:10.4007/annals.2023.198.1.1}.
+\end{thebibliography}
+\end{document}

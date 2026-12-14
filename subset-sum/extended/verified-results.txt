@@ -1,0 +1,95 @@
+verify_compiled_horn.py
+directed graphs / beta-acyclic scopes / cyclic digraphs among them: 369 213 113
+circuit packings against enumeration / strictly inexact scaled returns: 2214 345
+
+verify_core.py
+All loopless digraphs, orders 1..4 / cyclic graphs / weight assignments / trie subset tests: 4165 3593 12495 66066
+Seeded larger spectra / cyclic among them: 200 36
+Bipartite two-consecutive-weight reduction, graphs / exact count targets: 1099 4306
+Bounded subset-sum tail routine / direct comparison targets: 32826
+
+verify_extension.py
+Pairs of bounded multisets: 115646
+Graphs / parity and consecutive targets / center-one targets / brute clone graphs: 1099 5405 4306 11
+Stars / cardinality strata / weight assignments / half-approx budgets / arity-one DP and FPTAS / small-center PTAS: 1303 10132 3909 80403 945 3909
+Direct checks of the reversed one-neighbour complement correspondence: 151178
+Arity-one instances with 31 items / strictly inexact trimmed solutions: 48 38
+Feasibility and cardinality checks on uniform-sampler outputs: 720
+
+verify_ordered_inputs.py
+linear/circular one-interval ordered shapes / exact budgets / scaled budgets / strictly inexact scaled: 1212 4848 4848 47
+single-input exact-fill equivalence / budget comparisons: 2264
+certified weighted interval LPs / families containing an edge larger than d: 500 396
+ordered packing budget comparisons / strictly suboptimal: 450 10
+
+verify_overweight.py
+structures, overweight instances, suboptimal returns, lowest ratio: 51 24972 8017 1/2
+all labeled rank-specific uniform hypergraphs up to four vertices: 124
+
+verify_planar.py
+Frozen-input witness example, C=5: correct optimum 4, naive optimum 3.
+Tiny planar shapes / certified frozen spectra / budget and q tests / strict losses: 1302 11718 80295 2802
+Explicit planar families / assignments / rounded residual spectra / budget and q tests / strict exact-shift losses: 7 14 126 16797 1059
+Actual trimming on 4x4 grid: reachable totals discarded across shifts / strict losses / checked budgets: 1148 60303 80237
+
+verify_planar_profits.py
+Planar split-order shapes (0--5 leaves): 213
+Independent cost/profit instances / shifts / strictly inexact profit rounding / zero optimum / infeasible item occurrences / strictly inexact final answers: 458 2086 40 36 432 15
+
+verify_rank_reductions.py
+rank-specific uniform hypergraphs / capacity-model identities: 2174 25872
+bipartite graphs / balanced targets / positive targets (full certificate sets compared): 682 1850 873
+weighted rank-cover tests by rank / exact bipartite cuts: {2: 373, 3: 345, 4: 332} 1050
+
+verify_rank_thresholds.py
+ordered rank-two shapes through six vertices: 192
+fitting budget tests / suboptimal / lowest observed nonzero-OPT ratio: 9751 119 17/19
+general budget tests / suboptimal / lowest observed nonzero-OPT ratio: 2226 4 11/13
+exceptions budget tests / suboptimal / lowest observed nonzero-OPT ratio: 2122 0 1
+bipartite budget tests / suboptimal / lowest observed nonzero-OPT ratio: 390 12 76/83
+cheap_high_rank budget tests / suboptimal / lowest observed nonzero-OPT ratio: 240 4 69/71
+matching family, rank / blocks / model / ratio: 2 4 fitting 7/8
+matching family, rank / blocks / model / ratio: 2 4 general 3/4
+matching family, rank / blocks / model / ratio: 2 10 fitting 17/20
+matching family, rank / blocks / model / ratio: 2 10 general 7/10
+matching family, rank / blocks / model / ratio: 2 24 fitting 121/144
+matching family, rank / blocks / model / ratio: 2 24 general 49/72
+matching family, rank / blocks / model / ratio: 3 4 fitting 17/20
+matching family, rank / blocks / model / ratio: 3 4 general 7/10
+matching family, rank / blocks / model / ratio: 3 10 fitting 41/50
+matching family, rank / blocks / model / ratio: 3 10 general 16/25
+matching family, rank / blocks / model / ratio: 3 24 fitting 97/120
+matching family, rank / blocks / model / ratio: 3 24 general 37/60
+matching family, rank / blocks / model / ratio: 4 4 fitting 47/56
+matching family, rank / blocks / model / ratio: 4 4 general 19/28
+matching family, rank / blocks / model / ratio: 4 10 fitting 113/140
+matching family, rank / blocks / model / ratio: 4 10 general 43/70
+matching family, rank / blocks / model / ratio: 4 24 fitting 89/112
+matching family, rank / blocks / model / ratio: 4 24 general 33/56
+unrestricted unified-cover budget comparisons / strictly suboptimal: {'fitting': (350, 22), 'general': (350, 63)}
+all rank-sensitive checks passed
+
+verify_source_paths.py
+Planar order-respecting DAGs / layer-modulus families / shifts / projected solutions / weighted capacity tests: 1098 4387 18278 295826 77051
+Disabled-head counterexample and 32-vertex planar fan checked.
+Four planar oriented grids checked: band radius 1 and unbounded-family source distance.
+Independent-cost, independent-profit band tests (graphs / capacities): 1098 10038
+
+verify_ssgw.py
+input graphs, exact-fill targets: (1099, 6504)
+stars with shortcuts, weight-type assignments, quota pairs: (1303, 75589, 1372456)
+four-vertex path optimum 31 exact fills 0
+three-leaf star optimum 32 exact fills 1
+
+verify_three_quarters.py
+all structures through 6 vertices, 3 assignments each: 213 639
+capacities, strict suboptimal results, lowest tested ratio: 13841 100 4/5
+hypergraph optimum identities: 350
+tight family n, algorithm weight, optimum: 6 21 23
+tight family n, algorithm weight, optimum: 8 27 31
+tight family n, algorithm weight, optimum: 12 39 47
+tight family n, algorithm weight, optimum: 24 75 95
+tight family n, algorithm weight, optimum: 32 99 127
+
+verify_treewidth.py
+Shortcut graph decomposition: structures / width at most one / width above one: 1303 964 339

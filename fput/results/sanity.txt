@@ -1,0 +1,4 @@
+dt=0.04 max momentum error=0.0142415802 total momentum residual=1.39e-15 stretch residual=9.44e-16
+dt=0.02 max momentum error=0.00355905194 total momentum residual=4.47e-15 stretch residual=8.33e-16
+dt=0.01 max momentum error=0.000889674886 total momentum residual=3.61e-16 stretch residual=3e-15
+U statistic explicit pair-sum residual 7.993605777301127e-15

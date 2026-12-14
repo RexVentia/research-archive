@@ -1,0 +1,5 @@
+﻿decomposition,component,value_yuan,formula,share_of_actual_savings_percent,reference_price_yuanmwh,pv_opportunity_price_yuanmwh
+production_and_pv,生产时移贡献,4976162.412483628,sum_t c_t*(p_B0-p_B1)*dt,91.26515857562198,,100.0
+production_and_pv,光伏替代贡献（含时序重排）,476260.4947316945,sum_t (c_t-c_pv)*(u_B1-u_B0)*dt,8.734841424377503,,100.0
+flat_reference,现场光伏增量价值（平段价基准）,1172991.0201449993,(c_ref-c_pv)*sum_t(u_B1-u_B0)*dt,21.51320688262728,350.0,100.0
+flat_reference,购电时段结构变化收益,4279431.887070316,sum_t(c_t-c_ref)*(g_B0-g_B1)*dt,78.48679311737207,350.0,100.0

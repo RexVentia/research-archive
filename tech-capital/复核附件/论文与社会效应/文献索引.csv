@@ -1,0 +1,9 @@
+ID,作者,发表于,研究及识别,适用边界,链接
+L1,Ofek 与 Richardson,Journal of Finance 2003,互联网股估值及限售股解禁机制,实证解释涉及卖空约束及样本期,https://doi.org/10.1111/1540-6261.00560
+L2,Paul Schultz,Journal of Finance 2008,以横截面和共同价格变动重新检验解禁解释,解禁效应与行业共同下跌不能合并归因,https://doi.org/10.1111/j.1540-6261.2008.01318.x
+L3,Pástor 与 Veronesi,American Economic Review 2009,技术扩散不确定性与资产价格的一般均衡模型,模型解释并未识别中国AI资产的内在价值,https://doi.org/10.1257/aer.99.4.1451
+L4,Brynjolfsson、Rock 与 Syverson,American Economic Journal Macroeconomics 2021,通用技术及组织无形资产的生产率J曲线,现时产出指标可能遗漏互补投入及日后收益,https://doi.org/10.1257/mac.20180386
+L5,Couture、Faber、Gu 与 Liu,American Economic Review Insights 2021,中国农村电商项目的随机试验及行政记录,收益集中于部分家庭且物流条件有影响,https://doi.org/10.1257/aeri.20190382
+L6,Beraja、Yang 与 Yuchtman,Review of Economic Studies 2023,中国人脸识别企业与政府采购合同及数据获取,适用该行业，生成式AI市场需要另行验证,https://doi.org/10.1093/restud/rdac056
+L7,Cui 等,Management Science 2026,三项软件开发现场实验合计4867名开发者且汇总任务数提高26.08%,企业环境与工具版本限制外推,https://doi.org/10.1287/mnsc.2025.00535
+L8,Becker、Rush、Barnes 与 Rein,arXiv 预印本 2025,16名熟悉仓库的开发者246项任务随机允许使用早期工具且耗时增加19%,按任务耗时和已完成任务数量属于不同指标,https://arxiv.org/abs/2507.09089

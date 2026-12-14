@@ -1,0 +1,9 @@
+﻿start,end,group,return_low_pct,return_high_pct
+2000-12-29,2002-12-31,SOHU,169.4581,169.4581
+2000-12-29,2002-12-31,NTES,274.2148,274.2148
+2000-12-29,2002-12-31,SINA,108.3924,108.3924
+2000-12-29,2002-12-31,CDC price bounds (no cash dividend in period),-96.9157,-34.1851
+2000-12-29,2002-12-31,SOHU+NTES (subsequently publicly traded),221.8365,221.8365
+2000-12-29,2002-12-31,SOHU+NTES+SINA (including subsequently privatized),184.0218,184.0218
+2000-12-29,2002-12-31,SOHU+NTES+SINA+CDC (including later Chapter 11),113.7874,129.47
+2000-12-29,2002-12-31,Nasdaq Composite price index,-45.9421,-45.9421

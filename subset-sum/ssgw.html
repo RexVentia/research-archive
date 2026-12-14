@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>传递约简为星的弱约束子集和问题</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html,body { margin:0; background:white; color:#1d2c31; }
+body { font-family:"Noto Serif CJK SC","DejaVu Serif",serif;
+       font-size:10.5pt; line-height:1.70; text-rendering:optimizeLegibility; }
+.page { width:210mm; height:297mm; padding:13mm 19mm 15mm; position:relative;
+        break-after:page; background:white; }
+.page:last-child { break-after:auto; }
+header,footer,.meta,.kicker,th,.section-title { font-family:"Noto Sans CJK SC",sans-serif; }
+header,footer { font-size:8pt; color:#51666c; letter-spacing:.025em; display:flex;
+                align-items:center; justify-content:space-between; }
+header { border-bottom:0.6pt solid #9cadb1; padding-bottom:2.3mm; margin-bottom:6mm; }
+footer { position:absolute; bottom:9mm; left:19mm; right:19mm;
+         border-top:.55pt solid #c5cecf; padding-top:1.8mm; }
+main { display:flow-root; }
+h1,h2,h3 { color:#113d46; font-family:"Noto Sans CJK SC",sans-serif; }
+h1 { font-size:22pt; line-height:1.35; margin:0 0 2.0mm; font-weight:700; letter-spacing:-.025em; }
+.sub { margin:0 0 5mm; font-family:"Liberation Serif","Noto Serif CJK SC",serif;
+       color:#41646a; font-size:12pt; line-height:1.2; }
+h2 { margin:4mm 0 1.6mm; font-size:14pt; line-height:1.4; }
+main>h2:first-child { margin-top:0; }
+h3 { margin:3mm 0 1mm; font-size:11.1pt; }
+p { margin:0 0 2mm; }
+.math, .eq { font-family:"Liberation Serif","Noto Serif CJK SC",serif; }
+.math { white-space:nowrap; font-size:1.10em; }
+.eq { display:block; text-align:center; font-size:13.2pt; line-height:1.5;
+      color:#123d44; padding:1.1mm 0; margin:1.3mm 0 2mm; }
+sub, sup { font-size:.72em; line-height:0; }
+.thm { background:#f0f5f4; border-left:2.3pt solid #306f70;
+       padding:2.3mm 3.5mm; margin:2.6mm 0 3.0mm; }
+.thm p:last-child,.refs p:last-child { margin-bottom:0; }
+strong { font-weight:700; }
+table { width:100%; border-collapse:collapse; margin:2.3mm 0 2.3mm; font-size:9.5pt; line-height:1.5; }
+th,td { text-align:left; padding:1.45mm 2.1mm; vertical-align:top; }
+thead { border-top:.8pt solid #63848a; border-bottom:.55pt solid #9db0b4; color:#244c52; }
+tbody tr { border-bottom:.45pt solid #d9e1e1; }
+.num { text-align:right; font-variant-numeric:tabular-nums; }
+.fig { margin:1.5mm 0 1.5mm; text-align:center; }
+.fig svg { display:block; width:100%; height:27mm; }
+.cap,.small { font-size:9pt; line-height:1.55; color:#354c52; }
+.refs { padding-top:1mm; font-family:"Liberation Serif","Noto Serif CJK SC",serif;
+        font-size:10pt; line-height:1.37; }
+.refs p { padding-left:5.5mm; text-indent:-5.5mm; margin-bottom:1.7mm; }
+a { color:#285d68; text-decoration:none; }
+code { font-size:8.6pt; font-family:"DejaVu Sans Mono",monospace; }
+.nowrap { white-space:nowrap; }
+</style></head><body><section class="page"><header><span>组合优化 · 弱约束子集和</span><span>研究短稿 · 2026 年 11 月 26 日</span></header><main>
+<h1>传递约简为星的弱约束子集和问题</h1>
+<p class="sub">Weakly constrained subset sum on digraphs with a star transitive reduction</p>
+<p><strong>摘要</strong>　Gurski、Komander 与 Rehs 给出了极小串并联有向图上的伪多项式算法，并在结尾提出向一般串并联有向图推广的问题 [1]。本文给出一个保持解数的独立集归约。即使有向图的传递约简是一颗星，物品只有三种正整数重量时，恰好装满问题仍是强 NP 完全的。在同一图类上，至多两种重量时，按各类选取数量进行判定可以在多项式时间内求出最优值。</p>
+<h2>1　问题与图类</h2>
+<p>给定有向无环图 <i>D</i>、正整数重量 <i>w(v)</i> 和容量 <i>C</i>。选择集合 <i>S</i> 以最大化不超过 <i>C</i> 的总重量。弱约束子集和（SSGW）规定，对每个具有入邻点的顶点，其全部<strong>直接入邻点</strong>都被选择时，该顶点也必须被选择。入度为零的源点可自由选择。定义见 [1, §2]。</p>
+<p>本文沿用 [1, 定义 4] 的串并联有向图，即与某个极小串并联有向图具有相同传递闭包的有向图。传递约简保留所有可达关系，并删去可由较长有向路径替代的弧。弱约束直接读取弧的端点，因而对这类删边敏感。</p>
+<div class="thm"><p><strong>定理 1</strong>　对传递约简为有向星的图，即使重量只有三种取值（数值可随实例变化），判定能否恰好装满容量仍是强 NP 完全的。因此除非 P = NP，一般串并联有向图上的 SSGW 没有伪多项式精确算法。</p></div>
+<h2>2　独立集归约</h2>
+<p>给定简单无向图 <i>H</i>，有 <i>n</i> 个顶点、<i>m</i> 条边，目标为大小 <i>k</i> 的独立集。可取 <i>m</i> ≥ 1 且 1 ≤ <i>k</i> ≤ <i>n</i>。设 <i>M</i> = <i>m</i> + 1。为每个顶点建立输入点 <i>x</i><sub>v</sub>，为每条边建立检查点 <i>y</i><sub>e</sub>，另设中心 <i>z</i>。</p>
+<table><thead><tr><th>物品</th><th>数量</th><th>单件重量</th><th>直接入邻点</th></tr></thead><tbody>
+<tr><td>输入点 <i>x</i><sub>v</sub></td><td><i>n</i></td><td><i>M</i></td><td>无</td></tr>
+<tr><td>中心 <i>z</i></td><td>1</td><td>(<i>n</i> + 1)<i>M</i></td><td>全部输入点</td></tr>
+<tr><td>检查点 <i>y</i><sub>e</sub>，<i>e</i> = {<i>u</i>, <i>v</i>}</td><td><i>m</i></td><td>1</td><td><i>z</i>、<i>x</i><sub>u</sub>、<i>x</i><sub>v</sub></td></tr>
+</tbody></table>
+<div class="eq">C = (n + 1 + k)M.</div>
+<p>每条输入点到检查点的直达弧，都能由经 <i>z</i> 的两步路径替代。其余弧没有替代路径。约简恰为以 <i>z</i> 为中心的星。约简也可将输入点并联、中心、检查点并联这三层依次串联得到，因此实例属于原问题指定的图类。</p>
+</main><footer><span>组合优化 · 弱约束子集和</span><span>1 / 3</span></footer></section><section class="page"><header><span>组合优化 · 弱约束子集和</span><span>研究短稿 · 2026 年 11 月 26 日</span></header><main>
+<h2>2　独立集归约（续）</h2>
+<p><strong>证明。</strong> 假设一个可行集合的重量等于 <i>C</i>。对 <i>M</i> 取模，等式左侧的余数等于所选检查点数模 <i>M</i>。检查点总共只有 <i>M</i> − 1 个，因此必须恰选零个。全部输入点合计也只有 <i>nM</i>，故必须选择中心，并恰选 <i>k</i> 个输入点。一旦选中某条边的两个端点，它的检查点便具备全部三个前驱而被强制选中。于是这 <i>k</i> 个输入点对应一个独立集。</p>
+<p>反过来，取任意一个大小为 <i>k</i> 的独立集，选择对应输入点和中心。每个检查点至少有一个端点前驱未选，全部弱约束均成立，总重正好是 <i>C</i>。两个方向互为逆映射。构造有 <i>n</i> + <i>m</i> + 1 个顶点、<i>n</i> + 3<i>m</i> 条弧，容量至多 (2<i>n</i> + 1)(<i>m</i> + 1)。独立集判定是 NP 完全问题 [2]，而给定一个集合可以直接检验重量与全部前驱条件，因此恰好装满是强 NP 完全的。证毕。</p>
+<h2>3　至多两种重量时的精确算法</h2>
+<div class="thm"><p><strong>定理 2</strong>　若传递约简为星，图有 <i>N</i> 个顶点、<i>L</i> 条弧且至多有两种正整数重量，则 SSGW 可在 <span class="math">O(N(N + L) + N²)</span> 次基本图操作与整数算术操作内求解。运算次数与容量的数值无关。</p></div>
+<p>中心记为 <i>z</i>，入向叶集合记为 <i>I</i>，出向叶集合记为 <i>O</i>。附加弧只可能从 <i>I</i> 指向 <i>O</i>。混合朝向下，<i>z</i> 是唯一同时有入弧和出弧的点。单向星可由无向度确定中心，至多两个点可直接枚举。把中心所属重量类记为 <i>A</i>，另一类为 <i>B</i>，类大小为 <i>N</i><sub>A</sub>、<i>N</i><sub>B</sub>。逐个判断配额 (<i>a</i>, <i>b</i>) 能否实现。</p>
+<p><strong>闭包。</strong> 从必选集合 <i>F</i> 出发，按拓扑序扫描，遇到有前驱且前驱已全选的点就加入，得到最小弱闭集 <span class="math">cl(F)</span>。若把某重量类全选，闭包决定另一类的最少件数。其余点按逆拓扑序逐个加入，后继已经在集合中，每一步仍弱闭，直至所有点入选。因此从这个最少件数到该类总数均可实现。此论证也处理只有一种重量的情形。</p>
+<p><strong>两个配额均未满。</strong> 若 <i>I</i> 为空，可略去中心。若 <i>I</i> 含 <i>B</i> 类点，可同时略去中心和这个点。若 <i>I</i> 非空、全属 <i>A</i> 且 <span class="math">N<sub>A</sub> − a ≥ 2</span>，可略去中心和任一入向叶。然后任意补足配额即可。中心的规则或者不触发，或者因源点身份而免除。每个出向叶都缺少中心这个前驱。</p>
+<p>剩下的情形满足 <span class="math">∅ ≠ I ⊆ A</span> 且 <span class="math">a = N<sub>A</sub> − 1</span>。恰有一个 <i>A</i> 类点 <i>v</i> 被略去，全部 <i>B</i> 类点都是汇点。对每个可能的 <i>v</i> 计算 <span class="math">F<sub>v</sub> = cl(A \ {v})</span>。若 <i>v</i> 又被闭包加入，排除该选择。其余情形下，<i>b</i> 只需至少达到 <span class="math">|F<sub>v</sub> ∩ B|</span>。任意补入 <i>B</i> 类汇点都不会改变其他点的前驱条件。对所有可用 <i>v</i> 取这个下界的最小值，若无可用者记为 ∞。必要性来自最小闭包，充分性来自补入汇点。</p>
+</main><footer><span>组合优化 · 弱约束子集和</span><span>2 / 3</span></footer></section><section class="page"><header><span>组合优化 · 弱约束子集和</span><span>研究短稿 · 2026 年 11 月 26 日</span></header><main>
+<h2>3　算法的运算量</h2>
+
+<p>预处理至多 <i>N</i> + 2 个闭包，每个耗时 <span class="math">O(N + L)</span>。随后每个配额对仅需常数次比较。在所有可行且不超容量的配额中取最大总重，即得最优值。上述选择、闭包和补入顺序亦可重建一组最优解。证毕。</p>
+<h2>4　八件物品的例子</h2>
+<p>四点路径与三叶星都有四个顶点、三条边。取 <i>k</i> = 3，两组背包的容量同为 32，输入点均重 4，中心重 20，三个检查点各重 1。两组的传递约简完全相同。</p>
+<figure class="fig"><svg viewBox="0 0 590 104" role="img" aria-label="路径可选两个互不相邻的点，三叶星可选三个"><title>四点路径与三叶星的独立集</title><g transform="translate(0,0)"><line x1="32" y1="48" x2="85" y2="48" stroke="#536b70" stroke-width="2.4"/><line x1="85" y1="48" x2="138" y2="48" stroke="#536b70" stroke-width="2.4"/><line x1="138" y1="48" x2="191" y2="48" stroke="#536b70" stroke-width="2.4"/><circle cx="32" cy="48" r="12" fill="#296b6b" stroke="#37585d" stroke-width="2"/><text x="32" y="52" font-family="DejaVu Sans" text-anchor="middle" font-size="12" fill="white">1</text><circle cx="85" cy="48" r="12" fill="white" stroke="#37585d" stroke-width="2"/><text x="85" y="52" font-family="DejaVu Sans" text-anchor="middle" font-size="12" fill="#334a50">2</text><circle cx="138" cy="48" r="12" fill="#296b6b" stroke="#37585d" stroke-width="2"/><text x="138" y="52" font-family="DejaVu Sans" text-anchor="middle" font-size="12" fill="white">3</text><circle cx="191" cy="48" r="12" fill="white" stroke="#37585d" stroke-width="2"/><text x="191" y="52" font-family="DejaVu Sans" text-anchor="middle" font-size="12" fill="#334a50">4</text><text x="114" y="100" font-size="13" text-anchor="middle" font-family="Noto Sans CJK SC" fill="#37585d">四点路径</text></g><g transform="translate(310,0)"><line x1="118" y1="47" x2="45" y2="54" stroke="#536b70" stroke-width="2.4"/><line x1="118" y1="47" x2="170" y2="18" stroke="#536b70" stroke-width="2.4"/><line x1="118" y1="47" x2="174" y2="75" stroke="#536b70" stroke-width="2.4"/><circle cx="118" cy="47" r="12" fill="white" stroke="#37585d" stroke-width="2"/><text x="118" y="51" font-family="DejaVu Sans" text-anchor="middle" font-size="12" fill="#334a50">1</text><circle cx="45" cy="54" r="12" fill="#296b6b" stroke="#37585d" stroke-width="2"/><text x="45" y="58" font-family="DejaVu Sans" text-anchor="middle" font-size="12" fill="white">2</text><circle cx="170" cy="18" r="12" fill="#296b6b" stroke="#37585d" stroke-width="2"/><text x="170" y="22" font-family="DejaVu Sans" text-anchor="middle" font-size="12" fill="white">3</text><circle cx="174" cy="75" r="12" fill="#296b6b" stroke="#37585d" stroke-width="2"/><text x="174" y="79" font-family="DejaVu Sans" text-anchor="middle" font-size="12" fill="white">4</text><text x="114" y="100" font-size="13" text-anchor="middle" font-family="Noto Sans CJK SC" fill="#37585d">三叶星</text></g></svg><figcaption class="cap">实心点各标出一个最大独立集。星的三个叶子可以同时入选。</figcaption></figure>
+<p>三叶星的一个恰满解是中心和三个叶子所对应的输入点，总重 32。四点路径的任意三个顶点都含一条边，恰满不可能。选择中心、两个输入点和三个检查点即可得到 31。</p>
+<h2>5　核验及相关工作</h2>
+<p>按弱约束定义穷举全部子集。在 1 至 5 个顶点的 1,099 张标号简单图上，6,504 个目标的恰满解数均等于对应独立集数。另对最多 7 个顶点、固定入叶和出叶次序的全部星形约简与可加弧组合，共 1,303 个结构、75,589 个重量分配，逐项核对 1,372,456 个配额对，均与定理 2 一致。复核脚本为 <code>verify_ssgw.py</code>。</p>
+<p>Gourvès 等已用边检查点把独立集转成一般有向无环图上的 SSGW [2]。本文继承这一约束，通过公共中心和取模使约简成为星，且所有重量均不超过容量。2022 年的邻居背包研究覆盖极小串并联图等图类 [3]。截至 2026-11-26，公开检索未找到本文图类上的同一强困难性定理与两种重量算法。首创性仍待独立核查。</p>
+<div class="refs">
+<p>[1] F. Gurski, D. Komander and C. Rehs. Solutions for subset sum problems with special digraph constraints. <i>Mathematical Methods of Operations Research</i> 92 (2020), 401–433. <a href="https://doi.org/10.1007/s00186-020-00718-6">DOI 10.1007/s00186-020-00718-6</a>.</p>
+<p>[2] L. Gourvès, J. Monnot and L. Tlilane. Subset sum problems with digraph constraints. <i>Journal of Combinatorial Optimization</i> 36 (2018), 937–964. <a href="https://doi.org/10.1007/s10878-018-0262-1">DOI 10.1007/s10878-018-0262-1</a>.</p>
+<p>[3] S. Goebbels, F. Gurski and D. Komander. The knapsack problem with special neighbor constraints. <i>Mathematical Methods of Operations Research</i> 95 (2022), 1–34. <a href="https://doi.org/10.1007/s00186-021-00767-5">DOI 10.1007/s00186-021-00767-5</a>.</p>
+</div>
+</main><footer><span>组合优化 · 弱约束子集和</span><span>3 / 3</span></footer></section></body></html>

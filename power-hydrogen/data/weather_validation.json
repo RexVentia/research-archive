@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "total_hours": 43824,
+  "expected_hours": 43824,
+  "first_interval_start": "2021-01-01 00:00:00",
+  "last_interval_start": "2025-12-31 23:00:00",
+  "missing_values": 0,
+  "duplicate_timestamps": 0,
+  "regular_hourly_spacing": true,
+  "all_numeric_values_finite": true,
+  "all_irradiance_nonnegative": true,
+  "raw_year_checks": [
+    {
+      "year": 2021,
+      "raw_records": 8808,
+      "processed_records": 8760,
+      "missing_numeric_values": 0,
+      "duplicate_raw_timestamps": 0,
+      "raw_first_label": "2020-12-31 00:00:00",
+      "raw_last_label": "2022-01-01 23:00:00"
+    },
+    {
+      "year": 2022,
+      "raw_records": 8808,
+      "processed_records": 8760,
+      "missing_numeric_values": 0,
+      "duplicate_raw_timestamps": 0,
+      "raw_first_label": "2021-12-31 00:00:00",
+      "raw_last_label": "2023-01-01 23:00:00"
+    },
+    {
+      "year": 2023,
+      "raw_records": 8808,
+      "processed_records": 8760,
+      "missing_numeric_values": 0,
+      "duplicate_raw_timestamps": 0,
+      "raw_first_label": "2022-12-31 00:00:00",
+      "raw_last_label": "2024-01-01 23:00:00"
+    },
+    {
+      "year": 2024,
+      "raw_records": 8832,
+      "processed_records": 8784,
+      "missing_numeric_values": 0,
+      "duplicate_raw_timestamps": 0,
+      "raw_first_label": "2023-12-31 00:00:00",
+      "raw_last_label": "2025-01-01 23:00:00"
+    },
+    {
+      "year": 2025,
+      "raw_records": 8808,
+      "processed_records": 8760,
+      "missing_numeric_values": 0,
+      "duplicate_raw_timestamps": 0,
+      "raw_first_label": "2024-12-31 00:00:00",
+      "raw_last_label": "2026-01-01 23:00:00"
+    }
+  ],
+  "annual_statistics": [
+    {
+      "year": 2021,
+      "hours": 8760,
+      "ghi_kwh_m2": 1799.721,
+      "gti_kwh_m2": 2141.7355999999995,
+      "temp_mean_c": 12.039326484018265,
+      "temp_min_c": -17.9,
+      "temp_max_c": 39.25,
+      "gti_max_wm2": 1082.1
+    },
+    {
+      "year": 2022,
+      "hours": 8760,
+      "ghi_kwh_m2": 1771.243,
+      "gti_kwh_m2": 2117.1279,
+      "temp_mean_c": 13.100542237442923,
+      "temp_min_c": -15.6,
+      "temp_max_c": 40.650000000000006,
+      "gti_max_wm2": 1105.0
+    },
+    {
+      "year": 2023,
+      "hours": 8760,
+      "ghi_kwh_m2": 1818.998,
+      "gti_kwh_m2": 2177.8595,
+      "temp_mean_c": 12.749771689497717,
+      "temp_min_c": -24.25,
+      "temp_max_c": 39.2,
+      "gti_max_wm2": 1114.2
+    },
+    {
+      "year": 2024,
+      "hours": 8784,
+      "ghi_kwh_m2": 1773.868,
+      "gti_kwh_m2": 2104.3559000000005,
+      "temp_mean_c": 12.8025956284153,
+      "temp_min_c": -20.9,
+      "temp_max_c": 39.7,
+      "gti_max_wm2": 1077.9
+    },
+    {
+      "year": 2025,
+      "hours": 8760,
+      "ghi_kwh_m2": 1827.295,
+      "gti_kwh_m2": 2172.7146000000002,
+      "temp_mean_c": 12.927054794520547,
+      "temp_min_c": -17.6,
+      "temp_max_c": 38.8,
+      "gti_max_wm2": 1105.4
+    }
+  ],
+  "validated_at_utc": "2026-10-01T11:04:11.372057+00:00"
+}

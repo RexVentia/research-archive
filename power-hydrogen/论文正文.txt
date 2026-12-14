@@ -1,0 +1,402 @@
+连续供氢约束下新疆并网光伏制氢的调峰边界与储氢价值
+
+摘要：【目的】确定连续工业供氢条件下并网光伏制氢场站的峰时购电边界、储氢容量与新增服务成本。【方法】将峰时购电上限转换为逐时产氢能力，结合累计缺口判据和线性规划，计算最低工作储氢容量及同容量经济基线上的增量费用。采用库车2021—2025年43,824小时第五代全球大气再分析（ERA5）数据，构建10 MW电解、12.5 MW光伏、100 kg/h连续交付算例，并设置两类库存规则作为运行对照。【结果】在无损耗、无爬坡的连续模型下，500 kg工作储氢可实现五年全部峰时零购电。仅依据时段和库存排程的R1逐时满足交付，2025年较恒定生产节省25.44%的供电机会成本；使用当期小时平均光伏的R0与全年优化分别节省26.09%和40.04%。无光伏支持时，峰时零购电的利用率上界为2/3；超过该值后，峰内光伏与连续补库共同决定储氢需求。67.5%利用率下，四个完整实际冬季的最大累计缺口为690.96—751.98 kg。200 kg储氢下，将峰时购电限制为3.3 MW使约715 MWh电量由普通峰转入尖峰，峰时总购电不变，年费用增加4.47万元。【结论】储氢需求由连续晚峰、峰间补库和年度产能共同约束。同容量经济基线可进一步识别功率承诺收紧产生的额外运行费用。
+
+关键词：新疆；光伏制氢；连续供氢；调峰；储氢容量；分时电价
+
+Peak-period import limits and hydrogen storage value for grid-connected photovoltaic hydrogen production in Xinjiang under continuous delivery requirements
+
+ABSTRACT: [Objective] This study determines peak-period grid import limits, working hydrogen storage requirements and incremental service costs for grid-connected photovoltaic hydrogen production under continuous industrial delivery. [Methods] Grid import limits are converted into hourly production capacity. A cumulative-deficit criterion and linear programming determine minimum storage and the additional operating cost relative to an economic baseline with the same storage capacity. The case uses 43,824 hourly ERA5 reanalysis records for Kuqa in 2021–2025, with a 10 MW electrolyzer, 12.5 MW photovoltaics and a constant demand of 100 kg/h. Two inventory rules provide operating benchmarks. [Results] Under lossless storage and continuous production without ramp limits, 500 kg of working storage achieves zero peak-period imports in all five years. Rule R1 uses the tariff calendar and inventory alone; it meets hourly delivery and reduces 2025 electricity opportunity cost by 25.44% relative to constant production. Rule R0, which uses current-hour mean photovoltaic availability, and full-year optimization reduce cost by 26.09% and 40.04%, respectively. Without photovoltaic support, the utilization ceiling for zero peak-period grid imports is two-thirds. Above this threshold, peak-period photovoltaic output and successive inventory replenishment determine storage requirements. At 67.5% utilization, four complete winters in the chronological record yield maximum cumulative deficits of 690.96–751.98 kg. With 200 kg of storage, a 3.3 MW peak import limit shifts approximately 715 MWh from ordinary to critical peak periods and adds CNY 44,688 annually, while total peak imports remain unchanged. [Conclusions] Storage requirements are jointly governed by the continuous evening peak, replenishment between peaks and annual production capacity. The economic baseline with the same storage capacity identifies the additional operating cost of a tighter power commitment.
+
+KEYWORDS: Xinjiang; photovoltaic hydrogen production; continuous hydrogen delivery; peak shaving; hydrogen storage; time-of-use tariff
+
+0 引言
+
+新疆新能源发展对发电与用电的时段匹配提出了更高要求。2024年新疆电网新能源发电量达1161.6亿kWh，风电和光伏利用率分别为93.4%和92.2%[1,2]。电解制氢将电力转化为工业原料，为负荷调节提供了新的用能场景。库车项目已配置光伏、电解制氢、储氢和输氢设施，可作为分析电力调节与连续供氢关系的工程参照[3,4]。
+
+连续供氢要求电解负荷调整与氢气交付保持协调。电解槽改变生产功率时，工作储氢承担产氢与用氢之间的时序缓冲。对于光伏与电网共同供电的场站，可承诺的峰时购电上限取决于电解功率、光伏出力、库存容量和峰间补库能力。因而，调峰能力的评估需要同时回答功率能降到多低、可以持续多久，以及期间如何维持氢气交付。
+
+已有研究从设备配置、供氢可靠性和运行调度考察电解制氢的灵活性。Zhang等分析电解槽超配的投资与运行费用权衡，Tsay和Qvist将连续工业供氢与电网运行和扩容联结，Park等研究制氢成本与供氢可靠性的关系[5,6,7]。Breunig等揭示逐时资源和储氢对稳定供氢地域差异的影响；Woerle等提取制造业需氢的代表周期，并通过累计产消平衡确定储氢容量[8,9]。Hamed等和Fede等进一步研究并网电解槽与工业供氢的滚动调度[10,11]。这些工作建立了设备配置、供需时序与运行经济性之间的联系。
+
+峰时负荷调节的经济评价还需区分电价诱导的自主响应与额外功率承诺。Johnsen等以机会成本描述电解制氢市场竞价，Barrios等指出制氢企业收益与电力系统成本可能呈现不同变化方向[12,13]。在相同设备和交付任务下设置经济运行基线，才能识别峰时购电上限进一步收紧所产生的费用，并分别评价最大购电功率与峰时电量的变化。
+
+本文研究新疆分时电价制度下连续供氢场站的峰时购电边界。基于循环累计缺口方法，将购电上限转换为逐时产氢能力，并由最大连续缺口确定最低工作储氢容量及其临界区间[14]。利用五年逐时气象、完整连续冬季和两类库存规则，分析连续晚峰、峰间补库及年度产能如何改变容量需求；在同容量经济基线下，进一步解释峰时总电量保持不变时仍会产生新增功率承诺费用的原因。
+
+1 研究数据与场站边界
+
+1.1 气象数据与光伏出力
+
+研究选取库车地区41.72°N、82.96°E为代表点，通过Open-Meteo获取欧洲中期天气预报中心第五代全球大气再分析资料（ERA5）的2021—2025年逐时气象。五年数据对应的网格中心均为41.75°N、83.00°E，名义空间分辨率为0.25°[15,16]。数据包括水平总辐射、法向直接辐射、散射辐射、倾斜面辐射和2 m气温。倾斜面辐射由Open-Meteo按各向同性天空模型计算，地面反照率取0.20，组件朝南、倾角35°。逐年请求包含相邻边界日，将辐射的前一小时平均值由结束时刻移至区间起点，气温取相邻整点均值，所有时刻统一为北京时间。
+
+处理后的序列包含43,824条连续小时记录：2024年为8784小时，其余各年为8760小时。各字段完整、时间戳唯一，直接使用原始辐射序列。五个气象年分别驱动完整年度调度，在统一制度和设备参数下比较年景影响；年度资源统计见表1。
+
+表1 公开气象与模型光伏出力的年度统计
+
+Table 1  Annual weather statistics and simulated photovoltaic generation
+
+年份 | 小时数 | 水平辐照/(kWh/m²) | 倾斜辐照/(kWh/m²) | 光伏发电/GWh
+
+2021 | 8760 | 1,799.7 | 2,141.7 | 21.735
+
+2022 | 8760 | 1,771.2 | 2,117.1 | 21.429
+
+2023 | 8760 | 1,819.0 | 2,177.9 | 22.039
+
+2024 | 8784 | 1,773.9 | 2,104.4 | 21.347
+
+2025 | 8760 | 1,827.3 | 2,172.7 | 21.937
+
+光伏出力按式（1）进行辐照和温度修正。额定容量Ppv为12.5 MW，标称工作电池温度（nominal operating cell temperature，NOCT）取45 °C[17]；算例的温度系数γ和综合折减系数κ分别设为−0.004/°C和0.86。式中G为倾斜面辐射，单位W/m²，Tair为气温。上述参数共同将逐时气象转换为场站可用光伏功率。季节平均出力与分时时段见补充图S1。
+
+(1) T_{c,t}=T_{air,t}+\frac{45-20}{800}G_t,\quad V_t=P_{pv}\min\{1,\max[0,\kappa\frac{G_t}{1000}(1+\gamma(T_{c,t}-25))]\}
+
+1.2 分时电价与用电成本口径
+
+按新发改规〔2023〕11号，08:00—11:00和19:00—24:00为峰时，04:00—08:00和13:00—17:00为谷时，其余为平时；峰、平、谷电能量价格乘数分别为1.75、1和0.25。夏季深谷和部分月份尖峰的具体时段见表2[18]。该制度自2023年10月1日起执行，本文将其统一用于五个气象年，以比较相同价格机制下的资源年景效应。
+
+表2 分时电能量乘数和算例到户变动电价
+
+Table 2  Time-of-use multipliers and assumed variable electricity prices
+
+时段类型 | 适用时段 北京时间 | 电能量乘数 | 算例电价/(元/kWh)
+
+平 | 00—04、11—13、17—19 | 1.00 | 0.3500
+
+谷 | 04—08、13—17 | 0.25 | 0.1625
+
+峰 | 08—11、19—24 | 1.75 | 0.5375
+
+深谷 | 5—8月14—16 | 0.10 | 0.1250
+
+尖峰 | 1、11、12月19—21；7月21—23 | 2.00 | 0.6000
+
+购电价格按ct=1000(cE mt+cF)计算，单位元/MWh，其中mt为分时乘数。算例将基准电能量价格cE、输配电等非浮动加项cF和现场光伏机会成本分别设为0.25、0.10和0.10元/kWh。三项价格用于构造统一比较情景，不作为实际到户电价；其中光伏机会成本计量将光伏电量用于制氢所放弃的其他用途价值。敏感性分析分别改变cE与光伏机会成本。各方案保持并网装机及容量费用相同，目标函数据此核算运行方式改变产生的变动费用。
+
+1.3 连续供氢与设备参数
+
+库车项目公开招标列明300 MW光伏和约240 MW电解功率。本文沿用1.25的容量比，设置12.5 MW光伏与10 MW电解模块[3]。工业端以100 kg/h连续用氢，平年交付量为876 t，电解额定产氢率为181.82 kg/h。交流电解系统比耗取55 kWh/kg，对应美国能源部（DOE）公布的液态碱性电解系统2022年技术状态[19]。功率与费用均以交流电解系统输入为计量边界，额外储输氢压缩、终端辅助负荷及配送作为边界外环节。工作储氢容量H为压力允许区间内可用于调度的氢量，不含垫底气。
+
+表3 基准参数及来源属性
+
+Table 3  Baseline parameters and sources
+
+参数 | 取值 | 来源或设定
+
+电解额定功率 | 10 MW | 场站模块化设定
+
+光伏额定容量 | 12.5 MW | 参照公开工程容量比
+
+连续需氢 | 100 kg/h | 工业交付情景
+
+交流电解系统比耗 | 55 kWh/kg | DOE技术状态；50、52、60敏感性
+
+工作储氢容量 | 0—1200 kg | 容量扫描
+
+电解负荷调节 | 0—10 MW连续 | 多模块聚合小时级近似
+
+库存损耗 | 基准0 | 敏感性0.01%/h
+
+爬坡约束 | 基准不设 | 0.5和0.2倍额定功率每小时压力测试
+
+投资折现参数 | 8%；20年；2%固定运维 | 仅用于增量投资上限换算
+
+2 连续供氢调度模型与储氢边界
+
+2.1 电氢守恒与峰时购电约束
+
+逐时决策变量包括电解功率pt、现场光伏供电ut、购电gt和小时末库存ht；光伏可用功率为Vt，电解额定功率为P，连续需氢为D。比耗ε的单位为MWh/kg，基准值为0.055。时间步长Δt=1 h，T为时段数，总时长为TΔt。电氢守恒及功率约束见式（2）—（4）。在基准价格下，购电边际成本高于光伏机会成本，给定电解负荷时优先利用现场光伏，其余光伏电量保留替代用途。
+
+(2) p_t=u_t+g_t,\quad 0\leq p_t\leq P,\quad 0\leq u_t\leq V_t,\quad g_t\geq0
+
+(3) h_t=(1-\lambda)h_{t-1}+\frac{p_t\Delta t}{\varepsilon}-D\Delta t,\quad 0\leq h_t\leq H,\quad h_T=h_0
+
+(4) g_t\leq \bar G\quad(t\in\mathcal{P}),\qquad |p_t-p_{t-1}|\leq rP\quad\mathrm{(sensitivity)}
+
+峰时时段集合𝒫包含每天8个峰时小时及其中的尖峰。Ḡ为全部峰时的购电上限；Ḡ=0时，峰内产氢由现场光伏供电。库存采用年度循环边界，初始库存由优化确定，年末恢复至相同值。基准模型将小时尺度的聚合电解负荷视为连续可调，并通过扩展情景分别考察爬坡和库存损耗。
+
+2.2 经济基线与服务增量成本
+
+供电机会成本C由电网购电费用和现场光伏机会价值构成，见式（5）。各方案的光伏固定投资及其他共同成本保持不变，比较集中于调度引起的费用差异；C/(DTΔt)表示单位氢交付量对应的供电费用。
+
+(5) \min C(H,\bar G)=\sum_{t=1}^{T}(c_tg_t+c_{pv}u_t)\Delta t
+
+设置三类方案：B0以恒定功率εD制氢，储氢容量为零；B1在给定H下最小化C；B2在相同H下进一步施加峰时购电上限Ḡ。B1相对B0的节省衡量储氢支持的可调运行收益，B2相对B1的费用增量衡量额外功率承诺的运行成本，见式（6）。
+
+(6) \Delta C(H,\bar G)=C_{B2}(H,\bar G)-C_{B1}(H)\geq0
+
+相同分时电价可能对应多个最低成本排程。B1采用词典序优化：先求得最优成本C*，再在C≤C*+0.01元的容差内最小化峰时最大购电功率，得到G0(H)。Ḡ≥G0(H)时，经济排程已满足功率承诺；进一步收紧Ḡ所增加的费用由ΔC表示。
+
+以平段价cᵣ=350元/MWh为核算参照，在年度电解用电相同的条件下，将总节省ΔCsave分为新增现场光伏的替代价值和购电时段调整收益，见式（7）。其中ΔEpv为B1相对B0增加的光伏用电量；第一项按平段替代价计量，第二项按各时段价格相对平段价的差额计量。两项之和恒等于B0与B1的费用差。
+
+(7) \Delta C_{save}=(c_r-c_{pv})\Delta E_{pv}+\sum_t(c_t-c_r)(g_{B0,t}-g_{B1,t})\Delta t
+
+2.3 最低工作储氢量的累计缺口判据
+
+累计缺口和序列峰值法可由供需时序确定连续供给系统的库存容量，重复周期用于识别跨边界的临界区间[14]。制氢配置研究也采用累计产消平衡计算给定生产轨迹的储氢需求[9]。本文将峰时购电上限转换为产氢能力序列，在生产可调条件下求得最低工作储氢容量，并定位达到最大累计缺口的连续区间。
+
+在无库存损耗、无爬坡和启停约束的连续模型中，给定Ḡ即可得到式（8）的逐时产氢上限。非峰时可通过电网补充用电，产氢能力由额定功率决定；峰时则同时受光伏出力与购电上限约束。
+
+(8) \bar q_t(\bar G)=\frac{P\,1_{t\notin\mathcal{P}}+\min(P,V_t+\bar G)\,1_{t\in\mathcal{P}}}{\varepsilon}
+
+以𝓘表示起点位于一个周期内、长度为1—T个时段、允许跨首尾连接的连续区间集合。若全年产能总量不足以覆盖全年需求，则任何储氢容量都无法满足交付；否则，最低工作储氢容量等于任意连续区间内最大累计供氢缺口。
+
+(9) \sum_{t=1}^{T}\bar q_t\Delta t\geq DT\Delta t,\qquad H_{min}(\bar G)=\max\left\{0,\max_{I\in\mathcal{I}}\sum_{t\in I}(D-\bar q_t)\Delta t\right\}
+
+对任一连续区间，产量与交付量之间的缺口须由进入区间时的库存补足，因此最大累计缺口给出容量下界。附录A构造的周期补库策略达到该下界，证明了判据的充分性。计算采用时间复杂度为O(T)的循环最大子段和算法，并与直接最小化H的线性规划（linear programming，LP）交叉验证。临界区间同时保留峰时持续时间、峰内光伏和峰间补库的信息，可用于解释容量约束的来源。
+
+定义需求等效利用率ρ=εD/P，用于衡量连续交付占用电解额定产能的程度。由年度产量充足条件得到峰时零购电的利用率上界，见式（10），其中|𝒫|为峰时小时数。超过该上界时，最大可产氢量小于全年交付量，库存扩容无法补足总量缺口。
+
+(10) \bar\rho=\frac{P(T-|\mathcal{P}|)+\sum_{t\in\mathcal{P}}\min(P,V_t)}{TP}
+
+2.4 求解与实验设计
+
+模型通过SciPy调用HiGHS求解[20]。各气象年均采用完整小时序列，2025年用于详细分析，2021—2024年用于同参数年景比较。工作储氢容量在0—1200 kg内扫描，峰时购电上限取4.4、3.3、2.2、1.1和0 MW。敏感性分析分别改变电解比耗、光伏容量、电能量基价、光伏机会成本、库存损耗和爬坡限值。全年优化使用给定的完整资源序列，作为确定性调度的费用基准；规则对照的信息条件见2.5节。
+
+容量判据通过手算边界、周期平移及48组随机序列与LP交叉验证。逐时调度记录用于独立复核电氢守恒、库存及功率约束，词典序基线通过5个手算和12个随机案例核对。冷启动和指定初末库存另作边界测试，验证配置与残差随数据和代码提供。
+
+2.5 规则对照与信息条件
+
+设置两类库存规则作为运行对照。R0以当期小时平均可用光伏、小时初库存和峰谷时段为输入：非峰时尽快补库至H，峰时采用现场光伏制氢，产量受剩余库存空间限制。式（11）使用Ḡ=0时的产氢上限；光伏优先供应电解，非峰时的电力缺口由电网补足。R0按给定的当期小时平均出力回放，后续小时光伏不参与本时段决策。
+
+(11) p_t^R=\min\left\{\varepsilon\bar q_t(0),\varepsilon\left[D+\frac{H-h_{t-1}}{\Delta t}\right]\right\},\quad u_t^R=\min(V_t,p_t^R)
+
+R1以峰谷时段和小时初库存为输入：峰时停止电解，非峰时在额定功率和库存空间允许范围内补库，见式（12）。其生产计划由时段与库存状态确定；光伏仅用于事后分配供电来源和计算费用。
+
+(12) p_t^{R1}=0\quad(t\in\mathcal{P}),\qquad p_t^{R1}=\min\left\{P,\varepsilon\left[D+\frac{H-h_{t-1}}{\Delta t}\right]\right\}\quad(t\notin\mathcal{P})
+
+两类规则均取H=500 kg，各年从零库存开始运行，并检验逐时交付、功率、库存边界及年末恢复。R1用于检验时段与库存结构能否独立维持供氢；R0进一步引入同期光伏，全年优化则使用完整资源序列，三者共同刻画排程与信息条件对费用的影响。
+
+3 结果与分析
+
+3.1 储氢容量与运行收益
+
+2025年光伏模拟发电量为21.937 GWh，连续供氢需电48.180 GWh。恒定生产方案B0的现场光伏供电份额为35.76%，峰时购电量为13.440 GWh。配置500 kg工作储氢后，经济方案B1实现峰时零购电，年度供电机会成本由13.617百万元降至8.165百万元，下降40.04%。谷平时补库与峰时消耗库存相配合，峰内光伏继续承担部分生产用电。
+
+表4 2025年主要运行方案比较
+
+Table 4  Comparison of operating strategies in 2025
+
+方案 | H/kg | 成本/百万元 | 峰时最大购电/MW | 峰时购电/GWh | 光伏份额/%
+
+B0恒定 | 0 | 13.617 | 5.500 | 13.440 | 35.76
+
+B1经济 | 200 | 10.448 | 5.500 | 5.801 | 42.77
+
+B2上限3.3 | 200 | 10.492 | 3.300 | 5.801 | 42.77
+
+B1经济 | 500 | 8.165 | 0.000 | 0.000 | 45.50
+
+B2上限0 | 500 | 8.165 | 0.000 | 0.000 | 45.50
+
+R0同期光伏 | 500 | 10.064 | 0.000 | 0.000 | 38.70
+
+R1时段库存 | 500 | 10.153 | 0.000 | 0.000 | 36.16
+
+B1经济 | 600 | 8.038 | 0.000 | 0.000 | 45.50
+
+500 kg储氢将现场光伏供电份额提高至45.50%，扩容至600 kg后该比例保持不变。各方案的年度电解用电和氢气交付量相同，因此500 kg之后的进一步节省来自购电时段调整。
+
+按式（7）分解，500 kg方案较B0增加现场光伏用电4.692 GWh，对应平段参照下的替代价值117.30万元；购电时段调整收益为427.94万元。两项分别占总节省的21.51%和78.49%，合计545.24万元。费用下降以购电向低价时段转移为主，光伏利用增加进一步扩大了节省。图1（a、b）给出相应的成本与峰时最大购电变化。
+
+图1 2025年工作储氢容量、运行成本与峰时购电约束增量成本
+
+Fig. 1  Storage capacity, operating cost and incremental cost of peak-period import limits in 2025
+
+[Figure main_fig01_capacity_cost_service.png]
+
+图1注：（a）经济调度B1的年供电机会成本；（b）B1在最优成本容差内可达到的最小峰时最大购电功率，竖虚线标示500 kg工作储氢；（c）不同工作储氢容量下，约束调度B2相对同容量B1的年增量成本，横轴由左向右表示峰时购电上限收紧。圆点及其他标记为离散计算情景，折线连接相邻可行点。
+
+3.2 峰时购电约束的增量成本
+
+200 kg储氢下，经济方案B1的峰时最大购电为5.500 MW。将购电上限收紧至3.3 MW后，年费用增加4.469万元，占同容量经济成本的0.428%，两方案峰时总购电量仍均为5.801 GWh。功率约束因而主要改变峰时内部的生产分配和库存周转。
+
+B2相对B1将715.011 MWh购电从普通峰转移至尖峰，平、谷及深谷电量基本不变。尖峰与普通峰的价差为62.5元/MWh，对应约4.469万元的年增量费用。小库存下，经济排程优先避开尖峰；统一峰时上限限制了普通峰集中生产的空间，部分产量随之移回尖峰。该机制同时解释了峰时总电量稳定和费用上升。图1（c）汇总不同储氢容量下的服务成本，图2以冬季单日展示这一调度机制。
+
+当H达到500 kg时，五个年份的经济方案B1均实现峰时零购电，施加相同上限的B2增量成本为零。此时，分时电价已驱动满足功率承诺的自主移峰。B1相对恒定生产的费用节省衡量可调运行收益，B2与B1的差额则衡量额外约束的运行代价。
+
+图2 200 kg工作储氢下的冬季单日购电与库存（2025年1月1日，北京时间）
+
+Fig. 2  Grid imports and hydrogen inventory on 1 January 2025 with 200 kg of working storage
+
+[Figure main_fig02_winter_mechanism.png]
+
+图2注：截取2025年全年优化轨迹中的1月1日00:00至1月2日00:00（北京时间），比较经济调度B1与峰时购电上限3.3 MW的B2。（a）电解单元逐小时购电功率；（b）工作库存，起点为小时初库存h0，其余点为各小时末库存h1至h24。浅灰和深灰分别表示普通峰时与尖峰时，购电功率按小时保持，库存点间以直线连接。
+
+3.3 供氢强度与储氢容量边界
+
+在100 kg/h连续需求下，五个年份的最低工作储氢容量均为500 kg。其决定因素是完全无光的5小时连续晚峰：峰时零购电时，这一时段的500 kg交付量全部由库存承担。早峰持续3小时，早晚峰之间的非峰产能足以补库，因此容量由连续晚峰而非每日8小时峰时总量决定。
+
+该容量边界可由峰谷时序推得。每天两段非峰各8小时，共16小时；完全依靠非峰生产时，利用率上界为16/24=2/3。临界产氢率为1.5D，从晚峰结束时零库存出发，库存依次经历“8小时补产后达到4小时需求量—3小时早峰后剩余1小时需求量—再次补产后达到5小时需求量—5小时晚峰后归零”。较低利用率可通过减少非峰生产保持可行。由此，利用率不超过2/3时，5小时需求量的储氢可覆盖任意无光序列；样本中的完全无光晚峰又使这一容量成为必要下界。
+
+随着供氢强度提高，峰间补库能力逐渐收紧。利用率为45%—65%时，最低储氢仍对应5小时需求量；升至67.5%后，五年所需储氢时长增至5.50—7.86小时，2025年容量达到964.34 kg。此时，决定容量的临界缺口区间由单次晚峰扩展为包含多次补库不足的连续时段。图3给出利用率变化下的跨年容量边界。
+
+表5 67.5%利用率下决定最低库存的连续区间
+
+Table 5  Critical deficit intervals under annual cyclic operation at 67.5% utilization
+
+年份 | 起点→同年终点（循环） | 时长/h | 最低工作储氢容量/kg
+
+2021 | 12-19 19:00→01-09 00:00 | 485 | 674.39
+
+2022 | 12-28 19:00→01-21 00:00 | 557 | 752.98
+
+2023 | 12-24 19:00→01-15 00:00 | 509 | 746.56
+
+2024 | 12-08 19:00→01-16 00:00 | 917 | 698.87
+
+2025 | 12-12 19:00→01-22 00:00 | 965 | 964.34
+
+表5按各气象年自身的年末—年初连接给出循环临界区间，采用左闭右开记法；并列极值取一组最短区间。2025年的临界区间从12月12日19:00延续至年末，再连接同年1月1日至1月22日00:00，共965小时，累计净缺口为964.34 kg。接近年度产能上界时，数周内反复出现的补库不足累积为库存需求。
+
+表6 67.5%利用率下实际连续冬季的累计缺口
+
+Table 6  Maximum cumulative deficits in consecutive winters at 67.5% utilization
+
+实际冬季 | 最大缺口区间 北京时间 | 时长/h | 累计缺口/kg
+
+2021/2022 | 2021-12-19 19:00 → 2022-01-21 00:00 | 773 | 751.98
+
+2022/2023 | 2022-12-28 19:00 → 2023-01-15 00:00 | 413 | 744.20
+
+2023/2024 | 2024-01-29 19:00 → 2024-02-03 00:00 | 101 | 690.96
+
+2024/2025 | 2024-12-08 19:00 → 2025-01-22 00:00 | 1061 | 742.07
+
+按真实时间顺序连接43,824小时后，取11月1日至次年3月1日为完整冬季窗口，计算非循环连续缺口。四个完整冬季的最大累计缺口为690.96—751.98 kg，临界区间持续101—1061小时（表6），呈现多日补库不足的累积效应。全样本最大缺口为873.44 kg，区间从2025年12月12日19:00延续至样本末端2026年1月1日00:00，覆盖的是2025/2026冬季的前段。年度循环计算要求库存周期恢复，真实序列诊断允许期初库存且不要求期末归还；两者分别刻画周期运行容量和实际连续资源下的缺口。工程容量计算应按完整连续冬季配置对应的初末库存条件。
+
+五个气象年对应的峰时零购电利用率上界为69.56%—69.67%。利用率达到70%时，各年最大产量均低于交付需求，2025年的最小库存LP同样判为不可行。此时约束来自年度产能，容量调整应转向电解或光伏规模、供氢强度以及峰时购电承诺。
+
+图3 年度循环条件下峰时零购电的最低工作储氢时长
+
+Fig. 3  Minimum storage duration for zero peak-period imports under annual cyclic operation
+
+[Figure main_fig03_multiyear_storage.png]
+
+图3注：（a）可行计算情景的利用率范围；（b）65%—67.5%利用率区间的局部放大。等效利用率为连续供氢对应电解功率与额定功率之比，储氢时长为最低工作储氢量除以逐时需氢量。空心标记为年度计算结果，黑色叉号为2/3利用率、5 h储氢的解析点；折线连接相邻取值。图中采用年度循环库存边界。
+
+3.4 规则调度与储氢扩容价值
+
+表7 同一电价制度下的跨年优化与规则结果
+
+Table 7  Costs of optimized and rule-based dispatch across weather years
+
+气象年份 | B0成本/百万元 | R1成本/百万元 | R0成本/百万元 | B1成本/百万元 | R1节省/%
+
+2021 | 13.639 | 10.170 | 10.081 | 8.187 | 25.44
+
+2022 | 13.670 | 10.191 | 10.102 | 8.219 | 25.45
+
+2023 | 13.607 | 10.140 | 10.051 | 8.154 | 25.48
+
+2024 | 13.718 | 10.241 | 10.152 | 8.262 | 25.35
+
+2025 | 13.617 | 10.153 | 10.064 | 8.165 | 25.44
+
+基准需求下，五年光伏资源和运行费用有所变化，500 kg容量阈值保持稳定，其决定时段均为连续无光晚峰。利用率升至67.5%后，容量取决于更长时段的补库条件，年景差异随之放大。因此，资源年总量用于评价供电水平，连续缺口则用于识别储氢需求。
+
+配置500 kg储氢后，R1在五年均满足逐时交付，全部峰时电解功率和购电为零，初末库存均为零。相对B0，年供电机会成本下降25.35%—25.48%；2025年为1015.27万元，下降25.44%，现场光伏份额为36.16%。R1仅由时段和库存驱动，说明这一容量下的供氢可行性由重复的补库结构保证。
+
+R0利用同期光伏后，五年仍满足交付、库存和峰时零购电约束。2025年成本降至1006.44万元，较B0节省26.09%，现场光伏份额为38.70%；相对R1，峰内光伏利用进一步节省8.83万元。全年优化成本为816.49万元，较R0再下降189.96万元。规则补库较早占用库存空间，并在部分平时购电；全年优化则结合价格和光伏时序安排补库，提高低价购电与现场光伏的利用比例。这一费用差同时反映排程方式和信息条件的作用。
+
+2025年H由500增至600 kg，年度供电机会成本下降12.69万元；由600增至700 kg仅再下降0.60万元，700 kg以上基本保持稳定。500 kg对应峰时零购电的最低容量，600—700 kg则接近运行费用的饱和区，容量可行性与经济性由不同阈值表征。
+
+将容量增量ΔH带来的年度节省ΔCsave与储氢年化投资相等，可求得单位新增工作储氢的投资上限Kmax，见式（13）。折现率取8%、寿命取20年、固定运维率取2%，相应年化系数a=0.12185。电解装机保持固定；实际扩容可将新增压缩及其他运行费用计入净节省后使用该关系。
+
+(13) K_{max}=\frac{\Delta C_{save}}{a\,\Delta H},\qquad a=\frac{i(1+i)^N}{(1+i)^N-1}+f_{OM}
+
+500—600 kg扩容对应的单位工作储氢投资上限约为10412元/kg，600—700 kg扩容降至约489元/kg。边际运行收益随容量迅速下降，经济配置应比较相邻容量增量的收益与年化费用。
+
+3.5 比耗与爬坡约束的影响
+
+比耗、光伏规模和价格通过产氢用电量、峰内产能及电量替代价值影响运行成本。非峰补库能力充足时，100 kg/h连续交付在无光晚峰形成的500 kg库存需求保持不变；光伏规模则改变峰内产氢能力及年度峰时零购电的利用率上界。比耗与爬坡情景结果见补充图S2。
+
+当工作储氢为200 kg、峰时购电上限为3.3 MW时，比耗由55升至60 kWh/kg使方案转为不可行。此时，无光晚峰的产氢上限降至55 kg/h，连续5小时形成225 kg缺口，超过现有储量。比耗因而不仅改变费用，还会通过峰内产能触发容量约束。
+
+功率每小时最大变化为额定值的50%时，峰时零购电所需最低库存升至518.18 kg；降至20%时，直接最小化库存的全年模型不可行。慢速升降负荷压缩了可用于生产的时段，使约束由库存容量转向生产能力。两组限值用于考察聚合负荷调节能力收紧的影响。电解槽热状态、杂质积累及运行区间还会改变实际可调范围[21]，工程配置可先用解析界筛选容量，再以设备实测动态参数校核。
+
+4 讨论
+
+容量设计需要区分日内库存、跨日补库和年度产能三个层次。连续无光晚峰确定日内储氢起点，峰间可用产能决定库存能否及时恢复，年度最大产量则决定交付任务整体是否可行。储氢扩容能够缓解连续缺口，电解或光伏扩容则改变可生产氢量；根据临界缺口区间识别约束来源，可将容量调整对应到具体的失配机制。
+
+服务成本的归属取决于经济运行基线。B1计量电价诱导的自主响应，B2与B1的费用差计量相同资产下新增功率承诺的代价：小库存情景主要调整峰时内部的生产分配，大库存情景则可能由经济排程直接满足承诺。这与基于机会成本的电解槽服务定价思路一致[12,13]。合同可据此分别约定经济基线、功率上限、持续时段和可用性要求，将运行增量费用与备用、故障及履约责任对应的补偿分别核算。
+
+规则对照表明，保证连续供氢所需的容量与降低运行费用所需的信息可以分别分析。R1利用固定时段和库存完成交付，R0及全年优化进一步利用光伏与价格时序分配生产时机。电解功率决定补产速度，工作储氢决定可跨越的连续缺口，二者应围绕工业交付任务共同配置[6,9]。
+
+面向项目应用，可用实测光伏、可用聚合产能和连续需氢序列更新输入，并将压缩功率、月需量费用、设备启停和履约备用纳入统一调度。共同预测信息集和相同滚动时域可用于比较策略的实际运行经济性[10,11]；与电源调度及网络模型联结后，可进一步评价电力系统费用和调峰效果[6,13]。
+
+5 结论
+
+本文以库车五年逐时气象和新疆分时电价为基础，分析连续工业供氢场站的峰时购电边界、工作储氢容量和服务增量成本，得到以下结论。
+
+（1）10 MW电解、12.5 MW光伏和100 kg/h连续交付条件下，五年最低工作储氢容量均为500 kg，由5小时连续无光晚峰决定。仅依据时段和库存排程的R1均实现峰时零购电。2025年R1、使用同期光伏的R0和全年优化分别节省25.44%、26.09%和40.04%的供电机会成本，表明时段结构保证供氢可行性，排程与资源信息进一步影响费用。
+
+（2）500 kg下，经济排程已实现峰时零购电，施加相同上限的服务增量成本为零。200 kg下，3.3 MW上限将约715 MWh购电从普通峰移至尖峰，峰时总电量不变，年费用增加4.47万元。功率承诺与峰时电量对应不同经济影响，应按同容量基线分别评价。
+
+（3）完全依靠非峰生产时，利用率上界为2/3；升至67.5%后，连续补库不足提高了储氢需求。2025年年度循环容量为964.34 kg，四个完整实际冬季的累计缺口为690.96—751.98 kg，分别对应周期恢复和真实连续序列的库存条件。利用率达到70%时，五年均受年度产量不足约束。2025年基准情景的运行节省在600—700 kg附近趋于饱和，进一步扩容应与边际年化费用比较。
+
+（4）设备调节速度会改变储氢边界。每小时功率变化限为额定值的50%时，峰时零购电最低库存增至518.18 kg；降至20%时，全年调度不可行。无损耗、无爬坡解析界适合容量初筛，设备动态约束用于进一步校核工程方案。
+
+数据与代码可用性
+
+复现包提供五年气象原始JSON、43,824小时处理后CSV、数据请求与文件校验信息、模型和实验脚本、优化及规则调度结果、验证记录和图源。正文统计与图表由保存结果生成，逐时气象文件为weather_hourly.csv。数据来源为ECMWF/ERA5与Open-Meteo，再使用遵循相应许可。
+
+参考文献
+
+[1] 新疆维吾尔自治区人民政府网. 2024年新疆新能源年度市场化交易电量超500亿千瓦时[EB/OL]. (2025-02-19)[2026-10-01]. https://www.xinjiang.gov.cn/xinjiang/bmdt/202502/c57cf73539014e969d0b37a233e595cb.shtml.
+People’s Government of Xinjiang Uygur Autonomous Region. Market-based trading of renewable electricity in Xinjiang exceeds 50 billion kWh in 2024[EB/OL]. (2025-02-19)[2026-10-01]. https://www.xinjiang.gov.cn/xinjiang/bmdt/202502/c57cf73539014e969d0b37a233e595cb.shtml.
+
+[2] 国家能源局. 国家能源局关于印发2024年度全国可再生能源电力发展监测评价结果的通知：国能发新能〔2025〕92号[EB/OL]. (2025-11-13)[2026-10-01]. https://www.nea.gov.cn/20251113/cc1fb0298a2944f8bd5441f67c9be9b3/c.html.
+National Energy Administration. Notice on the 2024 national monitoring and evaluation results for renewable electricity development[EB/OL]. (2025-11-13)[2026-10-01]. https://www.nea.gov.cn/20251113/cc1fb0298a2944f8bd5441f67c9be9b3/c.html.
+
+[3] 中国石化电子招标投标交易网. 新星石油公司新疆库车绿氢示范项目设计采购施工（EPC）总承包招标公告[EB/OL]. (2022-01-25)[2026-10-01]. https://ebidding.sinopec.com/TPWeb4AAA/InfoDetail/?InfoID=b90f616e-103d-4adb-89e5-661faac9cef4&categoryNum=002002.
+Sinopec Electronic Tendering and Bidding Platform. EPC tender announcement for the Xinjiang Kuqa green hydrogen demonstration project of Sinopec Star Petroleum[EB/OL]. (2022-01-25)[2026-10-01]. https://ebidding.sinopec.com/TPWeb4AAA/InfoDetail/?InfoID=b90f616e-103d-4adb-89e5-661faac9cef4&categoryNum=002002.
+
+[4] 新疆维吾尔自治区发展和改革委员会. 我国最大规模光伏绿氢示范项目在新疆库车全面投产[EB/OL]. (2023-08-30)[2026-10-01]. https://xjdrc.xinjiang.gov.cn/xjfgw/c108380/202309/22bd2037b8bd437188285c2694dc9e6e.shtml.
+Development and Reform Commission of Xinjiang Uygur Autonomous Region. China’s largest photovoltaic green hydrogen demonstration project enters full operation in Kuqa, Xinjiang[EB/OL]. (2023-08-30)[2026-10-01]. https://xjdrc.xinjiang.gov.cn/xjfgw/c108380/202309/22bd2037b8bd437188285c2694dc9e6e.shtml.
+
+[5] ZHANG C, GREENBLATT J B, WEI M, et al. Flexible grid-based electrolysis hydrogen production for fuel cell vehicles reduces costs and greenhouse gas emissions[J]. Applied Energy, 2020, 278: 115651. DOI: 10.1016/j.apenergy.2020.115651.
+
+[6] TSAY C, QVIST S. Integrating process and power grid models for optimal design and demand response operation of giga-scale green hydrogen[J]. AIChE Journal, 2023, 69(12): e18268. DOI: 10.1002/aic.18268.
+
+[7] PARK J, KANG S, KIM S, et al. Optimizing green hydrogen systems: Balancing economic viability and reliability in the face of supply-demand volatility[J]. Applied Energy, 2024, 368: 123492. DOI: 10.1016/j.apenergy.2024.123492.
+
+[8] BREUNIG H, ROSNER F, SAQLINE S, et al. Achieving gigawatt-scale green hydrogen production and seasonal storage at industrial locations across the U.S[J]. Nature Communications, 2024, 15: 9049. DOI: 10.1038/s41467-024-53189-2.
+
+[9] WOERLE M, NITZSCHKE E, SCHNEIDER D, et al. Time series analysis-based dimensioning of decentralized hydrogen production systems for manufacturing applications[J]. Production Engineering, 2026, 20: 25. DOI: 10.1007/s11740-025-01394-3.
+
+[10] HAMED L, DALLE AVE G, SWARTZ C L E. A rolling horizon approach to optimizing green hydrogen production with grid-connected proton-exchange membrane electrolyzers[J]. Sustainable Energy Technologies and Assessments, 2026, 86: 104864. DOI: 10.1016/j.seta.2026.104864.
+
+[11] FEDE G, SGARBOSSA F, SILVA D F. Optimization of hydrogen supply operations for decarbonizing energy-intensive industries: A multi-timescale rolling horizon approach[J]. Applied Energy, 2026, 412: 127732. DOI: 10.1016/j.apenergy.2026.127732.
+
+[12] JOHNSEN A G, MITRIDATI L, KAZEMPOUR J, et al. Electricity Market Bidding for Renewable Electrolyzer Plants: An Opportunity Cost Approach[J]. IEEE Transactions on Energy Markets, Policy and Regulation, 2026, 4(1): 10-24. DOI: 10.1109/TEMPR.2025.3625860.
+
+[13] BARRIOS V, LAZO SANCHEZ J A, WATTS D. Demand response business model for on-grid hydrogen projects in a centralized operation of the electrical system[J]. International Journal of Hydrogen Energy, 2026, 227: 154594. DOI: 10.1016/j.ijhydene.2026.154594.
+
+[14] VOGEL R M, STEDINGER J R. Generalized storage-reliability-yield relationships[J]. Journal of Hydrology, 1987, 89(3–4): 303–327. DOI: 10.1016/0022-1694(87)90184-3.
+
+[15] Open-Meteo. Historical Weather API documentation[EB/OL]. [2026-10-01]. https://open-meteo.com/en/docs/historical-weather-api.
+
+[16] HERSBACH H, BELL B, BERRISFORD P, et al. The ERA5 global reanalysis[J]. Quarterly Journal of the Royal Meteorological Society, 2020, 146(730): 1999-2049. DOI: 10.1002/qj.3803.
+
+[17] National Renewable Energy Laboratory. System Advisor Model Help: PVWatts[EB/OL]. [2026-10-01]. https://samrepo.nlr.gov/help/pvwatts.html.
+
+[18] 新疆维吾尔自治区发展和改革委员会. 自治区发展改革委关于进一步完善分时电价有关事宜的通知：新发改规〔2023〕11号[EB/OL]. (2023-08-30)[2026-10-01]. https://xjdrc.xinjiang.gov.cn/xjfgw/c108361/202312/e5c0f50c7028486ebe36ea253829b340.shtml.
+Development and Reform Commission of Xinjiang Uygur Autonomous Region. Notice on further improving the time-of-use electricity pricing policy[EB/OL]. (2023-08-30)[2026-10-01]. https://xjdrc.xinjiang.gov.cn/xjfgw/c108361/202312/e5c0f50c7028486ebe36ea253829b340.shtml.
+
+[19] U.S. Department of Energy. Technical Targets for Liquid Alkaline Electrolysis[EB/OL]. [2026-10-01]. https://www.energy.gov/cmei/fuels/technical-targets-liquid-alkaline-electrolysis.
+
+[20] HUANGFU Q, HALL J A J. Parallelizing the dual revised simplex method[J]. Mathematical Programming Computation, 2018, 10: 119-142. DOI: 10.1007/s12532-017-0130-5.
+
+[21] QIU Y, ZHOU Y, CHEN S, et al. Flexibility assessment and aggregation of alkaline electrolyzers considering dynamic process constraints for energy management of renewable power-to-hydrogen systems[J]. Renewable Energy, 2024, 235: 121261. DOI: 10.1016/j.renene.2024.121261.
+
+附录A 循环库存容量判据证明
+
+令δt=(D−q̄t)Δt，且全周期∑δt≤0。对任意循环连续区间I，将库存守恒求和可得区间交付缺口不超过进入区间时的库存，因此工作库存不得小于式（9）给出的最大连续缺口，该条件是必要的。
+
+以st表示构造的小时末库存，与正文ht具有相同物理意义，见式（A1），所有下标按周期延拓。由定义得到式（A2）的递推关系，并据此确定实际产量。
+
+(A1) s_t=\max\left\{0,\max_{1\leq k\leq T}\sum_{j=1}^{k}\delta_{t+j}\right\}
+
+(A2) s_{t-1}=\max(0,\delta_t+s_t),\qquad q_t\Delta t=D\Delta t+s_t-s_{t-1}
+
+当δt+st≥0时，qt=q̄t；否则qtΔt=DΔt+st，且0≤qt≤q̄t。因此该策略满足供氢守恒、产量上下界和周期边界，库存不超过最大循环累计缺口，必要下界可以达到。若全周期∑δt>0，则年度累计产量不足，与任何库存选择无关。

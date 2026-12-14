@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>有限拓扑开集多项式的最优统一密度界</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html,body { margin:0; background:white; color:#1d2c31; }
+body { font-family:"Noto Serif CJK SC","DejaVu Serif",serif;
+       font-size:10.5pt; line-height:1.70; text-rendering:optimizeLegibility; }
+.page { width:210mm; height:297mm; padding:13mm 19mm 15mm; position:relative;
+        break-after:page; background:white; }
+.page:last-child { break-after:auto; }
+header,footer,.meta,.kicker,th,.section-title { font-family:"Noto Sans CJK SC",sans-serif; }
+header,footer { font-size:8pt; color:#51666c; letter-spacing:.025em; display:flex;
+                align-items:center; justify-content:space-between; }
+header { border-bottom:0.6pt solid #9cadb1; padding-bottom:2.3mm; margin-bottom:6mm; }
+footer { position:absolute; bottom:9mm; left:19mm; right:19mm;
+         border-top:.55pt solid #c5cecf; padding-top:1.8mm; }
+main { display:flow-root; }
+h1,h2,h3 { color:#113d46; font-family:"Noto Sans CJK SC",sans-serif; }
+h1 { font-size:22pt; line-height:1.35; margin:0 0 2.0mm; font-weight:700; letter-spacing:-.025em; }
+.sub { margin:0 0 5mm; font-family:"Liberation Serif","Noto Serif CJK SC",serif;
+       color:#41646a; font-size:12pt; line-height:1.2; }
+h2 { margin:4mm 0 1.6mm; font-size:14pt; line-height:1.4; }
+main>h2:first-child { margin-top:0; }
+h3 { margin:3mm 0 1mm; font-size:11.1pt; }
+p { margin:0 0 2mm; }
+.math, .eq { font-family:"Liberation Serif","Noto Serif CJK SC",serif; }
+.math { white-space:nowrap; font-size:1.10em; }
+.eq { display:block; text-align:center; font-size:13.2pt; line-height:1.5;
+      color:#123d44; padding:1.1mm 0; margin:1.3mm 0 2mm; }
+sub, sup { font-size:.72em; line-height:0; }
+.thm { background:#f0f5f4; border-left:2.3pt solid #306f70;
+       padding:2.3mm 3.5mm; margin:2.6mm 0 3.0mm; }
+.thm p:last-child,.refs p:last-child { margin-bottom:0; }
+strong { font-weight:700; }
+table { width:100%; border-collapse:collapse; margin:2.3mm 0 2.3mm; font-size:9.5pt; line-height:1.5; }
+th,td { text-align:left; padding:1.45mm 2.1mm; vertical-align:top; }
+thead { border-top:.8pt solid #63848a; border-bottom:.55pt solid #9db0b4; color:#244c52; }
+tbody tr { border-bottom:.45pt solid #d9e1e1; }
+.num { text-align:right; font-variant-numeric:tabular-nums; }
+.fig { margin:1.5mm 0 1.5mm; text-align:center; }
+.fig svg { display:block; width:100%; height:27mm; }
+.cap,.small { font-size:9pt; line-height:1.55; color:#354c52; }
+.refs { padding-top:1mm; font-family:"Liberation Serif","Noto Serif CJK SC",serif;
+        font-size:10pt; line-height:1.37; }
+.refs p { padding-left:5.5mm; text-indent:-5.5mm; margin-bottom:1.7mm; }
+a { color:#285d68; text-decoration:none; }
+code { font-size:8.6pt; font-family:"DejaVu Sans Mono",monospace; }
+.nowrap { white-space:nowrap; }
+</style></head><body><section class="page"><header><span>有限拓扑 · 开集计数</span><span>研究短稿 · 2026 年 11 月 26 日</span></header><main>
+<h1>有限拓扑开集多项式的最优统一密度界</h1>
+<p class="sub">A sharp uniform density bound for log-concavity of open-set polynomials</p>
+<p><strong>摘要</strong>　设 <i>u</i><sub>k</sub> 是 <i>n</i> 点拓扑中大小为 <i>k</i> 的开集数。在所有 <i>n</i> ≥ 6 的有限拓扑中，只要开集占全部子集的比例严格大于 17/32，序列 (<i>u</i><sub>k</sub>) 就对数凹。六个点上存在恰达这一比例的反例，并可确定全部等号反例。证明把计数问题转化成可比图中独立集的计数，再检查少数开集多项式。</p>
+<h2>1　反例与命题范围</h2>
+<p>记 <span class="math">P<sub>τ</sub>(x) = ∑<sub>k=0</sub><sup>n</sup> u<sub>k</sub>x<sup>k</sup></span>，密度 <span class="math">ρ(τ) = |τ| / 2<sup>n</sup></span>。对数凹要求每个内部指标满足 <span class="math">u<sub>k</sub>² ≥ u<sub>k−1</sub>u<sub>k+1</sub></span>。Benoumhani 与 Chaourar 的期刊论文 [1] 第 8 条定理断言，<i>n</i> ≥ 6 且 <i>ρ</i> ≥ 3/8 即可。该文备注 1 和更早的预印本 [2] 已指出一些高密度拓扑失去对数凹性。下面校正的是第 8 条定理关于<strong>对数凹</strong>的表述。</p>
+<p>取六点 <i>r,s,a,b,c,d</i>。允许 <i>s</i> 自由选取。一个子集只要包含 <i>a,b,c,d</i> 中任一点，就必须包含 <i>r</i>。所有满足此条件的子集构成拓扑，因为并、交都保持这条蕴含。不含 <i>r</i> 时只有两个开集。含 <i>r</i> 时其余五点可任取。</p>
+<div class="eq">P<sub>τ</sub>(x) = (1+x) + x(1+x)<sup>5</sup>,　　 (u<sub>0</sub>, …, u<sub>6</sub>) = (1, 2, 5, 10, 10, 5, 1).</div>
+<p>密度为 34/64 = 17/32，而 <span class="math">u<sub>1</sub>² = 4 &lt; 5 = u<sub>0</sub>u<sub>2</sub></span>。此例也在原文尝试单独处理的情形之内，因开集 {<i>r</i>} 与 {<i>s</i>} 不相交。它的系数仍然单峰。</p>
+<div class="thm"><p><strong>定理</strong>　若 <i>n</i> ≥ 6 且 <i>ρ</i> &gt; 17/32，则 <i>P</i><sub>τ</sub> 的系数对数凹。若 <i>ρ</i> = 17/32，则失去对数凹性仅发生于 <i>n</i> = 6。在同胚意义下，恰为上例及其对偶拓扑。</p></div>
+<h2>2　半数以上开集迫使可比图很简单</h2>
+<p>若有两点在每个开集中总是同时出现或同时缺席，至多有 2<sup><i>n</i>−1</sup> 个开集。因此 <i>ρ</i> &gt; 1/2 时，各点可区分。规定 <i>x</i> ≤ <i>y</i> 当且仅当每个含 <i>y</i> 的开集也含 <i>x</i>。此时得到偏序，开集正是向下封闭的子集。事实上，每点的最小开邻域是其主理想，每个向下封闭集都是这些主理想的并 [3]。</p>
+<p>每个理想由其所有极大元唯一决定，而极大元构成反链。因此开集总数等于可比图的独立集总数。这个对应只用于计算<strong>总数</strong>。各个大小上的开集数仍从偏序直接计算。</p>
+</main><footer><span>有限拓扑 · 开集计数</span><span>1 / 2</span></footer></section><section class="page"><header><span>有限拓扑 · 开集计数</span><span>研究短稿 · 2026 年 11 月 26 日</span></header><main>
+<h2>2　可比图的结构（续）</h2>
+<p>若可比图有三角形，则独立集在该三点上只有 4 种取法。若含四顶点路径作为子图，则在该四点上至多有 8 种取法。两者均使 <i>ρ</i> ≤ 1/2。排除这两种子图后，图没有环，且每个连通分量直径至多为 2，故非平凡分量均为星。</p>
+<p>一颗有 <i>d</i> 个叶子的星贡献密度 <span class="math">s<sub>d</sub> = (2<sup>d</sup>+1)/2<sup>d+1</sup></span>，各分量密度相乘。一颗至少两叶的星再配一条独立的边，密度至多 (5/8)(3/4) = 15/32。三条互不相交的边至多给出 (3/4)³ = 27/64。于是 <i>ρ</i> &gt; 1/2 时，除孤点外仅可能有一颗星、两条不相交的边，或没有边。这是 Stanley 更一般分类 [3] 的一个特例。</p>
+<h2>3　系数检验与等号</h2>
+<p>星的偏序方向必须一致，否则传递性会使两叶可比并形成三角形。取中心为极小元，令 <i>r</i> = <i>n</i> − <i>d</i> − 1 为孤点数，按是否包含中心计数，得到 <span class="math">P(x) = (1+x)<sup>r</sup> + x(1+x)<sup>n−1</sup></span>。中心为极大元时系数倒序。若 <i>ρ</i> &gt; 17/32，单星的叶子数至多为 3。六点上的直接展开如下。</p>
+<table><thead><tr><th>叶子数 <i>d</i></th><th>六点空间的开集数序列</th><th>对数凹</th></tr></thead><tbody>
+<tr><td>1</td><td>1，5，11，14，11，5，1</td><td>是</td></tr>
+<tr><td>2</td><td>1，4，8，11，10，5，1</td><td>是</td></tr>
+<tr><td>3</td><td>1，3，6，10，10，5，1</td><td>是</td></tr>
+<tr><td>4</td><td>1，2，5，10，10，5，1</td><td>否</td></tr>
+</tbody></table>
+<p>增加孤点相当于乘以 1 + <i>x</i>，可保持正系数的对数凹性。具体地，令 <i>b</i><sub>k</sub> = <i>a</i><sub>k</sub> + <i>a</i><sub>k−1</sub>，外侧补零。差 <span class="math">b<sub>k</sub>² − b<sub>k−1</sub>b<sub>k+1</sub></span> 为 <span class="math">(a<sub>k</sub>² − a<sub>k−1</sub>a<sub>k+1</sub>) + (a<sub>k−1</sub>² − a<sub>k−2</sub>a<sub>k</sub>) + (a<sub>k−1</sub>a<sub>k</sub> − a<sub>k−2</sub>a<sub>k+1</sub>)</span>。前两项按假设非负，第三项由相邻项之比递减得出。两条不相交的边贡献多项式 (1 + <i>x</i> + <i>x</i>²)²，其系数为 1，2，3，2，1。无边时给出二项式系数。以上情况均满足结论。</p>
+<p>在等号处只可能是四叶星加孤点。七点时系数为 1，3，7，15，20，15，6，1，已对数凹，再加孤点仍然如此。六点情形已由反例及其对偶给出，故统一常数最优。证毕。</p>
+<p class="small"><strong>计算复核。</strong> <code>verify_topology.py</code> 枚举全部 209,527 个六点标号拓扑。至少违反一处对数凹不等式的拓扑至多有 34 个开集，等号共 60 例，两个对偶方向各 30 例。本文结论限于统一密度界，任意密度下的结构分类仍待解决。</p>
+<div class="refs">
+<p>[1] M. Benoumhani and B. Chaourar. On polynomials associated with finite topologies. <i>Axioms</i> 14 (2025), 103. <a href="https://doi.org/10.3390/axioms14020103">DOI 10.3390/axioms14020103</a>.</p>
+<p>[2] M. Benoumhani. The open polynomials of the finite topologies (2013), Cor. 3.2. <a href="https://arxiv.org/abs/1310.3605">arXiv:1310.3605</a>.</p>
+<p>[3] R. P. Stanley. On the number of open sets of finite topologies. <i>J. Combinatorial Theory</i> 10 (1971), 74–79. <a href="https://doi.org/10.1016/0097-3165(71)90065-3">DOI 10.1016/0097-3165(71)90065-3</a>.</p>
+</div>
+</main><footer><span>有限拓扑 · 开集计数</span><span>2 / 2</span></footer></section></body></html>

@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\Wone}{\mathrm{W[1]}}
+\newcommand{\FPT}{\mathrm{FPT}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\Poly}{\mathrm P}
+\hypersetup{pdftitle={Exact fill and approximation thresholds for subset sum with weak digraph constraints on a star transitive reduction},pdfauthor={}}
+\title{Exact fill and approximation thresholds for subset sum with weak digraph constraints on a star transitive reduction}
+\author{}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In Subset Sum with Weak Digraph Constraints a vertex with predecessors is compulsory when all its direct predecessors are selected. We study digraphs whose transitive reduction is an oriented star. Exact optimization is polynomial with two weights, whereas exact fill with three consecutive weights is strongly NP-complete. This rules out a pseudo-polynomial extension of the exact algorithm for minimal series-parallel digraphs, unless $\Poly=\NP$. With at most $r\ge2$ additional input predecessors per output, we obtain deterministic polynomial-time approximation ratios $(3r-1)/(4r-2)$ when all outputs fit individually, and $r/(2r-1)$ when overweight outputs are retained. A capacity-dependent reduction gives matching hardness under the Unique Games Conjecture. The unrestricted-rank thresholds $3/4$ and $1/2$ follow using published NP-hardness results. The same finite-rank ratios hold for at most $q$ runs per heavy neighborhood in a supplied input order, substituting $q$ for $r$. One run admits an FPTAS, and two already rule out a PTAS unless $\Poly=\NP$.
+\end{abstract}
+
+\section{Model and results}
+Let $I$ and $O$ be sets of inputs and outputs with a distinguished center $z$. The arcs are $i\to z$ for $i\in I$, $z\to y$ for $y\in O$, and $i\to y$ for $i\in S_y\subseteq I$. All weights are positive integers encoded in binary. A feasible set has weight at most $C$ and contains every positive-indegree vertex all of whose direct predecessors it contains. Its objective value is its weight. This is the weak digraph constraint of Gourvès, Monnot and Tlilane~\cite{gmt}. Gurski, Komander and Rehs~\cite{gkr} use the convention that each item fits individually and study how transitive reduction affects feasible sets. We also consider instances retaining outputs heavier than the capacity.
+
+The parameter $r$ bounds the cardinality $|S_y|$ only for outputs above the applicable weight threshold. The common predecessor $z$ is excluded. The separate parameter $q$ counts runs in an input order. Write $N=|I|+|O|+1$ and
+\[
+ \rho_r=\frac{3r-1}{4r-2},\qquad \sigma_r=\frac{r}{2r-1}.
+\]
+\begin{theorem}\label{thm:upper}
+For any integer $r\ge2$, deterministic polynomial-time algorithms give the following guarantees.
+\begin{enumerate}
+\item If all outputs fit individually, the algorithm returns value at least $\rho_r\OPT$. Only outputs of weight greater than $(1-\rho_r)C$ must have $|S_y|\le r$.
+\item With arbitrary positive output weights, the algorithm returns value at least $\sigma_r\OPT$. Only outputs of weight greater than $(1-\sigma_r)C$ must have $|S_y|\le r$.
+\end{enumerate}
+Inputs and the center may be individually overweight in either part. The polynomial degree is independent of $r$. With no rank bound the two guarantees are $3/4$ and $1/2$.
+\end{theorem}
+For rank two the ratios are $5/6$ and $2/3$. For rank three they are $4/5$ and $3/5$. The unrestricted-rank values $3/4$ and $1/2$ are attained directly in the same proof. Section~\ref{sec:hard} identifies the external assumptions for tightness. The algorithms and both exact identities in Lemma~\ref{lem:clip} do not require those assumptions.
+
+\subsection{The exact-fill question on series-parallel digraphs}
+Under Definition 4 of Gurski, Komander and Rehs~\cite{gkr}, a digraph is series-parallel if it shares its transitive closure with a minimal series-parallel digraph. The parallel composition of the inputs, followed in series by the center and then by the parallel outputs, is minimal series-parallel. All our star instances share the closure of the corresponding minimal orientation. Section 5 of~\cite{gkr} asks for a solution of SSGW on general series-parallel digraphs.
+
+\begin{theorem}\label{thm:exact}
+Exact optimization on a star transitive reduction is polynomial for at most two distinct weight values. Exact fill is strongly NP-complete with three consecutive integer weights, even if all items fit and every output has exactly two extra input predecessors.
+\end{theorem}
+\begin{proof}
+Reduce from deciding whether a simple graph has an independent set of size $k$, with $1\le k\le n$. Vertices become inputs and every edge gives an output with its two endpoints as extra inputs. Put $B=2k+3$. Give the inputs, center and outputs respective weights $B,B+1,B+2$ and set $C=(k+1)B+1$. At most $k$ items fall short and at least $k+2$ exceed $C$. For $k+1$ items, exactly one unit above the common base remains. Exact fill therefore consists of the center and an independent $k$-subset of the inputs, with a bijection in both directions. All numbers are polynomial in $n$ and feasibility is directly verifiable.
+
+Partition vertices by numerical weight into classes $A,B'$, with $z\in A$. Either class may contain inputs and outputs. For each count pair test the logical rules first, then test its total weight against capacity. If all of one class $D$ is required, every candidate contains its least forced closure $Q$: starting at $D$, repeatedly insert a non-source once all its predecessors are present. Add the remaining vertices in reverse topological order. Each successor of a newly inserted vertex either belonged to $Q$ or appeared earlier in that order. Hence no unselected vertex becomes compulsory. Every intermediate set satisfies the rules, including when an input is inserted. Since all inserted vertices have the other weight, every count from the closure up to the full count is realized. This also treats the one-weight case.
+
+Suppose both classes have omission slots. Omit the center. No further omission is needed if $I$ is empty. Otherwise an input can also be omitted if one belongs to $B'$, or if $A$ contains an input and has at least two omission slots. The remaining leaves are then free. In the sole remaining case, all inputs belong to $A$ and exactly one $A$-item can be omitted. Enumerate this item $a$ and form the closure of $A\setminus\{a\}$. Discard a closure containing $a$. Every $B'$-item is now an output, so its addition cannot force another vertex. Its class can achieve every count from the closure count to $|B'|$. All count pairs share these computations, requiring at most $N+2$ closures and $O(N^2)$ count tests.
+\end{proof}
+Consequently, under $\Poly\ne\NP$ the pseudo-polynomial guarantee for exact SSGW on minimal series-parallel digraphs does not extend to all series-parallel digraphs in the sense of~\cite{gkr}. For $k=3$, the reduction uses weights $9,10,11$ and target $37$. Exact fill requires $10+9+9+9$. The later approximation thresholds apply specifically to star transitive reductions.
+
+\section{Reductions within an optimal packing}
+Let $1-\theta$ denote the desired ratio. A leaf of weight greater than $\theta C$ is heavy. Return the full vertex set if it fits. Otherwise every feasible packing omits an input when $I\ne\varnothing$, since selecting all inputs forces the entire digraph. If $I=\varnothing$, selecting the center forces all outputs, so only the center-off case remains. Enumerate an omitted input when required and a joint set of at most $\lfloor1/\theta\rfloor\le6$ selected heavy leaves. All unguessed heavy leaves are omitted.
+
+With the center off, every remaining light leaf is free. Greedily take each light leaf that fits. In the guess corresponding to an optimum without the center, either all eligible light leaves fit, or the first skipped leaf implies a current value greater than $(1-\theta)C$. Thus this procedure returns at least $\min\{\OPT_{\mathrm{off}},(1-\theta)C\}$.
+
+Fix a center-on guess. Write $H$ for the selected heavy inputs and $U$ for the light inputs that remain eligible. Let $A=w(U)$. Each omitted heavy output whose neighborhood contains a fixed omitted input already has a witness. For every other omitted heavy output, insert $S_y\cap U$ into a family $\mathcal E$ on $U$. Reject the guess if an inserted set is empty. Duplicates may be discarded. An omission set in $U$ must hit every member of $\mathcal E$. Each edge comes from an omitted heavy output and has size at most $|S_y|\le r$. The empty family has rank zero and minimum hitting cost zero.
+
+Include $z$, all guessed heavy leaves, and all light outputs forced by $H$. Reject an overweight mandatory set. Greedily add the remaining light outputs. No further input has yet been selected, so every addition preserves feasibility. If one light output fails to fit, return the present packing for this guess. Its weight exceeds $(1-\theta)C$. Otherwise let $B$ be the base weight after including every light output. We may now add any subset of $U$ containing no member of $\mathcal E$, subject only to the capacity.
+
+\begin{lemma}\label{lem:loss}
+Suppose $T=\OPT$ is attained with the center and the guess matches such an optimum. If a transversal within a factor $\gamma\ge 1$ of the minimum can be computed in polynomial time, the center-on branch can return value at least
+\[
+  \min\{(1-\theta)C,\ T-dA\},\qquad d=1-1/\gamma.
+\]
+If a minimum-weight transversal of $\mathcal E$ is available in polynomial time, we may use $d=0$. With arbitrary edge sizes we may always use $d=1$.
+\end{lemma}
+\begin{proof}
+Let $\tau$ be the minimum weight of a set of vertices meeting every residual edge. Complementation is a bijection between edge-free subsets $J\subseteq U$ and transversals $U\setminus J$. Hence the maximum edge-free weight, before imposing capacity, equals $A-\tau$. For a $\gamma$-approximate transversal $K$ we have $\tau\le w(K)\le\min(A,\gamma\tau)$. When the residual rank is at most $r$, the primal--dual procedure below supplies $\gamma=r$. Initially each vertex has slack equal to its weight. For an uncovered edge $e$, decrease its vertices' slacks by their minimum value $\lambda_e$ and include every newly tight vertex in $K$. For every transversal the sum of its vertex weights is at least $\sum_e\lambda_e$. Every selected vertex is tight, hence $w(K)\le r\sum_e\lambda_e\le r\tau$. The rank-two case is classical~\cite{be}. For at most two edges an exact minimum is obtained by checking a shared vertex or one witness in each edge.
+
+The loss from using $U\setminus K$ in place of a maximum edge-free set is exactly $w(K)-\tau$, at most
+\[
+ \min\{A-\tau,(\gamma-1)\tau\}\le(1-1/\gamma)A
+\]
+by using the second term if $\tau\le A/\gamma$ and the first term otherwise. The matching optimum uses an edge-free light-input set. The total weight of its other vertices is at most $B$. Thus $T\le B+A-\tau$. Add the vertices of $U\setminus K$ greedily when they fit. All subsets of $U\setminus K$ are edge-free. A skipped light input certifies value above $(1-\theta)C$, and otherwise we attain the stated additive bound. An exact transversal gives $U\setminus K$ maximum weight and no additive loss. When rank is unrestricted, $K=U$ gives additive loss at most $A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+An optimum without the center is covered by the center-off branch. Suppose the center is selected in the matching guess.
+In the first model, a residual family with at most two edges is solved exactly as above. Otherwise choose three different heavy outputs belonging to three distinct edges. Each weighs more than $\theta C$, where $\theta=(r-1)/(4r-2)\ge1/6$. Their total exceeds $C/2$. Any one of them can be packed without the center, so each has weight at most $T$. If one weighs at least $T/2$, take it. Otherwise accumulate them until their total first reaches $T/2$. The resulting total belongs to $[T/2,T]$. With the fixed input still omitted, try adding all of $U$ to this center-off packing. This gives at least $\min\{(1-\theta)C,T/2+A\}$. This packing lower-bounds $\OPT_{\mathrm{off}}$. Applying the guarantee for a guess matching a center-off optimum caps it at the same $(1-\theta)C$, preserving the bound.
+
+Combining this with Lemma~\ref{lem:loss}, minimize $\max\{T-dA,T/2+A\}$ over $A\ge0$. The minimum is $T(2+d)/(2+2d)=\rho_r T$. Truncating at $(1-\theta)C$ preserves the guarantee since $C\ge T$. In the second model use a center-off packing starting empty and try adding all of $U$. Its bound is $A$, truncated at $(1-\theta)C$. Now $\max\{T-dA,A\}\ge T/(1+d)=\sigma_r T$. With unrestricted rank take $d=1$ directly, choosing $\theta=1/4$ or $1/2$ for the respective models. For the first model the exact treatment of up to two residual edges remains available. The algorithm does not need to know $T$. There are $O(N^7)$ joint heavy-leaf and omission-witness guesses, each processed in polynomial time in the binary input length.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.58\linewidth]{branch-bounds.pdf}
+\caption{Two individually fitting rank-two branch bounds, before capacity truncation. At $x=A/T$, the solid line $1-x/2$ is the center-on bound divided by $T$ and the dashed line $1/2+x$ is the center-off bound divided by $T$. Their upper envelope is smallest at $(1/3,5/6)$.}
+\end{figure}
+\begin{corollary}
+If only $b$ outputs are overweight and each heavy output has rank at most $r$ at threshold $(1-\rho_r)C$, value $\rho_r\OPT$ is attainable in $r^b\operatorname{poly}(|\mathrm{input}|)$ time.
+\end{corollary}
+\begin{proof}
+With the center on, choose one omitted input predecessor for each overweight output. An empty neighborhood rules out this center branch. Fix all witnesses to be omitted, retaining a record of their satisfied clauses. All remaining heavy output constraints arise from individually packable outputs. One guess agrees with a center-on optimum. Apply the first proof and evaluate the ordinary center-off branch separately. A logarithmic number of overweight outputs costs polynomial time at each fixed rank.
+\end{proof}
+
+\section{Choosing the capacity for the gap}\label{sec:hard}
+For an unweighted hypergraph $J$ with $n\ge1$ vertices and no empty edge write $\alpha(J)$ for its maximum independent-set size. Use the vertices as unit inputs and its edges as outputs with their incident inputs as extra predecessors.
+\begin{lemma}\label{lem:clip}
+For each integer $0\le k\le n$, the two constructions have the following optima.
+\[
+\begin{array}{c|ccc|l}
+ & w(z)& w(y)\ (y\in O)& C& \OPT\\\hline
+\text{fitting}&2n+k&n+k+1&2n+2k&2n+k+\min\{\alpha(J),k\}\\
+\text{overweight}&n&n+k+1&n+k&n+\min\{\alpha(J),k\}.
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Only $k$ units remain after selecting the center. No output fits, and any independent set of at most $k$ inputs is feasible. With the center omitted at most $n-1$ inputs can be selected. In the first construction at most one output fits, giving weight at most $2n+k$. In the second none fits.
+\end{proof}
+If a density gap $\alpha/n\ge a-\delta$ versus $\alpha/n\le\delta$ is hard for arbitrarily small fixed $\delta>0$, set $k=\lfloor an\rfloor$ (all constants used below admit polynomial-time rounding). The limiting ratios between NO and YES bounds are
+\[
+ F(a)=\frac{2+a}{2+2a},\qquad G(a)=\frac{1}{1+a}.
+\]
+For the first line the bounds are at most $(2+a+\delta)n$ and at least $(2+2a-\delta)n-2$. Every fixed ratio above $F(a)$ separates them for small enough $\delta$ and large enough $n$. The second line has bounds $(1+\delta)n$ and $(1+a-\delta)n-1$. Disjoint unions of copies can grow the order while preserving the density.
+
+\begin{theorem}\label{thm:hard}
+Assume the Unique Games Conjecture. For every fixed $r\ge2$ and $\eta>0$, a polynomial-time $(\rho_r+\eta)$-approximation in the fitting-output model or a $(\sigma_r+\eta)$-approximation in the unrestricted model would imply $\Poly=\NP$. At most three weight values and exactly $r$ extra predecessors per output suffice.
+\end{theorem}
+\begin{proof}
+Khot and Regev~\cite[Sec.~4]{kr} give the required gap under the conjecture with completeness density arbitrarily close to $a=1-1/r$ and soundness density arbitrarily close to zero. They explain the passage to unweighted hypergraphs. Apply Lemma~\ref{lem:clip} and the identities $F(1-1/r)=\rho_r$, $G(1-1/r)=\sigma_r$.
+\end{proof}
+\paragraph{External assumptions.}
+\emph{Published hardness results.} The graph density gap at $a=1-1/\sqrt2$ from the Independent Set reduction and the proved Grassmann expansion theorem~\cite{kms,kexp} gives unconditional NP-hardness for ratios strictly greater than $F(a)\simeq0.886730$ and $G(a)\simeq0.773459$, using the exact expressions. For $r\ge3$, the published Dinur--Guruswami--Khot--Regev gap~\cite{dgkr} at $a=1-1/(r-1)$ gives hardness beyond $\rho_{r-1}$ and $\sigma_{r-1}$. For each prescribed improvement over $3/4$ or $1/2$, choose the constant $r$ sufficiently large in the published hypergraph gap. This proves the claimed unrestricted-rank hardness under $\Poly\ne\NP$. 
+
+\emph{Consequences conditional on two 2026 preprints.} A 2026 preprint~\cite[Thm.~1.1]{vc26} states a direct 3SAT reduction to simple unweighted graphs of cover density below $1/2+1/m$ versus above $1-1/m$, for every fixed $m\ge4$. Taking complements supplies $a=1/2$ and gives matching NP-hardness for the rank-two thresholds on accepting that theorem. For all fixed ranks, the standard Unique Games gap in~\cite{ug26} supplies the hypothesis of~\cite{kr}. We checked the stated promises and the interface to our reduction. We have not independently rebuilt those preprints' formalizations. All main approximation guarantees, exact-fill results, and the UGC-conditional theorem above are independent of these two preprints.
+
+\paragraph{A tight family for this algorithm.}
+Take $t\ge4$ disjoint edges of size $r$, so $n=rt$ and $k=\alpha=(r-1)t$. A fixed omitted input satisfies its own edge. The specified primal--dual routine includes all newly tight vertices and selects every vertex of each surviving edge into the cover. Only the other $r-1$ inputs from the satisfied edge remain available. No heavy output can coexist with the center. Thus the algorithm returns $w(z)+r-1$, whereas the optimum is $w(z)+k$. The ratios tend to $\rho_r$ and $\sigma_r$. This family is easy to optimize directly. Hardness against other algorithms is supplied by the density-gap reduction.
+
+\section{Bipartite input pairs}
+For rank two, connect the two inputs of every two-input output to form a graph $G$ on $I$. Bipartiteness below refers to $G$. The input--output incidence graph is always bipartite.
+\begin{theorem}
+For bipartite $G$, both models admit a PTAS in time $N^{O(1/\varepsilon)}\ell^{O(1)}$, where $\ell$ is the input bit length. Even with individually fitting items, a center of weight $3$, and at most four weights, exact fill is strongly NP-complete and no EPTAS exists unless $\FPT=\Wone$.
+\end{theorem}
+\begin{proof}
+Take $\theta=\varepsilon$ in the heavy-leaf enumeration. Residual two-element edges respect the given partition. Include vertices forced by singleton edges in the cover, discard the edges they meet, and find an exact minimum-weight cover of the remaining graph by a minimum cut. Use source-to-left and right-to-sink capacities equal to the input weights, with left-to-right conflict arcs of capacity greater than their total. The left vertices on the sink side and the right vertices on the source side form the cover. Lemma~\ref{lem:loss} with $d=0$ gives the guarantee.
+
+For the converse, let $Q$ be a bipartite graph, and take one output for each missing cross-edge with its two endpoints as extra predecessors. Thus $G$ is the bipartite complement of $Q$. To test for a $K_{k,k}$, let $B=k+1$, give left and right inputs respective weights $2B$ and $2(B+1)$, and set
+\[
+ w(z)=3,\qquad C=3+2(2kB+k),\qquad w(y)=C-1.
+\]
+Exact fill must use the unique odd-weight item $z$, excluding every output. After halving, the target input weight is $2kB+k$. At most $2k-1$ items weigh at most $(2k-1)(B+1)<2kB+k$, while $2k+1$ items already overshoot it. Among exactly $2k$ inputs, the number of right inputs is consequently $k$. No output is forced precisely when all chosen cross-edges of $Q$ exist. This is a bijection of certificates. Balanced biclique is NP-complete and is $\Wone$-hard in $k$~\cite{lin}. If needed, a general loopless graph is made bipartite by taking left and right copies and joining copies of adjacent vertices. A biclique in this double cover projects to disjoint sides since no vertex is adjacent to itself. Here $C=4k^2+6k+3$, so using $\varepsilon=1/(2C)$ in an EPTAS would decide balanced biclique in fixed-parameter time. The polynomial bounds on all numbers give strong NP-completeness.
+\end{proof}
+Exact-weight independent set already has strong NP-hardness on bipartite graphs~\cite{mm}. In the present problem an output is optional when its rule is inactive and consumes capacity when selected. Conditioning on heavy outputs allows the algorithm to invoke a cover solver. The capacity in the reduction depends only on the biclique parameter. The optimal dependence on $1/\varepsilon$ in the exponent of $N$ remains undetermined by these bounds.
+
+\section{Ordered predecessor sets}\label{sec:ordered}
+Suppose a common linear or circular order of the inputs is supplied. A predecessor set may consist of long contiguous runs. Its number of runs can be much smaller than its cardinality.
+\begin{theorem}\label{thm:runs}
+For each $q\ge2$, the two conclusions of Theorem~\ref{thm:upper} hold with $q$ in place of $r$ when each relevant heavy output has at most $q$ runs in the given order. The matching hardness transfer in Theorem~\ref{thm:hard} still applies. If all predecessor sets consist of at most one run, there is an FPTAS, also for separate positive integer costs and nonnegative integer profits.
+\end{theorem}
+\begin{proof}
+In the circular case cut at the fixed omitted input. Each heavy output whose set crosses that point is satisfied as an omission requirement. Every remaining edge has at most $q$ runs after the cut and restriction to the induced order of $U$. Use the weighted $q$-approximation for interval stabbing~\cite[Thm.~2 and subsequent remark]{bgms}. For completeness, solve the rational fractional point-cover LP with variables $0\le x_i\le1$. For every edge at least one of its disjoint runs has fractional mass at least $1/q$. Set $t_i=\min(1,qx_i)$. This run now has $t$-mass at least one. Write $P_i=\sum_{j\le i}t_j$. Select point $i$ when $(P_{i-1},P_i]$ contains $u+k$ for some $k\in\mathbb Z$. For any $u\in[0,1)$ this hits all the chosen runs, and for uniform $u$ the selection probability of point $i$ is $t_i$. A cheapest midpoint between successive fractional-part breakpoints, adding $0$ and $1$, has weight at most $q\sum_iw_ix_i$. This yields the same additive-loss lemma with $d=1-1/q$. For at most two residual edges keep the exact rule. The rest of the proof is unchanged. For hardness, every $q$-element set is the union of at most $q$ singleton intervals in any supplied order.
+
+\emph{Exact single-run dynamic program.} First consider a linear order with the center on. Empty input neighborhoods give mandatory outputs. Scan inputs $1,\ldots,\ell$, storing the most recent omitted input index $j$, initially zero. On selecting $i$, keep $j$. On omitting it, set $j=i$. Immediately handle every output with right endpoint $i$. The output for $[a,i]$ is required exactly when $j<a$. Otherwise it is free. Remembering $j$ and all attainable weight totals yields an exact algorithm in $O((\ell+1)N(C+1)+L)$ time, where $L$ is the number of arcs. The $C+1$ cost entries make this running time pseudo-polynomial for a binary capacity. For separate costs and profits, keep the best profit at every attainable true cost. With the center off, use an ordinary packing table with a missing-input bit. In the circular case first handle a feasible full set, then enumerate an omitted input and cut the order there. All outputs containing that input are free. This adds at most $\ell$ linear runs for $\ell\ge1$. An empty input set is handled directly.
+
+\emph{Profit-scaled FPTAS.} For $0<\varepsilon<1$, compute the least feasible closure of each singleton under the logical rules, ignoring capacity. If its cost exceeds $C$, fix the vertex as omitted while preserving the original constraints. Otherwise it can occur in a feasible set, namely its closure. Hence the largest profit $P$ of any such vertex satisfies $P\le\OPT$. If $P=0$, return the empty solution. Otherwise round all eligible profits down in units of $\varepsilon P/N$. For each state and scaled profit store the least true cost and a backtracking pointer. With $D=1+\lfloor N^2/\varepsilon\rfloor$, the score axis has at most $D$ entries, independent of the numerical capacity. Singleton closures take $O(N(N+L))$ operations in total. One linear scan takes $O((\ell+1)ND+L)$ operations on polynomial-bit integers. The loss on the optimal packing is at most $\varepsilon P\le\varepsilon\OPT$, with the original budget enforced. The scaled algorithm thus runs in time polynomial in the binary input length and $1/\varepsilon$.
+\end{proof}
+Single-run neighborhoods are the convex or circular-convex bipartite case for the incidence graph. An order need not be supplied in this case. On the output-by-input incidence matrix, consecutive-ones and circular-ones recognition produce the required order in polynomial time~\cite{hsumc}. Wider algorithmic frameworks for these graph classes include the mim-width approach of Bonomo-Braberman et al.~\cite{convex}. The last-omission state gives an explicit single-budget computation. Exact fill for one run is weakly NP-complete. In an ordinary Subset Sum instance with target $T\ge1$, discard numbers above $T$ and handle total below $T$ directly. Give the sole input and the center weight one each, use an output of weight $2a_i$ for each number with that input as its extra predecessor, and set $C=2T$. Selecting the input forces the entire graph, which is overweight. Selecting just the center among those two items gives odd total weight. Exact fill is therefore equivalent to the original instance. Two runs include all two-input hardness constructions. Even the published density gap from~\cite{kms,kexp} excludes a PTAS for two runs unless $\Poly=\NP$.
+
+\section{A knowledge-compilation consequence beyond stars}
+For any weak digraph instance, define its rule hypergraph to have one scope $\{v\}\cup N^-(v)$ per vertex $v$ with nonempty predecessor set. A hypergraph is $\beta$-acyclic if its vertices can be deleted so that, at each step, the remaining edges incident with the current vertex are nested by inclusion.
+\begin{corollary}
+On digraphs with a $\beta$-acyclic rule hypergraph, one-budget packing with weak digraph constraints admits an FPTAS, including for separate positive integer costs and nonnegative integer profits. The digraph may contain directed cycles. If weights are the profits, exact optimization is pseudo-polynomial.
+\end{corollary}
+\begin{proof}
+For each rule introduce the clause $x_v\lor\bigvee_{u\in N^-(v)}\neg x_u$. These clauses describe exactly the permissible selections before imposing the budget. Their scopes form the specified hypergraph. Capelli~\cite[Thm.~8]{capelli} gives a polynomial-time construction of a decision-DNNF for this formula. At an AND gate the children use disjoint variables. Smooth every OR gate to common variable support by adjoining a tautology $x\lor\neg x$ for each missing variable on the appropriate branch. Add free variables at the root in the same way. Smoothing and binary grouping of AND gates cost polynomial size.
+
+Compute singleton closures by forward chaining to a fixed point, also on cyclic digraphs. Exclude true literals whose closures exceed capacity. Use the maximum eligible profit $P$ and round the remaining profits as in Section~\ref{sec:ordered}. At each gate, record the least true cost achieving each scaled score, with a witness pointer. A positive literal contributes one item, a negative literal contributes zero, and the two constants denote an empty assignment or impossibility as appropriate. Use pointwise minimum at OR and minimum over sums of child costs at AND, splitting the score between the two disjoint supports. These are the usual operations for a smooth decomposable circuit~\cite{kvd}. Discard costs above $C$. With $s$ the smoothed binary circuit size and $D=1+\lfloor N^2/\varepsilon\rfloor$, the tables require $O(sD^2)$ arithmetic operations on polynomial-bit integers. At the root recover a solution whose loss is at most $\varepsilon P$. When profit equals weight, convolving attainable costs up to $C$ gives an exact pseudo-polynomial algorithm.
+\end{proof}
+
+For a star instance, suppose the hypergraph of extra predecessor sets $S_y$ is $\beta$-acyclic. Eliminate all outputs first. The remaining rule scopes have the common element $z$, with the full input scope of the center when $I\ne\varnothing$. Adding a common element and a universal edge preserves nestedness in an input elimination order, and $z$ is deleted last. Linear intervals satisfy the condition by deleting inputs from left to right. The input pairs of a three-leaf star give an example admitting no single-run circular order, as its center would need three distinct neighbors on a circle. Thus the compilation argument both explains the prior basis of the one-run tractability and supplies an extension. The dedicated single-run scan gives the explicit smaller cost-indexed bound of Section~\ref{sec:ordered}. For circular intervals the cut at an omitted input is still available.
+
+
+\section{Verification and scope}
+The companion package contains source for both manuscripts and thirteen deterministic verification programs, including seeded finite experiments. Direct enumeration on the original digraph confirmed both optimum identities for 25,872 capacity--model pairs over 2,174 small uniform hypergraphs. Five groups of bounded-rank and structural tests gave 14,729 budget comparisons. A further 700 comparisons exercised the unrestricted-rank proof with $d=1$. For ordered neighborhoods, 1,212 linear or circular one-run shapes yielded 4,848 exact and 4,848 scaled budget comparisons. The cubic-graph independent-set reduction also gives APX-hardness with two predecessors per output, via $\OPT=3n+\alpha$ and $\alpha\ge n/4$~\cite{ak}. Thus the qualitative jump from one run to two does not require UGC.
+
+The central contribution is the additive loss from covering the omitted outputs, combined with the alternative packing that omits the center, and the independent-set identity with adjustable capacity. The weighted cover approximation, interval hitting-set approximation and knowledge-compilation theorems are external inputs. We found no prior paper stating the two matching rank-dependent ratios on this graph class. The best approximation ratios for general separate costs and profits on the bounded-rank class, and the optimal exponent of $N$ in the bipartite-input PTAS, remain undetermined here. The Chinese full version additionally presents the exchange, planar and counting results with proofs and verification details.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{gmt} L. Gourvès, J. Monnot and L. Tlilane. Subset sum problems with digraph constraints. \emph{Journal of Combinatorial Optimization} \textbf{36} (2018), 937–964. \href{https://doi.org/10.1007/s10878-018-0262-1}{doi:10.1007/s10878-018-0262-1}.
+\bibitem{gkr} F. Gurski, D. Komander and C. Rehs. Solutions for subset sum problems with special digraph constraints. \emph{Mathematical Methods of Operations Research} \textbf{92} (2020), 401–433. \href{https://doi.org/10.1007/s00186-020-00718-6}{doi:10.1007/s00186-020-00718-6}.
+\bibitem{be} R. Bar-Yehuda and S. Even. A linear-time approximation algorithm for the weighted vertex cover problem. \emph{Journal of Algorithms} \textbf{2} (1981), 198–203. \href{https://doi.org/10.1016/0196-6774(81)90020-1}{doi:10.1016/0196-6774(81)90020-1}.
+\bibitem{kr} S. Khot and O. Regev. Vertex cover might be hard to approximate to within $2-\epsilon$. \emph{Journal of Computer and System Sciences} \textbf{74} (2008), 335–349. \href{https://doi.org/10.1016/j.jcss.2007.06.019}{doi:10.1016/j.jcss.2007.06.019}.
+\bibitem{kms} S. Khot, D. Minzer and M. Safra. On independent sets, 2-to-2 games and Grassmann graphs. \emph{Theory of Computing} \textbf{21} (2025), art. 10, 1–55. \href{https://doi.org/10.4086/toc.2025.v021a010}{doi:10.4086/toc.2025.v021a010}.
+\bibitem{dgkr} I. Dinur, V. Guruswami, S. Khot and O. Regev. A new multilayered PCP and the hardness of hypergraph vertex cover. \emph{SIAM Journal on Computing} \textbf{34} (2005), 1129–1146. \href{https://doi.org/10.1137/S0097539704443057}{doi:10.1137/S0097539704443057}.
+\bibitem{vc26} OpenAI. The Factor-Two Hardness Threshold for Vertex Cover. Preprint, 23 September 2026. \href{https://github.com/openai/math/tree/main/preprints/The-Factor-Two-Hardness-Threshold-for-Vertex-Cover-September-23-2026}{Manuscript}. \href{https://github.com/openai/math/blob/main/lean/docs/102.md}{Formalization statement}.
+\bibitem{ug26} OpenAI. The Unique Games Theorem. Preprint, 23 September 2026. \href{https://github.com/openai/math/tree/main/preprints/The-Unique-Games-Theorem-September-23-2026}{Manuscript}.
+\bibitem{lin} B. Lin. The parameterized complexity of the $k$-biclique problem. \emph{Journal of the ACM} \textbf{65} (2018), art. 34, 1–23. \href{https://doi.org/10.1145/3212622}{doi:10.1145/3212622}.
+\bibitem{mm} M. Milanič and J. Monnot. The exact weighted independent set problem in perfect graphs and related classes. \emph{Electronic Notes in Discrete Mathematics} \textbf{34} (2009), 317–322. \href{https://doi.org/10.1016/j.endm.2009.11.052}{doi:10.1016/j.endm.2009.11.052}.
+\bibitem{bgms} S. Ben-David, E. Grant, W. Ma and M. Sharpe. The approximability and integrality gap of interval stabbing and independence problems. In \emph{24th Canadian Conference on Computational Geometry (CCCG)}, 2012, pp. 47–52. \href{https://www.columbia.edu/~wm2428/papers/interval_stabbing.pdf}{Proceedings paper}.
+\bibitem{hsumc} W.-L. Hsu and R. M. McConnell. PC trees and circular-ones arrangements. \emph{Theoretical Computer Science} \textbf{296} (2003), 99–116. \href{https://doi.org/10.1016/S0304-3975(02)00435-8}{doi:10.1016/S0304-3975(02)00435-8}.
+\bibitem{convex} F. Bonomo-Braberman, N. Brettell, A. Munaro and D. Paulusma. Solving problems on generalized convex graphs via mim-width. \emph{Journal of Computer and System Sciences} \textbf{140} (2024), art. 103493. \href{https://doi.org/10.1016/j.jcss.2023.103493}{doi:10.1016/j.jcss.2023.103493}.
+\bibitem{capelli} F. Capelli. Understanding the complexity of \#SAT using knowledge compilation. In \emph{32nd Annual ACM/IEEE Symposium on Logic in Computer Science (LICS)}, 2017, pp. 1–10. \href{https://doi.org/10.1109/LICS.2017.8005121}{doi:10.1109/LICS.2017.8005121}.
+\bibitem{kvd} A. Kimmig, G. Van den Broeck and L. De Raedt. Algebraic model counting. \emph{Journal of Applied Logic} \textbf{22} (2017), 46–62. \href{https://doi.org/10.1016/j.jal.2016.11.031}{doi:10.1016/j.jal.2016.11.031}.
+\bibitem{ak} P. Alimonti and V. Kann. Some APX-completeness results for cubic graphs. \emph{Theoretical Computer Science} \textbf{237} (2000), 123–134. \href{https://doi.org/10.1016/S0304-3975(98)00158-3}{doi:10.1016/S0304-3975(98)00158-3}.
+\bibitem{kexp} S. Khot, D. Minzer and M. Safra. Pseudorandom sets in Grassmann graph have near-perfect expansion. \emph{Annals of Mathematics} \textbf{198} (2023), 1–92. \href{https://doi.org/10.4007/annals.2023.198.1.1}{doi:10.4007/annals.2023.198.1.1}.
+\end{thebibliography}
+\end{document}

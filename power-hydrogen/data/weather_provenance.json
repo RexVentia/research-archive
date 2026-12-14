@@ -1,0 +1,168 @@
+{
+  "dataset": "ECMWF ERA5 reanalysis via Open-Meteo Historical Weather API",
+  "documentation_url": "https://open-meteo.com/en/docs/historical-weather-api",
+  "era5_dataset_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+  "requested_coordinates": {
+    "latitude": 41.72,
+    "longitude": 82.96,
+    "interpretation": "Representative Kuqa study location; not the coordinates of an operating project"
+  },
+  "model": "era5",
+  "era5_nominal_grid_degrees": 0.25,
+  "panel_tilt_degrees": 35,
+  "panel_azimuth_degrees": 0,
+  "panel_orientation": "south-facing, fixed tilt",
+  "timestamp_semantics": "Beijing time (UTC+08:00), start of one-hour interval [t,t+1h)",
+  "transformations": [
+    "Preserve original API responses and response labels in annual raw JSON files.",
+    "Shift radiation's preceding-hour end label back one hour to the interval start.",
+    "Represent interval air temperature by the mean of its two instantaneous endpoint temperatures.",
+    "Select interval starts in 2021 through 2025, using adjacent boundary days in each annual request.",
+    "No gap filling, interpolation of missing records, radiation clipping or data smoothing."
+  ],
+  "output_columns": {
+    "timestamp_bjt": "interval start, Asia/Shanghai",
+    "ghi_wm2": "global horizontal irradiance, W/m2, preceding-hour mean assigned to its start",
+    "gti_wm2": "Open-Meteo derived global tilted irradiance, W/m2, preceding-hour mean assigned to its start",
+    "dni_wm2": "direct normal irradiance, W/m2",
+    "dhi_wm2": "diffuse horizontal irradiance, W/m2",
+    "temp_c": "mean of interval-endpoint 2-m air temperatures, degrees Celsius"
+  },
+  "requests": [
+    {
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.72&longitude=82.96&start_date=2020-12-31&end_date=2022-01-01&hourly=temperature_2m%2Cshortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation%2Cglobal_tilted_irradiance&tilt=35&azimuth=0&models=era5&timezone=Asia%2FShanghai&temperature_unit=celsius&timeformat=iso8601",
+      "retrieved_at_utc": "2026-10-01T11:03:56.844775+00:00",
+      "http_status": 200,
+      "response_headers": {
+        "Date": "Thu, 01 Oct 2026 11:03:55 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close"
+      },
+      "raw_file": "data\\raw\\open_meteo_era5_kuqa_2021.json",
+      "raw_sha256": "4e0fa15f53d0e33d21342f573129d874df8628f5d1de093a620feda6cb782af3",
+      "returned_grid_latitude": 41.75,
+      "returned_grid_longitude": 83.0,
+      "returned_elevation_m": 1077.0,
+      "returned_timezone": "Asia/Shanghai",
+      "returned_timezone_abbreviation": "GMT+8",
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "shortwave_radiation": "W/m²",
+        "direct_normal_irradiance": "W/m²",
+        "diffuse_radiation": "W/m²",
+        "global_tilted_irradiance": "W/m²"
+      }
+    },
+    {
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.72&longitude=82.96&start_date=2021-12-31&end_date=2023-01-01&hourly=temperature_2m%2Cshortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation%2Cglobal_tilted_irradiance&tilt=35&azimuth=0&models=era5&timezone=Asia%2FShanghai&temperature_unit=celsius&timeformat=iso8601",
+      "retrieved_at_utc": "2026-10-01T11:04:00.347718+00:00",
+      "http_status": 200,
+      "response_headers": {
+        "Date": "Thu, 01 Oct 2026 11:03:58 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close"
+      },
+      "raw_file": "data\\raw\\open_meteo_era5_kuqa_2022.json",
+      "raw_sha256": "eba77e04f7ea97da40c2b6637a8a9eaabcdefbb3d2fea61c5bc8b5583f6fa49c",
+      "returned_grid_latitude": 41.75,
+      "returned_grid_longitude": 83.0,
+      "returned_elevation_m": 1077.0,
+      "returned_timezone": "Asia/Shanghai",
+      "returned_timezone_abbreviation": "GMT+8",
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "shortwave_radiation": "W/m²",
+        "direct_normal_irradiance": "W/m²",
+        "diffuse_radiation": "W/m²",
+        "global_tilted_irradiance": "W/m²"
+      }
+    },
+    {
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.72&longitude=82.96&start_date=2022-12-31&end_date=2024-01-01&hourly=temperature_2m%2Cshortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation%2Cglobal_tilted_irradiance&tilt=35&azimuth=0&models=era5&timezone=Asia%2FShanghai&temperature_unit=celsius&timeformat=iso8601",
+      "retrieved_at_utc": "2026-10-01T11:04:03.780689+00:00",
+      "http_status": 200,
+      "response_headers": {
+        "Date": "Thu, 01 Oct 2026 11:04:02 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close"
+      },
+      "raw_file": "data\\raw\\open_meteo_era5_kuqa_2023.json",
+      "raw_sha256": "a7dda9ea79992685b159a7ee8d10e6f2218d86e75ffad69f64c0741fa24ffbf7",
+      "returned_grid_latitude": 41.75,
+      "returned_grid_longitude": 83.0,
+      "returned_elevation_m": 1077.0,
+      "returned_timezone": "Asia/Shanghai",
+      "returned_timezone_abbreviation": "GMT+8",
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "shortwave_radiation": "W/m²",
+        "direct_normal_irradiance": "W/m²",
+        "diffuse_radiation": "W/m²",
+        "global_tilted_irradiance": "W/m²"
+      }
+    },
+    {
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.72&longitude=82.96&start_date=2023-12-31&end_date=2025-01-01&hourly=temperature_2m%2Cshortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation%2Cglobal_tilted_irradiance&tilt=35&azimuth=0&models=era5&timezone=Asia%2FShanghai&temperature_unit=celsius&timeformat=iso8601",
+      "retrieved_at_utc": "2026-10-01T11:04:07.396077+00:00",
+      "http_status": 200,
+      "response_headers": {
+        "Date": "Thu, 01 Oct 2026 11:04:05 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close"
+      },
+      "raw_file": "data\\raw\\open_meteo_era5_kuqa_2024.json",
+      "raw_sha256": "62e6ed8b653e5009dc94bc7a926dbf790c4fd4f2d645e9755d8055177ebab835",
+      "returned_grid_latitude": 41.75,
+      "returned_grid_longitude": 83.0,
+      "returned_elevation_m": 1077.0,
+      "returned_timezone": "Asia/Shanghai",
+      "returned_timezone_abbreviation": "GMT+8",
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "shortwave_radiation": "W/m²",
+        "direct_normal_irradiance": "W/m²",
+        "diffuse_radiation": "W/m²",
+        "global_tilted_irradiance": "W/m²"
+      }
+    },
+    {
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.72&longitude=82.96&start_date=2024-12-31&end_date=2026-01-01&hourly=temperature_2m%2Cshortwave_radiation%2Cdirect_normal_irradiance%2Cdiffuse_radiation%2Cglobal_tilted_irradiance&tilt=35&azimuth=0&models=era5&timezone=Asia%2FShanghai&temperature_unit=celsius&timeformat=iso8601",
+      "retrieved_at_utc": "2026-10-01T11:04:11.074433+00:00",
+      "http_status": 200,
+      "response_headers": {
+        "Date": "Thu, 01 Oct 2026 11:04:09 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close"
+      },
+      "raw_file": "data\\raw\\open_meteo_era5_kuqa_2025.json",
+      "raw_sha256": "d3d65e102c5e57374ec8622a37ac84092d5749db0ac94f0f080066176050eb7e",
+      "returned_grid_latitude": 41.75,
+      "returned_grid_longitude": 83.0,
+      "returned_elevation_m": 1077.0,
+      "returned_timezone": "Asia/Shanghai",
+      "returned_timezone_abbreviation": "GMT+8",
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "shortwave_radiation": "W/m²",
+        "direct_normal_irradiance": "W/m²",
+        "diffuse_radiation": "W/m²",
+        "global_tilted_irradiance": "W/m²"
+      }
+    }
+  ],
+  "processed_file": "data\\weather_hourly.csv",
+  "processed_sha256": "8d4ed52c5b4088e61409a6c9a4f048d8da485b9aef8330a450c67f75cce52735",
+  "grid_selection": "Open-Meteo default land cell selection",
+  "elevation_handling": "Open-Meteo default 90-m DEM elevation and statistical downscaling; returned elevation is not necessarily the ERA5 mean grid elevation",
+  "gti_derivation": "Open-Meteo derived tilted-plane radiation with isotropic sky and fixed ground albedo 0.20"
+}

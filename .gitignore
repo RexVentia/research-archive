@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.ipynb_checkpoints/
+*.key
+*.pem
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+/spin-chains/local/资料库原件/
+/replay/

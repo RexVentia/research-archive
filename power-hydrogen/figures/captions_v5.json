@@ -1,0 +1,55 @@
+[
+  {
+    "stem": "main_fig01_capacity_cost_service",
+    "filename": "main_fig01_capacity_cost_service.png",
+    "role": "main",
+    "number": "1",
+    "caption_cn": "图1 2025年储氢容量、经济运行与峰时功率承诺的关系。（a）经济调度B1的年供电机会成本；（b）B1在最优成本容差内可达到的最小峰时最大购电功率，竖虚线标示500 kg工作储氢；（c）不同工作储氢容量下，约束调度B2相对同容量B1的年增量成本，横轴由左向右表示峰时购电上限收紧。圆点及其他标记为离散计算情景，折线连接相邻可行点。",
+    "caption_en": "Fig. 1 Storage capacity, economic dispatch and peak-period import commitments in 2025. (a) Annual electricity opportunity cost of B1. (b) Minimum peak-period import maximum within the B1 cost tolerance; the vertical dotted line marks 500 kg of working storage. (c) Incremental annual cost of B2 relative to B1 at the same storage capacity, with tighter import limits toward the right. Markers denote computed scenarios; lines join adjacent feasible points.",
+    "claim": "500 kg容量达到峰时零购电；同容量经济基线区分自主移峰与新增功率承诺费用。",
+    "sources": ["results/cost_frontier.csv"]
+  },
+  {
+    "stem": "main_fig02_winter_mechanism",
+    "filename": "main_fig02_winter_mechanism.png",
+    "role": "main",
+    "number": "2",
+    "caption_cn": "图2 200 kg工作储氢下的冬季单日调度。截取2025年全年优化轨迹中的1月1日00:00至1月2日00:00（北京时间），比较经济调度B1与峰时购电上限3.3 MW的B2。（a）电解单元逐小时购电功率；（b）工作库存，起点为小时初库存h0，其余点为各小时末库存h1至h24。浅灰和深灰分别表示普通峰时与尖峰时，购电功率按小时保持，库存点间以直线连接。",
+    "caption_en": "Fig. 2 Winter daily dispatch with 200 kg of working hydrogen storage. The window is 00:00 on 1 January to 00:00 on 2 January 2025, Beijing time, from the full-year optimized trajectories. B1 is compared with B2 subject to a 3.3 MW peak-period import limit. (a) Hourly grid imports by the electrolysis unit. (b) Working inventory, with initial inventory h0 and hour-end values h1 to h24. Light and darker gray bands denote ordinary and critical peak periods. Power is held constant within each hour; inventory points are joined by straight lines.",
+    "claim": "同容量B2通过提前补库和峰内重新分配购电满足功率上限；19—21时尖峰取电增加在单日轨迹中可辨认。",
+    "sources": ["results/dispatch/2025_B1_H200.csv", "results/dispatch/2025_B2_H200_G3p3.csv"],
+    "window_bjt": ["2025-01-01 00:00:00", "2025-01-02 00:00:00"],
+    "inventory_alignment": "h0=annual cyclic final inventory; h1...h24=storage_end_kg at hours 0...23"
+  },
+  {
+    "stem": "main_fig03_multiyear_storage",
+    "filename": "main_fig03_multiyear_storage.png",
+    "role": "main",
+    "number": "3",
+    "caption_cn": "图3 2021—2025年峰时零购电下的最低工作储氢时长。（a）可行计算情景的利用率范围；（b）65%—67.5%利用率区间的局部放大。等效利用率为连续供氢对应电解功率与额定功率之比，储氢时长为最低工作储氢量除以逐时需氢量。空心标记为年度计算结果，黑色叉号为2/3利用率、5 h储氢的解析点；折线连接相邻取值。图中采用年度循环库存边界。",
+    "caption_en": "Fig. 3 Minimum working storage duration for zero peak-period imports in 2021–2025. (a) Full range of feasible evaluated scenarios. (b) Detail over 65%–67.5% utilization. Utilization is the electrical power equivalent of continuous hydrogen demand divided by rated electrolyzer power; storage duration is minimum working storage divided by hourly demand. Open markers are annual calculations. The black cross denotes the analytical point at two-thirds utilization and 5 h of storage; lines join adjacent values. Annual cyclic inventory boundaries apply.",
+    "claim": "2/3以下的5 h库存边界与高利用率跨年资源依赖在同图中区分。",
+    "sources": ["results/capacity_boundary.csv", "results/rule_validation.json"],
+    "analytical_point": {"utilization": 0.6666666666666666, "storage_demand_hours": 5, "symbol": "black cross"}
+  },
+  {
+    "stem": "supp_figS1_seasonal_pv_tariff",
+    "filename": "supp_figS1_seasonal_pv_tariff.png",
+    "role": "supplement",
+    "number": "S1",
+    "caption_cn": "图S1 2025年季节平均逐时光伏出力。春、夏、秋、冬分别为3—5、6—8、9—11月及12、1—2月；横轴采用北京时间，小时平均值绘于对应小时区间的中点。灰色区域表示峰时（含尖峰），水平虚线为100 kg/h连续供氢的5.5 MW等效电解功率。光伏出力由公开气象与本文出力模型计算。",
+    "caption_en": "Fig. S1 Seasonal mean hourly photovoltaic output in 2025. Spring, summer, autumn and winter cover March–May, June–August, September–November, and December plus January–February, respectively. Times are in Beijing time; hourly means are plotted at interval midpoints. Gray bands denote peak periods including critical peaks. The horizontal dashed line is the 5.5 MW electrical equivalent of continuous delivery at 100 kg/h. Photovoltaic output is calculated from public weather data using the study model.",
+    "claim": "季节平均太阳能出力与早晚峰时的相对位置，为场景背景提供补充信息。",
+    "sources": ["data/weather_hourly.csv", "model.py"]
+  },
+  {
+    "stem": "supp_figS2_sec_ramp_sensitivity",
+    "filename": "supp_figS2_sec_ramp_sensitivity.png",
+    "role": "supplement",
+    "number": "S2",
+    "caption_cn": "图S2 交流电解比耗与爬坡约束的敏感性。（a）H=200 kg、峰时购电上限3.3 MW下，B2相对同容量B1的年增量成本；55 kWh/kg为基准比耗。（b）峰时零购电时不同每小时功率爬坡限值对应的最低工作储氢量；比例按电解额定功率计。文字“不可行”表示该参数情景不能满足连续供氢与峰时购电约束。",
+    "caption_en": "Fig. S2 Sensitivity to AC electricity consumption and ramp limits. (a) Incremental annual cost of B2 relative to B1 with the same 200 kg storage capacity and a 3.3 MW peak-period import limit; 55 kWh/kg is the baseline. (b) Minimum working storage for zero peak-period imports under hourly ramp limits expressed as a percentage of rated electrolyzer power. Labels marked infeasible identify cases that cannot meet continuous delivery and peak-period import constraints.",
+    "claim": "比耗变化与功率爬坡约束改变服务成本和储氢可行边界。",
+    "sources": ["results/sensitivity.csv", "results/minimum_storage_lp.csv", "results/cost_frontier.csv"]
+  }
+]

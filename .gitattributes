@@ -1,0 +1,8 @@
+# The published checksums refer to exact file bytes, including line endings.
+* -text
+*.pdf binary
+*.png binary
+*.npz binary
+*.gz binary
+*.bin binary
+*.dat binary

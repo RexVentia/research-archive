@@ -1,0 +1,568 @@
+
+% !TeX program = xelatex
+% Compile twice from this directory. The six figure PDFs are in results/.
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec,amsmath,unicode-math,graphicx,booktabs,array,geometry}
+\usepackage{needspace,fancyhdr,hyperref}
+\geometry{left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=14pt,headsep=7mm,footskip=11mm}
+\setmainfont[ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=.17}]{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\western{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .06em
+\hypersetup{unicode=true,hidelinks,pdfauthor={},pdftitle={双段热整流器的性能界与长度容差设计},pdfsubject={一维稳态傅里叶导热}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt plus .5pt minus .4pt}
+\setlength{\abovedisplayskip}{5.5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5.5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\rightskip}{0pt plus 1fil}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont 一维稳态导热}
+\fancyhead[R]{\sffamily\fontsize{8}{10}\selectfont 双段热整流器\quad 修订于 2026-11-26}
+\fancyfoot[C]{\western\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\inlineformula}[2]{\leavevmode\allowbreak\mbox{\(\special{pdf:code /Span << /ActualText <#1> >> BDC}#2\special{pdf:code EMC}\)}}
+\newcommand{\displayformula}[2]{\special{pdf:code /Span << /ActualText <#1> >> BDC}#2\special{pdf:code EMC}}
+\newcommand{\paperheading}[2]{\Needspace{4.8\baselineskip}\par\addvspace{12pt}\phantomsection\addcontentsline{toc}{section}{#1}{\sffamily\bfseries\fontsize{15}{20}\selectfont #2\par}\nobreak\smallskip}
+\newcommand{\subheading}[2]{\Needspace{3.7\baselineskip}\par\addvspace{7pt}\phantomsection\addcontentsline{toc}{subsection}{#1}{\sffamily\bfseries\fontsize{11.7}{16}\selectfont #2\par}\nobreak}
+\newcommand{\legendtext}[1]{{\sffamily\fontsize{9}{13}\selectfont #1\par}}
+\newcommand{\articletitle}[1]{{\centering\sffamily\bfseries\fontsize{22}{29}\selectfont #1\par}}
+\newcommand{\engtitle}[1]{{\centering\western\fontsize{13}{17}\selectfont #1\par}\vspace{6pt}}
+\begin{document}
+\fontsize{10.6}{16}\selectfont
+
+
+\articletitle{双段热整流器的性能界与长度容差设计}
+
+\engtitle{Sharp bounds and length-tolerant design for two-segment thermal rectifiers}
+
+{\fontsize{9.6}{14}\selectfont \textbf{摘要}\hspace{.85em}研究固定冷热端温度、界面理想接触的一维双段傅里叶热整流器。两种材料的全温区导热积分之比给出匹配长度比 \inlineformula{FEFF0072005F0030003D004B005F0041002F004B005F0042}{r_0=K_A/K_B}。在该几何下，正反向界温相等。热导率连续时，该点是整流比的驻点。在一个光滑反例中，匹配点 \inlineformula{FEFF0072003D0031}{r=1} 是正半轴上的严格局部最大点，也是 \inlineformula{FEFF005B0032002F0033002C0033002F0032005D}{[2/3,3/2]} 内的唯一最大点，整流比为 \inlineformula{FEFF00330033002F00330031}{33/31}。全局最大值 \inlineformula{FEFF00310037002F00310035}{17/15} 在 \inlineformula{FEFF0072003D0033}{r=3} 取得。仅给定匹配整流比与相对长度比，即可精确刻画定向整流比的可达范围。进一步固定两种材料各自的热导率幅值，并令每种材料高、低半温区的导热积分相等，可求得对全部长度比同时成立的逐点最优曲线。对任意有限闭长度区间，还可构造一对材料，使整流比处处等于该区间的最优保证值。在选定分支上，由目标整流比可反求完整的可行长度比窗口 \inlineformula{FEFF005B004C002C0055005D}{[L,U]}，进而得到最优标称长度比与两段各自允许的最大相对误差。分段热流平衡和有理数运算验证构造，铜硅公开物性提供低温数值算例。\par}
+
+{\fontsize{9.6}{14}\selectfont \textbf{关键词}\hspace{.85em}热整流\hspace{.85em}傅里叶导热\hspace{.85em}界面温度\hspace{.85em}尖锐界\hspace{.85em}长度容差\par}
+
+{\western \fontsize{9.6}{14}\selectfont \textbf{Abstract}\hspace{.85em}We study steady one-dimensional Fourier conduction through two segments in ideal contact between fixed temperature baths. The ratio of the integrated conductivities defines the matched length ratio \inlineformula{FEFF0072005F0030003D004B005F0041002F004B005F0042}{r_0=K_A/K_B}. At this geometry the two interface temperatures coincide, and continuous conductivities give a stationary rectification ratio. In a smooth example, the two segments have equal lengths at matching. This geometry (\inlineformula{FEFF0072003D0031}{r=1}) is a strict local maximizer on the positive axis and the unique maximizer on \inlineformula{FEFF005B0032002F0033002C0033002F0032005D}{[2/3,3/2]}, with ratio \inlineformula{FEFF00330033002F00330031}{33/31}. The global maximum of \inlineformula{FEFF00310037002F00310035}{17/15} is attained at \inlineformula{FEFF0072003D0033}{r=3}. We characterize the full range of the directed rectification ratio from the matched ratio and the relative length ratio alone. With independent bounds on the two conductivities and equal conductivity integrals over each half of the temperature interval for each material, we derive the pointwise optimal ratio. On any compact interval of positive length ratios, one pair of materials attains the best worst-case ratio as a constant. On a chosen branch, inverting the target ratio gives the full feasible length-ratio window, the optimal nominal geometry and the largest admissible independent error in each segment length. Exact heat-balance calculations verify the construction. Published copper and silicon data illustrate the fixed-material problem.\par}
+
+{\western \fontsize{9.6}{14}\selectfont \textbf{Keywords}\hspace{.85em}thermal rectification, Fourier conduction, interface temperature, sharp bounds, length tolerance\par}
+
+\paperheading{1\hspace{.85em}引言}{1\hspace{.85em}引言}
+
+在两种材料串联的细杆中，交换冷热端会改变各段经历的温区。如果总热阻随之改变，就会出现热整流。材料已知时，什么长度比使正反向热流之比最大？若两段长度各有加工误差，能否设计一对材料，使整个允许区间都维持同一整流比？\par
+
+Peyrard [1] 从傅里叶定律讨论选材，Dames [2] 在幂律物性和小温差下给出热阻匹配条件。Shih 等 [3] 将正反界温相等与最优长度联系起来。Huang 与 Liao [4]、Wang 等 [5] 的摘要将这一条件用于一般温变热导率。Lv [6] 的预印本则给出匹配最优的单次交叉充分条件，以及热导率比单调时的推论。\par
+
+Kang 等 [7] 对相变异质结给出分区解和性能平台。Yang 等 [8]、Kobayashi [9]、Naso 等 [10] 研究指定温变物性或空间梯度下的优化。实验也观察到长度比和相变陡峭程度的影响 [11]。本文在固定热浴下先给出匹配判据的反例，再由匹配性能推导尖锐双边界，最后求解幅值与积分约束下的区间最优恒值及加工容差。\par
+
+\Needspace{8.2\baselineskip}
+
+\paperheading{2\hspace{.85em}双段导热模型与匹配判据}{2\hspace{.85em}双段导热模型与匹配判据}
+
+\subheading{2.1\hspace{.85em}热流平衡与长度灵敏度}{2.1\hspace{.85em}热流平衡与长度灵敏度}
+
+\Needspace{5.5\baselineskip}
+
+设两段截面积相同且恒定，侧壁绝热，无内热源，界面处温度和热流连续。热导率 \inlineformula{FEFF03BA005F0041002C03BA005F0042}{\kappa_A,\kappa_B} 为正、有限、分段连续的单值函数。设 \inlineformula{FEFF03940054003D0054005F006822120054005F0063003E0030}{\Delta T=T_h-T_c>0}、\inlineformula{FEFF03B8003D0028005422120054005F00630029002F03940054}{\theta=(T-T_c)/\Delta T}。给定材料 \inlineformula{FEFF00692208007B0041002C0042007D}{i\in\{A,B\}}，定义\par
+
+\begin{equation*}
+\displayformula{FEFF0046005F0069002800540029003D222B005F00280054005F00630029005E005403BA005F0069002800740029002000640074002C0020004B005F0069003D0046005F006900280054005F00680029}{F_i(T)=\int_{T_c}^T\kappa_i(t)\,\mathrm{d}t,\qquad K_i=F_i(T_h)}
+\end{equation*}
+
+两种材料的归一化累积积分分别为 \inlineformula{FEFF0061002803B80029003D0046005F004100280054005F0063002B03B8039400540029002F004B005F0041}{a(\theta)=F_A(T_c+\theta\Delta T)/K_A} 和 \inlineformula{FEFF0062002803B80029003D0046005F004200280054005F0063002B03B8039400540029002F004B005F0042}{b(\theta)=F_B(T_c+\theta\Delta T)/K_B}，均从 0 严格增至 1。\inlineformula{FEFF0072003D004C005F0041002F004C005F0042}{r=L_A/L_B} 为实际长度比，匹配条件 \inlineformula{FEFF004B005F0041002F004C005F0041003D004B005F0042002F004C005F0042}{K_A/L_A=K_B/L_B} 给出长度比 \inlineformula{FEFF0072005F0030003D004B005F0041002F004B005F0042}{r_0=K_A/K_B}，\inlineformula{FEFF03C1003D0072002F0072005F0030}{\rho=r/r_0} 表示相对匹配几何的偏离。\par
+
+\textbf{主要符号}\hspace{.85em}\inlineformula{FEFF03BA005F0069002800540029}{\kappa_i(T)} 表示局部热导率，单位为 \inlineformula{FEFF0057002F0028006D0020004B0029}{\mathrm{W/(m\,K)}}。\inlineformula{FEFF004B005F0069}{K_i} 表示全工作温区的导热积分，单位为 \inlineformula{FEFF0057002F006D}{\mathrm{W/m}}。\inlineformula{FEFF0061002C0062}{a,b} 无量纲。长度计算用 \inlineformula{FEFF0072}{r} 或 \inlineformula{FEFF03C1}{\rho}，下标 \inlineformula{FEFF002B}{+}、\inlineformula{FEFF2212}{-} 标明热流方向。第 5.2 节用 \inlineformula{FEFF03BB005F004C}{\lambda_L} 换算长度偏差，第 6.3 节用 \inlineformula{FEFF03B3005F03BA}{\gamma_\kappa} 传播物性偏差。\par
+
+A 接热端时的热流密度大小记为 \inlineformula{FEFF004A005F002B}{J_+}，B 接热端时记为 \inlineformula{FEFF004A005F2212}{J_-}。取定向整流比 \inlineformula{FEFF0052002800720029003D004A005F002B002F004A005F2212}{R(r)=J_+/J_-}，并记 \inlineformula{FEFF211B002803C10029003D005200280072005F003003C10029}{\mathcal R(\rho)=R(r_0\rho)}。例如 \inlineformula{FEFF0052003D0031002E0035}{R=1.5} 表示 A 接热端时的热流大 50\%。全文优化固定材料方向的 \inlineformula{FEFF0052}{R}，其值可以小于 1。只比较热流不对称程度时可另取 \inlineformula{FEFF0044003D006D0061007800280052002C0031002F00520029}{D=\max(R,1/R)}。交换材料标签使 \inlineformula{FEFF0052}{R} 变为 \inlineformula{FEFF0031002F0052}{1/R}，同时保留 \inlineformula{FEFF0044}{D}。定义无量纲热流 \inlineformula{FEFF006A005F00B1003D004A005F00B1004C005F0042002F004B005F0042}{j_\pm=J_\pm L_B/K_B}。设 \inlineformula{FEFF0070002C0071}{p,q} 分别为正、反向的归一化界面温度，实际温度为 \inlineformula{FEFF0054005F0063002B007003940054002C0054005F0063002B007103940054}{T_c+p\Delta T,T_c+q\Delta T}。分别沿两段积分傅里叶定律，得到\par
+
+\begin{equation*}
+\displayformula{FEFF0061002800700029002B03C10062002800700029003D0031002C00200061002800710029002B03C10062002800710029003D03C1}{a(p)+\rho b(p)=1,\qquad a(q)+\rho b(q)=\rho}\tag{1}
+\end{equation*}
+
+\Needspace{5.5\baselineskip}
+
+正向热流满足 \inlineformula{FEFF006A005F002B003D0062002800700029003D005B003122120061002800700029005D002F03C1}{j_+=b(p)=[1-a(p)]/\rho}，反向热流满足 \inlineformula{FEFF006A005F2212003D003122120062002800710029003D0061002800710029002F03C1}{j_-=1-b(q)=a(q)/\rho}。令 \inlineformula{FEFF0064003D006222120061}{d=b-a}。由于 \inlineformula{FEFF0031002B0064002800700029003D00280031002B03C100290062002800700029}{1+d(p)=(1+\rho)b(p)}、\inlineformula{FEFF003122120064002800710029003D00280031002B03C10029005B003122120062002800710029005D}{1-d(q)=(1+\rho)[1-b(q)]}，整流比也可写成\par
+
+\begin{equation*}
+\displayformula{FEFF0052003D00280031002B00640028007000290029002F00280031221200640028007100290029}{R=\frac{1+d(p)}{1-d(q)}}\tag{2}
+\end{equation*}
+
+\Needspace{5.5\baselineskip}
+
+固定材料与热浴后 \inlineformula{FEFF0072005F0030003E0030}{r_0>0} 是常数。因此实际长度比 \inlineformula{FEFF0072}{r} 增大时，归一化长度比 \inlineformula{FEFF03C1}{\rho} 也增大。正向界温 \inlineformula{FEFF0070}{p} 严格下降，反向界温 \inlineformula{FEFF0071}{q} 严格上升。这一排序可由式 (1) 的严格单调性得到。在物性连续处，记 \inlineformula{FEFF0053005F03C1002800740029003D00612032002800740029002B03C100622032002800740029003E0030}{S_\rho(t)=a'(t)+\rho b'(t)>0}，隐式求导进一步给出\par
+
+\begin{equation*}
+\displayformula{FEFF00640070002F0028006403C10029003D2212002800620028007000290029002F00280053005F03C10028007000290029003C0030002C002000640071002F0028006403C10029003D00280031221200620028007100290029002F00280053005F03C10028007100290029003E0030}{\frac{\mathrm{d}p}{\mathrm{d}\rho}=-\frac{b(p)}{S_\rho(p)}<0,\qquad \frac{\mathrm{d}q}{\mathrm{d}\rho}=\frac{1-b(q)}{S_\rho(q)}>0}
+\end{equation*}
+
+\Needspace{5.5\baselineskip}
+
+当 \inlineformula{FEFF0072003D0072005F0030}{r=r_0} 时，\inlineformula{FEFF03C1003D0031}{\rho=1}，式 (1) 的两条方程完全相同，故两界温重合。反过来，重合意味着两式左端相等，因而 \inlineformula{FEFF03C1003D0031}{\rho=1}。将该共同值记为 \inlineformula{FEFF03B8005F006D}{\theta_m}。同时缩放两段长度保留整流比。令 \inlineformula{FEFF0067002803B80029003D03BA005F004100280054005F0063002B03B8039400540029002F03BA005F004200280054005F0063002B03B8039400540029003D0072005F003000612032002803B80029002F00622032002803B80029}{g(\theta)=\kappa_A(T_c+\theta\Delta T)/\kappa_B(T_c+\theta\Delta T)=r_0a'(\theta)/b'(\theta)}。两界温处物性连续时有\par
+
+\begin{equation*}
+\displayformula{FEFF00280064006C006E002000520029002F00280064006C006E002000720029003D00280072005B006700280070002922120067002800710029005D0029002F0028005B0067002800700029002B0072005D005B0067002800710029002B0072005D0029}{\frac{d\ln R}{d\ln r}=\frac{r[g(p)-g(q)]}{[g(p)+r][g(q)+r]}}\tag{3}
+\end{equation*}
+
+固定 \inlineformula{FEFF004C005F0042}{L_B} 时，正反向对数热流对 \inlineformula{FEFF006C006E00200072}{\ln r} 的导数分别为 \inlineformula{FEFF22120072002F005B0067002800700029002B0072005D}{-r/[g(p)+r]}、\inlineformula{FEFF22120072002F005B0067002800710029002B0072005D}{-r/[g(q)+r]}，相减得式 (3)。因此，若物性在匹配界温连续，该处导数为零。若 \inlineformula{FEFF0067}{g} 严格递增，则 \inlineformula{FEFF0072003C0072005F0030}{r<r_0} 时 \inlineformula{FEFF0070003E0071}{p>q}，导数为正，\inlineformula{FEFF0072003E0072005F0030}{r>r_0} 时导数为负，匹配点给出唯一全局最大值。若 \inlineformula{FEFF0067}{g} 严格递减，该点给出唯一全局最小值。热导率比单调的充分性已见 [6，推论 4.2]。非单调时，\inlineformula{FEFF007022600071}{p\ne q} 也可满足 \inlineformula{FEFF0067002800700029003D0067002800710029}{g(p)=g(q)}。\par
+
+\subheading{2.2\hspace{.85em}光滑反例与公开材料表的检验}{2.2\hspace{.85em}光滑反例与公开材料表的检验}
+
+\textbf{光滑正热导率}\hspace{.85em}取 \inlineformula{FEFF004B005F0041003D004B005F0042}{K_A=K_B}，\inlineformula{FEFF0068002803B80029003D00730069006E005E00320028003203C003B80029002F00320030}{h(\theta)=\sin^2(2\pi\theta)/20}，令 \inlineformula{FEFF0061003D03B8221200330068}{a=\theta-3h}、\inlineformula{FEFF0062003D03B8002B0068}{b=\theta+h}。由 \inlineformula{FEFF0033007C00682032007C2264003303C0002F00310030003C0031}{3|h'|\le3\pi/10<1} 得两种热导率处处为正。等长时 \inlineformula{FEFF0070003D0071003D0031002F0032}{p=q=1/2}，有 \inlineformula{FEFF0052002800310029003D0031}{R(1)=1}。在 \inlineformula{FEFF0072003D0033}{r=3} 时，\inlineformula{FEFF0061002B00330062003D003403B8}{a+3b=4\theta}，故 \inlineformula{FEFF0070003D0031002F0034002C0071003D0033002F0034}{p=1/4,q=3/4}，正反向热流分别为 \inlineformula{FEFF006A005F002B003D0033002F00310030002C006A005F2212003D0031002F0035}{j_+=3/10,j_-=1/5}。又有 \inlineformula{FEFF00302264006422640031002F0035}{0\le d\le1/5}，由式 (2) 可知全部长度比均满足 \inlineformula{FEFF00312264005222640033002F0032}{1\le R\le3/2}（图 1）。整流比的下界 1 在匹配几何 \inlineformula{FEFF0072003D0031}{r=1} 取到。达到上界 \inlineformula{FEFF0033002F0032}{3/2} 要求两界温都落在 \inlineformula{FEFF0031002F0034002C0033002F0034}{1/4,3/4} 上。正向方程只允许 \inlineformula{FEFF00722208007B0033002C0031002F0032007D}{r\in\{3,1/2\}}，反向方程只允许 \inlineformula{FEFF00722208007B0033002C0031002F0037007D}{r\in\{3,1/7\}}，故 \inlineformula{FEFF0072003D0033}{r=3} 是唯一全局最大点。\par
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.97\linewidth]{results/fig1_counterexample.pdf}
+\par\raggedright\legendtext{图 1\hspace{.85em}正弦材料的累积积分与长度响应。匹配点给出下界 \inlineformula{FEFF0052002800310029003D0031}{R(1)=1}，全局峰值为 \inlineformula{FEFF0052002800330029003D0033002F0032}{R(3)=3/2}。}\end{minipage}\par
+
+这个例子在匹配处恰好没有整流。附录 A 构造出匹配值已大于 1 的光滑反例。附录 B 的匹配点在全域 \inlineformula{FEFF0072003E0030}{r>0} 上是严格局部最大点，在受限区间 \inlineformula{FEFF005B0032002F0033002C0033002F0032005D}{[2/3,3/2]} 上是唯一的区间最大点。它在 \inlineformula{FEFF0072003D0031}{r=1} 达到 \inlineformula{FEFF00330033002F00330031}{33/31}，在 \inlineformula{FEFF0072003D0033}{r=3} 达到更高的全局值 \inlineformula{FEFF00310037002F00310035}{17/15}。后一构造还可使一段的热导率精确恒定。这些例子在所有长度上都有 \inlineformula{FEFF005222650031}{R\ge1}，换用 \inlineformula{FEFF0044}{D} 也保留结论。\par
+
+\textbf{已有理论材料表}\hspace{.85em}Lv [6] 的预印本第 5.1 节以三种材料制成六个空间层，式 (21) 给出各材料在六个等宽温区内的热导率。仅取其中的 C、A，各用一个空间段，便得到独立的双段检验。选高低热导率之比为 2，从冷到热的六个温区内，C 的热导率依次为 \inlineformula{FEFF00280031002C0031002C0032002C0031002C0032002C00310029}{(1,1,2,1,2,1)}，A 为 \inlineformula{FEFF00280032002C0031002C0031002C0032002C0031002C00310029}{(2,1,1,2,1,1)}。两材料都来自该理论构造。\par
+
+令 C 段接热端时为正向，\inlineformula{FEFF004C005F0041003D0031}{L_A=1}，\inlineformula{FEFF0072003D004C005F0043002F004C005F0041}{r=L_C/L_A}，热浴温度为 0、1。两个全程导热积分均为 \inlineformula{FEFF0034002F0033}{4/3}，故匹配长度比为 1。表 1 直接将热导率在相应温区内积分，再除以所在段的长度。\par
+
+\par\noindent\begin{minipage}{\linewidth}\legendtext{表 1\hspace{.85em}公开理论材料 C、A 在两种长度比下的精确稳态。\inlineformula{FEFF004A005F00B1}{J_\pm} 由原表物性、单位温差及 \inlineformula{FEFF004C005F0041003D0031}{L_A=1} 直接计算。物性取自文献 [6] 式 (21)，双段组合、热流与极值由本文计算。}\smallskip
+{\centering\fontsize{9.2}{13}\selectfont\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+长度比 \inlineformula{FEFF0072}{r} & 正向界温 \inlineformula{FEFF0070}{p} & 反向界温 \inlineformula{FEFF0071}{q} & 正向热流 \inlineformula{FEFF004A005F002B}{J_+} & 反向热流 \inlineformula{FEFF004A005F2212}{J_-} & 整流比 \inlineformula{FEFF0052}{R} \\
+\midrule
+\inlineformula{FEFF0031}{1} & \inlineformula{FEFF0031002F0032}{1/2} & \inlineformula{FEFF0031002F0032}{1/2} & \inlineformula{FEFF0032002F0033}{2/3} & \inlineformula{FEFF0032002F0033}{2/3} & \inlineformula{FEFF0031}{1} \\
+\inlineformula{FEFF0035002F0032}{5/2} & \inlineformula{FEFF00310031002F00340032}{11/42} & \inlineformula{FEFF0032002F0033}{2/3} & \inlineformula{FEFF0033002F0037}{3/7} & \inlineformula{FEFF0031002F0033}{1/3} & \inlineformula{FEFF0039002F0037}{9/7} \\
+\bottomrule\end{tabular*}\par}\end{minipage}\par
+
+例如 \inlineformula{FEFF0072003D0035002F0032}{r=5/2} 时，正向冷侧 A 段给出 \inlineformula{FEFF004A005F002B003D0032002F0036002B002800310031002F0034003222120031002F00360029003D0033002F0037}{J_+=2/6+(11/42-1/6)=3/7}。反向热侧 A 段给出 \inlineformula{FEFF004A005F2212003D003122120032002F0033003D0031002F0033}{J_-=1-2/3=1/3}。直接对 C 段积分再除以 \inlineformula{FEFF0035002F0032}{5/2}，得到同一对热流。将 C 和 A 的累积积分分别归一化为 \inlineformula{FEFF0061002C0062}{a,b}。在七个温区端点处，\inlineformula{FEFF0064003D006222120061}{d=b-a} 的值依次是 \inlineformula{FEFF00280030002C0031002F0038002C0031002F0038002C0030002C0031002F0038002C0030002C00300029}{(0,1/8,1/8,0,1/8,0,0)}。节点之间线性，故 \inlineformula{FEFF00302264006422640031002F0038}{0\le d\le1/8}。式 (2) 给出 \inlineformula{FEFF00312264005222640039002F0037}{1\le R\le9/7}，表中两种长度分别达到双段模型的全局最小和最大值。\par
+
+这里的 \inlineformula{FEFF0039002F0037}{9/7} 是 C、A 各占一个空间段时的精确最大值。原文对该材料库的两材料、更广几何类给出 \inlineformula{FEFF0035002F0033}{5/3} 上界 [6，式 (22)]。Huang 与 Liao [4] 的应用还讨论改变孔隙几何或工作温度，涉及石墨烯薄膜与纳米网格。Wang 等 [5] 的公开图注也包含变温区的优化。以上比较所排除的是固定热浴、固定两条物性、只改变长度时“等界温足以保证全局最优”的无条件命题。两篇期刊论文完整推导中的附加假设，仍需对照全文和补充材料确认。\par
+
+\paperheading{3\hspace{.85em}由匹配性能确定的尖锐双边界}{3\hspace{.85em}由匹配性能确定的尖锐双边界}
+
+一个器件在匹配几何的整流比可以通过一次正反向比较确定。如果只保留这个数值而允许材料曲线改变，实际几何所能达到的极限仍可精确计算。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{定理 1（匹配性能给出的完整取值范围）}\hspace{.85em}固定匹配整流比 \inlineformula{FEFF0052005F0030003D005200280072005F00300029003E0030}{R_0=R(r_0)>0} 与相对长度比 \inlineformula{FEFF03C1003E0030}{\rho>0}，记 \inlineformula{FEFF006B003D006D00610078002803C1002C0031002F03C10029}{k=\max(\rho,1/\rho)}。任意正热导率满足\par
+
+\begin{equation*}
+\displayformula{FEFF006D0061007800280052005F0030002F006B002C0052005F0030002F00280031002B0052005F003000290029226400520028007200292264006D0069006E0028006B0052005F0030002C0031002B0052005F00300029}{\max\left(\frac{R_0}{k},\frac{R_0}{1+R_0}\right)\le R(r)\le\min\left(kR_0,1+R_0\right)}\tag{4}
+\end{equation*}
+
+在 \inlineformula{FEFF03C1003D0031}{\rho=1} 时，上下界均等于 \inlineformula{FEFF0052005F0030}{R_0}。对每个有限的 \inlineformula{FEFF03C122600031}{\rho\ne1}，两端都取严格不等号。反之，两端之间的每个数都能由一对光滑正热导率实现。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{证明：} 在匹配点令 \inlineformula{FEFF007A003D0062002803B8005F006D0029}{z=b(\theta_m)}。式 (1) 给出 \inlineformula{FEFF0061002803B8005F006D0029003D00312212007A}{a(\theta_m)=1-z}，因而 \inlineformula{FEFF007A003D0052005F0030002F00280031002B0052005F00300029}{z=R_0/(1+R_0)}。先取 \inlineformula{FEFF03C1003E0031}{\rho>1}，此时 \inlineformula{FEFF0070003C03B8005F006D003C0071}{p<\theta_m<q}。写 \inlineformula{FEFF0058003D0062002800700029}{X=b(p)}，\inlineformula{FEFF0059003D003122120062002800710029}{Y=1-b(q)}，则 \inlineformula{FEFF0052003D0058002F0059}{R=X/Y}。由 \inlineformula{FEFF0061002800700029003D0031221203C10058}{a(p)=1-\rho X} 介于 0 和 \inlineformula{FEFF00312212007A}{1-z} 之间，以及 \inlineformula{FEFF0062002800700029003C007A}{b(p)<z}，得 \inlineformula{FEFF007A002F03C1003C0058003C006D0069006E0028007A002C0031002F03C10029}{z/\rho<X<\min(z,1/\rho)}。同理，\inlineformula{FEFF00312212007A003C0061002800710029003D03C10059003C0031}{1-z<a(q)=\rho Y<1} 且 \inlineformula{FEFF0062002800710029003E007A}{b(q)>z}，故\par
+
+\begin{equation*}
+\displayformula{FEFF002800312212007A0029002F03C1003C0059003C006D0069006E002800312212007A002C0031002F03C10029}{\frac{1-z}{\rho}<Y<\min\left(1-z,\frac1{\rho}\right)}\tag{5}
+\end{equation*}
+
+把 \inlineformula{FEFF0058}{X} 的上端除以 \inlineformula{FEFF0059}{Y} 的下端，或反向选端点，即得式 (4)。\inlineformula{FEFF03C1003C0031}{\rho<1} 时交换两种材料标签，同时使 \inlineformula{FEFF03C1002C0052002C0052005F0030}{\rho,R,R_0} 分别变为其倒数，所得界等价。\inlineformula{FEFF03C1003D0031}{\rho=1} 时两端都等于 \inlineformula{FEFF0052005F0030}{R_0}。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{可达性}\hspace{.85em}从上述两个开区间独立选取 \inlineformula{FEFF0058002C0059}{X,Y}。在归一化温度 \inlineformula{FEFF0031002F0034002C0031002F0032002C0033002F0034}{1/4,1/2,3/4} 处，对 \inlineformula{FEFF00280061002C00620029}{(a,b)} 依次指定数对\par
+
+\begin{equation*}
+\displayformula{FEFF00280031221203C10058002C00580029002C0020002800312212007A002C007A0029002C0020002803C10059002C0031221200590029}{(1-\rho X,X),\qquad(1-z,z),\qquad(\rho Y,1-Y)}\tag{6}
+\end{equation*}
+
+两个坐标分别严格递增，在两端补入 \inlineformula{FEFF00280030002C00300029}{(0,0)}、\inlineformula{FEFF00280031002C00310029}{(1,1)} 后线性连接，便得到两条斜率为正的累积曲线。式 (1) 恰好以指定三点为 \inlineformula{FEFF0070002C03B8005F006D002C0071}{p,\theta_m,q}。让 \inlineformula{FEFF0058002C0059}{X,Y} 向相反的端点逼近即可逼近两界。由于开矩形连通，连续函数 \inlineformula{FEFF0058002F0059}{X/Y} 的值域还包含两界之间的每个值。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{光滑且精确的实现}\hspace{.85em}将式 (6) 的三个温度和两个端点依次记为 \inlineformula{FEFF0074005F0030002C002E002E002E002C0074005F0034}{t_0,\ldots,t_4}。对任一指定累积曲线 \inlineformula{FEFF0066}{f}（\inlineformula{FEFF0061}{a} 或 \inlineformula{FEFF0062}{b}），记 \inlineformula{FEFF0068005F006A003D0074005F006A22120074005F0028006A221200310029}{h_j=t_j-t_{j-1}}、\inlineformula{FEFF004D005F006A003D006600280074005F006A00292212006600280074005F0028006A2212003100290029003E0030}{M_j=f(t_j)-f(t_{j-1})>0}。取 \inlineformula{FEFF0030003C0064005F0030003C006D0069006E005F006A004D005F006A002F0068005F006A}{0<d_0<\min_j M_j/h_j}。在各开温区内选紧支撑的非负光滑函数 \inlineformula{FEFF03C6005F006A}{\phi_j}，令其积分为 1，并在区间外延为零。定义新的归一化热导率\par
+
+\begin{equation*}
+\displayformula{FEFF006B005F0066002800740029003D0064005F0030002B2211005F0028006A003D00310029005E00340028004D005F006A22120064005F00300068005F006A002903C6005F006A002800740029}{k_f(t)=d_0+\sum_{j=1}^4(M_j-d_0 h_j)\phi_j(t)}
+\end{equation*}
+
+于是 \inlineformula{FEFF006B005F0066}{k_f} 处处光滑且严格为正，在第 \inlineformula{FEFF006A}{j} 段的积分恰为 \inlineformula{FEFF004D005F006A}{M_j}。从零积分得到的两条新累积曲线在五个节点分别保持原值。式 (1) 的左端严格递增，故三个指定界温仍分别是对应方程的唯一解，两方向热流及其商也精确保留。这是对每个固定的 \inlineformula{FEFF00280052005F0030002C03C10029}{(R_0,\rho)} 分别构造材料。\par
+
+图 2 给出两组匹配整流比对应的开区间及可逼近的边界。\par
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.97\linewidth]{results/fig_sharp_bounds.pdf}
+\par\raggedright\legendtext{图 2\hspace{.85em}\inlineformula{FEFF0052005F0030003D0031}{R_0=1} 和 \inlineformula{FEFF0052005F0030003D0032}{R_0=2} 时的尖锐界。离开匹配点，虚线之间的全部比值可达。左图的曲线为正弦材料，橙点为四温区构造。}\end{minipage}\par
+
+\textbf{匹配处无整流的特例}\hspace{.85em}固定 \inlineformula{FEFF0052005F0030003D0031}{R_0=1} 时，每个偏离量 \inlineformula{FEFF006B003E0031}{k>1} 下，跨材料的定向上确界为 \inlineformula{FEFF006D0069006E0028006B002C00320029}{\min(k,2)}。再允许任取几何，两种方向的上确界均为 2。固定 \inlineformula{FEFF03C1003D0033}{\rho=3}，按四个等温宽小区间给 A 分配积分 \inlineformula{FEFF002803B5002C0031002F0032221203B5002C03B5002C0031002F0032221203B50029}{(\varepsilon,1/2-\varepsilon,\varepsilon,1/2-\varepsilon)}，给 B 分配 \inlineformula{FEFF00280076002C0031002F003222120076002C0076002C0031002F0032221200760029}{(v,1/2-v,v,1/2-v)}，其中 \inlineformula{FEFF0076003D00280031221203B50029002F0033}{v=(1-\varepsilon)/3}，\inlineformula{FEFF0030003C03B5003C0031002F0034}{0<\varepsilon<1/4}。代入式 (1) 得 \inlineformula{FEFF0070003D0031002F0034002C0071003D0033002F0034}{p=1/4,q=3/4}，\inlineformula{FEFF0052003D00280031221203B50029002F00280031002F0032002B03B50029}{R=(1-\varepsilon)/(1/2+\varepsilon)}。取 \inlineformula{FEFF03B5003D0031002F003100300030}{\varepsilon=1/100} 得 \inlineformula{FEFF00330033002F00310037}{33/17}。取 \inlineformula{FEFF03B521920030005E002B}{\varepsilon\to0^+} 即趋于 2。该过程允许材料的最低热导率趋于零，第 4 节处理热导率范围固定的情形。\par
+
+这个界也能筛除不可能的设计指标。若 \inlineformula{FEFF0052005F0030003D0031}{R_0=1}，且制造上只允许 \inlineformula{FEFF0030002E0039226403C122640031002E0031}{0.9\le\rho\le1.1}，则两个方向的整流比均不超过 \inlineformula{FEFF00310030002F0039}{10/9}。要通过几何获得 50\% 的定向热流增幅，对严格正物性，必要条件是 \inlineformula{FEFF03C1003E0031002E0035}{\rho>1.5} 或 \inlineformula{FEFF03C1003C0032002F0033}{\rho<2/3}。满足此条件后，能否实现目标仍由材料曲线决定。\par
+
+\paperheading{4\hspace{.85em}幅值与温区积分约束下的逐点最优材料}{4\hspace{.85em}幅值与温区积分约束下的逐点最优材料}
+
+将两条热导率分别除以各自的全温区平均值，得到 \inlineformula{FEFF00612032002803B80029002C00622032002803B80029}{a'(\theta),b'(\theta)}。比较候选曲线时固定各材料的全温区积分 \inlineformula{FEFF004B005F0041002C004B005F0042}{K_A,K_B}，二者可以不同。物理长度比由 \inlineformula{FEFF0072003D0072005F003003C1}{r=r_0\rho} 换回。对每种材料，要求上下半温区各贡献其总导热积分的一半，即 \inlineformula{FEFF006100280031002F00320029003D006200280031002F00320029003D0031002F0032}{a(1/2)=b(1/2)=1/2}。各自的归一化变化幅度由 \inlineformula{FEFF03B1002C03B2}{\alpha,\beta} 独立给定\par
+
+\begin{equation*}
+\displayformula{FEFF0031221203B122640061203222640031002B03B1002C00200031221203B222640062203222640031002B03B2002C00200030226403B1002C03B2003C0031}{1-\alpha\le a'\le 1+\alpha,\qquad 1-\beta\le b'\le 1+\beta,\qquad 0\le\alpha,\beta<1}\tag{7}
+\end{equation*}
+
+记此材料类为 \inlineformula{FEFFD835DC9C005F002803B1002C03B20029}{\mathcal A_{\alpha,\beta}}，允许正的分段常值热导率，其中导数界按几乎处处成立理解。所有成员均有 \inlineformula{FEFF211B002800310029003D0031}{\mathcal R(1)=1}。比较两方向的有量纲热流时，同时固定 \inlineformula{FEFF004C005F0042}{L_B} 与 \inlineformula{FEFF03C1}{\rho}。\par
+
+\textbf{定理 2（同一对材料在每个长度比处最优）}\hspace{.85em}令 \inlineformula{FEFF006C002803B80029003D006D0069006E007B03B8002C007C03B822120031002F0032007C002C0031221203B8007D}{\ell(\theta)=\min\{\theta,|\theta-1/2|,1-\theta\}}。取 \inlineformula{FEFF0061005F002A002803B80029003D03B8221203B1006C002803B80029}{a_*(\theta)=\theta-\alpha\ell(\theta)}、\inlineformula{FEFF0062005F002A002803B80029003D03B8002B03B2006C002803B80029}{b_*(\theta)=\theta+\beta\ell(\theta)}，则任意 \inlineformula{FEFF03C1003E0030}{\rho>0} 下，这对材料同时给出全类最大的正向热流与最小的反向热流。记它达到的定向整流比为 \inlineformula{FEFF0045005F002803B1002C03B20029002803C10029}{E_{\alpha,\beta}(\rho)}。\par
+
+\textbf{证明：} 函数 \inlineformula{FEFF0061002803B80029221203B8}{a(\theta)-\theta} 在 \inlineformula{FEFF03B8003D0030002C0031002F0032002C0031}{\theta=0,1/2,1} 三处为零，斜率绝对值至多为 \inlineformula{FEFF03B1}{\alpha}。从最近的固定点积分得 \inlineformula{FEFF006122650061005F002A}{a\ge a_*}。同理由 \inlineformula{FEFF007C0062203222120031007C226403B2}{|b'-1|\le\beta} 得 \inlineformula{FEFF006222640062005F002A}{b\le b_*}。这种节点处的 Lipschitz 点值界是经典结果 [12]。以 \inlineformula{FEFF004B005F0042002F004C005F0042}{K_B/L_B} 为热流单位，正向热流是 \inlineformula{FEFF00280031221200610029002F03C1}{(1-a)/\rho} 与 \inlineformula{FEFF0062}{b} 的交点值，也等于两函数较小者对温度取最大值。用下包络 \inlineformula{FEFF0061005F002A}{a_*} 代入 \inlineformula{FEFF00280031221200610029002F03C1}{(1-a)/\rho}、用上包络 \inlineformula{FEFF0062005F002A}{b_*} 代入 \inlineformula{FEFF0062}{b}，两项逐点均不减。反向两项 \inlineformula{FEFF0061002F03C1}{a/\rho}、\inlineformula{FEFF003122120062}{1-b} 则同步减小或不变。两条包络本身满足式 (7) 与三个节点的积分，因此上下热流界可同时取到。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{与光滑算例的联系}\hspace{.85em}取 \inlineformula{FEFF03B1003D00330063002C002003B2003D0063002C00200030003C0063003C0031002F0033}{\alpha=3c,\ \beta=c,\ 0<c<1/3}。最优累积差 \inlineformula{FEFF0064005F002A003D00340063006C}{d_*=4c\ell} 在 \inlineformula{FEFF0031002F0034}{1/4} 和 \inlineformula{FEFF0033002F0034}{3/4} 均达到 \inlineformula{FEFF0063}{c}。当 \inlineformula{FEFF03C1003D0033}{\rho=3} 时，\inlineformula{FEFF0061005F002A002B00330062005F002A003D003403B8}{a_*+3b_*=4\theta}，由式 (1) 两界温恰在这两个峰顶。式 (2) 给出该材料对在所有长度比上的最大值\par
+
+\begin{equation*}
+\displayformula{FEFF0052005F007000650061006B003D00280031002B00630029002F00280031221200630029002C00200052005F007000650061006B003D0031002E003900310036003100320039002E002E002E0020002000280063003D03C0002F003100300029}{R_{\mathrm{peak}}=\frac{1+c}{1-c},\qquad R_{\mathrm{peak}}=1.916129\ldots\ \ (c=\pi/10)}\tag{8}
+\end{equation*}
+
+设 \inlineformula{FEFF0073003D00730069006E0028003403C003B80029}{s=\sin(4\pi\theta)}，以同一波形 \inlineformula{FEFF0077002803B80029}{w(\theta)} 定义 \inlineformula{FEFF00612032003D00312212003300630077}{a'=1-3cw}、\inlineformula{FEFF00622032003D0031002B00630077}{b'=1+cw}。取 \inlineformula{FEFF0077003D0073}{w=s}、\inlineformula{FEFF0077003D00280033007322120073005E00330029002F0032}{w=(3s-s^3)/2} 或 \inlineformula{FEFF0077003D00740061006E00680028003800730029002F00740061006E0068002800380029}{w=\tanh(8s)/\tanh(8)}，两种物性的范围和各半区积分均保持。令 \inlineformula{FEFF0048005F0030003D0063222B005F0030005E00280031002F003400290077002803B800290020006403B8}{H_0=c\int_0^{1/4} w(\theta)\,\mathrm{d}\theta}。三种波形均在 \inlineformula{FEFF03C1003D0033}{\rho=3} 达到 \inlineformula{FEFF00280031002B00340048005F00300029002F00280031221200340048005F00300029}{(1+4H_0)/(1-4H_0)}。当 \inlineformula{FEFF0063003D03C0002F00310030}{c=\pi/10}，正弦波的峰值为 \inlineformula{FEFF0033002F0032}{3/2}，三次波为 \inlineformula{FEFF00330037002F00320033}{37/23}，光滑饱和波约为 \inlineformula{FEFF0031002E003800340033003800390034}{1.843894}（表 2）。若 \inlineformula{FEFF004B005F0041003D004B005F0042003D004B005F0030}{K_A=K_B=K_0}，总长为 \inlineformula{FEFF004C}{L}，该几何下 \inlineformula{FEFF004A005F002B004C002F004B005F0030003D0031002B00340048005F0030}{J_+L/K_0=1+4H_0}、\inlineformula{FEFF004A005F2212004C002F004B005F0030003D0031221200340048005F0030}{J_-L/K_0=1-4H_0}。波形从正弦趋近方波，正向热流上升，反向热流下降。\par
+
+\paperheading{5\hspace{.85em}长度区间上的最优恒值与加工容差}{5\hspace{.85em}长度区间上的最优恒值与加工容差}
+
+为求一个长度范围内的最坏性能，先求定理 2 的最优曲线。在右分支，从 \inlineformula{FEFF03C1003D0031}{\rho=1} 逐步增大长度比，\inlineformula{FEFF0070}{p} 由 \inlineformula{FEFF0031002F0032}{1/2} 向冷端下降，\inlineformula{FEFF0071}{q} 由 \inlineformula{FEFF0031002F0032}{1/2} 向热端上升，各自跨越一次方波材料的热导率跳点。两个界温跨过跳点所需的长度通常不同，这段长度范围决定曲线的顶端形状。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{逐点最优值}\hspace{.85em}先取 \inlineformula{FEFF03C122650031}{\rho\ge1}。用 \inlineformula{FEFF0075003D00280031221203B10029002F00280031002B03B20029}{u=(1-\alpha)/(1+\beta)}、\inlineformula{FEFF0076003D00280031002B03B10029002F00280031221203B20029}{v=(1+\alpha)/(1-\beta)} 表示方波材料在 \inlineformula{FEFF00280062002C00610029}{(b,a)} 平面内的两种斜率。令 \inlineformula{FEFF0043003D00280031002B00760029002F00280031002B00750029}{C=(1+v)/(1+u)}，\inlineformula{FEFF0048003D006D0069006E007B00280031002B00760029002F0032002C00200032002F00280031002B00750029007D}{H=\min\{(1+v)/2,\ 2/(1+u)\}}，\inlineformula{FEFF0078003D00280076002B03C10029002F00280075002B03C10029}{x=(v+\rho)/(u+\rho)}。定理 2 的最优比值为\par
+
+\begin{equation*}
+\displayformula{FEFF0045005F002803B1002C03B20029002803C10029003D006D0069006E007B0043002F0078002C00200048002C00200078007D}{E_{\alpha,\beta}(\rho)=\min\{C/x,\ H,\ x\}}\tag{9}
+\end{equation*}
+
+\textbf{推导：} 对 \inlineformula{FEFF03C122650031}{\rho\ge1}，有 \inlineformula{FEFF007022640031002F003222640071}{p\le 1/2\le q}。当 \inlineformula{FEFF0070003D0031002F0034}{p=1/4} 或 \inlineformula{FEFF0071003D0033002F0034}{q=3/4} 时，式 (1) 分别给出切换长度 \inlineformula{FEFF0073005F0070003D00280033002B03B10029002F00280031002B03B20029}{s_p=(3+\alpha)/(1+\beta)}、\inlineformula{FEFF0073005F0071003D00280033221203B10029002F00280031221203B20029}{s_q=(3-\alpha)/(1-\beta)}。在 \inlineformula{FEFF0070}{p} 到达 \inlineformula{FEFF0031002F0034}{1/4} 以前，其所在直线经过 \inlineformula{FEFF00280031002F0032002C0031002F00320029}{(1/2,1/2)}、斜率为 \inlineformula{FEFF0076}{v}，故 \inlineformula{FEFF006A005F002B003D00280031002B00760029002F005B003200280076002B03C10029005D}{j_+=(1+v)/[2(v+\rho)]}。越过以后直线经过原点、斜率为 \inlineformula{FEFF0075}{u}，故 \inlineformula{FEFF006A005F002B003D0031002F00280075002B03C10029}{j_+=1/(u+\rho)}。同理，\inlineformula{FEFF0071}{q} 到达 \inlineformula{FEFF0033002F0034}{3/4} 前后分别有 \inlineformula{FEFF006A005F2212003D00280031002B00750029002F005B003200280075002B03C10029005D}{j_-=(1+u)/[2(u+\rho)]}、\inlineformula{FEFF006A005F2212003D0031002F00280076002B03C10029}{j_-=1/(v+\rho)}。\par
+
+两处切换之前，商为 \inlineformula{FEFF0043002F0078}{C/x}，随 \inlineformula{FEFF03C1}{\rho} 增大而上升。两处切换之后，商为 \inlineformula{FEFF0078}{x}，随 \inlineformula{FEFF03C1}{\rho} 增大而下降。若 \inlineformula{FEFF0073005F0070003C0073005F0071}{s_p<s_q}，中间的商为 \inlineformula{FEFF0032002F00280031002B00750029}{2/(1+u)}。若 \inlineformula{FEFF0073005F0071003C0073005F0070}{s_q<s_p}，则为 \inlineformula{FEFF00280031002B00760029002F0032}{(1+v)/2}。两种顺序均取到 \inlineformula{FEFF0048}{H}，从而得到式 (9)。若至少一种幅值为正，右侧分支的最高值 \inlineformula{FEFF0048}{H} 恰在 \inlineformula{FEFF005B006D0069006E00280073005F0070002C0073005F00710029002C006D0061007800280073005F0070002C0073005F00710029005D}{[\min(s_p,s_q),\max(s_p,s_q)]} 取得。这个区间缩成一点的充要条件是 \inlineformula{FEFF03B1003D003303B2}{\alpha=3\beta}，此时两处切换长度均为 3。若两幅值均为零，全域 \inlineformula{FEFF211B003D0031}{\mathcal R=1}。\par
+
+\textbf{匹配点另一侧}\hspace{.85em}把温度反射并交换材料，令 \inlineformula{FEFF00740069006C00640065002800610029002800740029003D00312212006200280031221200740029}{\tilde a(t)=1-b(1-t)}、\inlineformula{FEFF00740069006C00640065002800620029002800740029003D00312212006100280031221200740029}{\tilde b(t)=1-a(1-t)}。由式 (1)，变换后两界温为 \inlineformula{FEFF003122120070}{1-p}、\inlineformula{FEFF003122120071}{1-q}，归一化长度比变为 \inlineformula{FEFF0031002F03C1}{1/\rho}，定向整流比保持。因此 \inlineformula{FEFF0045005F002803B1002C03B20029002803C10029003D0045005F002803B2002C03B1002900280031002F03C10029}{E_{\alpha,\beta}(\rho)=E_{\beta,\alpha}(1/\rho)}。两侧的最高值可以不同，求全域最大值须比较两个分支。例如 \inlineformula{FEFF03B1003D0031002F0035002C03B2003D0033002F0035}{\alpha=1/5,\beta=3/5} 时，\inlineformula{FEFF03C1003E0031}{\rho>1} 分支峰值为 \inlineformula{FEFF0034002F0033}{4/3}，\inlineformula{FEFF03C1003C0031}{\rho<1} 分支峰值为 \inlineformula{FEFF0033002F0032}{3/2}。\par
+
+\subheading{5.1\hspace{.85em}区间保证值与等值端点构造}{5.1\hspace{.85em}区间保证值与等值端点构造}
+
+\textbf{引理（在两段温区内取平均热导率）}\hspace{.85em}对任意一对正材料，若同在匹配点一侧的两个几何 \inlineformula{FEFF03C1005F006C003C03C1005F0068}{\rho_l<\rho_h} 满足 \inlineformula{FEFF211B002803C1005F006C0029003D211B002803C1005F00680029003D004B}{\mathcal R(\rho_l)=\mathcal R(\rho_h)=K}，则可以构造一对材料，在整个 \inlineformula{FEFF005B03C1005F006C002C03C1005F0068005D}{[\rho_l,\rho_h]} 上有 \inlineformula{FEFF211B003D004B}{\mathcal R=K}。构造保留两个端点处各自的正、反热流。每个改动温区内的新热导率仍落在原材料给定的常数上下界内。\par
+
+\textbf{证明：} 令 \inlineformula{FEFF0070005F0069002C0071005F0069}{p_i,q_i} 为两端的界温，\inlineformula{FEFF0069003D006C002C0068}{i=l,h}。因 \inlineformula{FEFF0070}{p} 递减、\inlineformula{FEFF0071}{q} 递增，区间 \inlineformula{FEFF005B0070005F0068002C0070005F006C005D}{[p_h,p_l]} 与 \inlineformula{FEFF005B0071005F006C002C0071005F0068005D}{[q_l,q_h]} 分居匹配界温两侧。对每条累积曲线分别连接这两段温区的端点，相当于各材料在每一段内都改用自己的平均热导率。端点处的 \inlineformula{FEFF0061002C0062}{a,b} 均被保留。等值条件给出 \inlineformula{FEFF006200280070005F00690029003D004B005B00312212006200280071005F00690029005D}{b(p_i)=K[1-b(q_i)]} 与 \inlineformula{FEFF00312212006100280070005F00690029003D004B006100280071005F00690029}{1-a(p_i)=K a(q_i)}。两式分别在两端相减，可知正、反两段的割线在 \inlineformula{FEFF00280062002C00610029}{(b,a)} 平面中有同一斜率 \inlineformula{FEFF006D003D03940061002F03940062003E0030}{m=\Delta a/\Delta b>0}。\par
+
+\Needspace{5.5\baselineskip}
+
+在正、反界温所在的割线上，分别写作 \inlineformula{FEFF0061003D006D0062002B0063005F0066}{a=m b+c_f} 和 \inlineformula{FEFF0061003D006D0062002B0063005F0072}{a=m b+c_r}。新曲线在端点处仍解原方程，正反界温随几何单调，故中间长度的界温始终位于相应割线上。由式 (1) 得\par
+
+\begin{equation*}
+\displayformula{FEFF006A005F002B003D0028003122120063005F00660029002F0028006D002B03C10029002C0020006A005F2212003D0028006D002B0063005F00720029002F0028006D002B03C10029}{j_+=\frac{1-c_f}{m+\rho},\qquad j_-=\frac{m+c_r}{m+\rho}}\tag{10}
+\end{equation*}
+
+两方向热流随 \inlineformula{FEFF03C1}{\rho} 按同一因子变化，商即为其端点值 \inlineformula{FEFF004B}{K}。同一侧、长度区间以外的界温均位于改动温区之外，两个热流也各自保留。对于式 (7)，匹配界温为 \inlineformula{FEFF0031002F0032}{1/2}，所以割线替换还保留全部半区积分。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{定理 3（任意长度区间上的最优恒值）}\hspace{.85em}给定非空有限闭区间 \inlineformula{FEFF0049003D005B03C1005F2212002C03C1005F002B005D228200280030002C221E0029}{I=[\rho_-,\rho_+]\subset(0,\infty)}，允许两端重合。对材料类 \inlineformula{FEFFD835DC9C005F002803B1002C03B20029}{\mathcal A_{\alpha,\beta}}，先取区间内的最低整流比，再对材料取最大，可得\par
+
+\begin{equation*}
+\displayformula{FEFF004B005F0049003D006D00610078005F002800280061002C006200292208D835DC9C005F002803B1002C03B2002900290020006D0069006E005F002803C1220800490029211B002803C10029003D006D0069006E005F002803C12208004900290045005F002803B1002C03B20029002803C10029}{K_I=\max_{(a,b)\in\mathcal A_{\alpha,\beta}}\ \min_{\rho\in I}\mathcal R(\rho)=\min_{\rho\in I}E_{\alpha,\beta}(\rho)}\tag{11}
+\end{equation*}
+
+此外，存在一对固定材料，使 \inlineformula{FEFF211B002803C10029003D004B005F0049}{\mathcal R(\rho)=K_I} 对每个 \inlineformula{FEFF03C122080049}{\rho\in I} 都成立。\par
+
+\textbf{证明：} 任一材料对的最坏值不超过式 (11) 右端。定理 2 中同一对方波材料在每个几何同时达到 \inlineformula{FEFF0045}{E}，故其最坏值恰好取到上界。下面证明更强的恒值结论。若 \inlineformula{FEFF003122080049}{1\in I} 或两幅值皆为零，\inlineformula{FEFF004B005F0049003D0031}{K_I=1}，取 \inlineformula{FEFF0061003D0062003D03B8}{a=b=\theta} 即可。若 \inlineformula{FEFF0049}{I} 位于匹配点一侧且至少有一非零幅值，则曲线在该分支先升、随后可持平、最后下降，故区间两端较小的值即为 \inlineformula{FEFF004B005F0049}{K_I}。对右分支和 \inlineformula{FEFF0031003C004B22640048}{1<K\le H}，由式 (9) 解出 \inlineformula{FEFF00452265004B}{E\ge K} 的全部几何构成的区间 \inlineformula{FEFF005B004C0028004B0029002C00550028004B0029005D}{[L(K),U(K)]}\par
+
+\begin{equation*}
+\displayformula{FEFF004C0028004B0029003D0028004B00762212004300750029002F002800432212004B0029002C002000550028004B0029003D002800762212004B00750029002F0028004B221200310029}{L(K)=\frac{Kv-Cu}{C-K},\qquad U(K)=\frac{v-Ku}{K-1}}\tag{12}
+\end{equation*}
+
+这是将 \inlineformula{FEFF004B2264007822640043002F004B}{K\le x\le C/K} 对 \inlineformula{FEFF03C1}{\rho} 求解的结果。取 \inlineformula{FEFF004B003D004B005F0049}{K=K_I}，两个外端点的方波值均恰为 \inlineformula{FEFF004B}{K}。引理给出覆盖整个 \inlineformula{FEFF0049}{I} 的恒值构造。若完整窗口的两端重合，直接取方波。对左侧分支，交换 \inlineformula{FEFF03B1002C03B2}{\alpha,\beta} 后将所得窗口取倒数并反序。式 (12) 同时给出该分支上目标的最大允许区间，越出后连定理 2 的上界都低于目标。\par
+
+\textbf{恒值设计的工程含义}\hspace{.85em}方波已达到整个材料类的最优最坏值 \inlineformula{FEFF004B005F0049}{K_I}。割线替换在 \inlineformula{FEFF0045002803C10029003E004B005F0049}{E(\rho)>K_I} 处舍去部分峰值，使区间内的最高值和最低值都等于 \inlineformula{FEFF004B005F0049}{K_I}。例如表 2 的 \inlineformula{FEFF005B0032002E0037002C0033002E0033005D}{[2.7,3.3]} 上，方波与双高度平台的最低值同为 \inlineformula{FEFF0031002E003800320030003900330037}{1.820937}。方波峰值为 \inlineformula{FEFF0031002E003900310036003100320039}{1.916129}，理论极差约为 \inlineformula{FEFF0030002E003000390035003100390032}{0.095192}，双高度平台的极差为零。若只要求所有几何达标，两种设计都可用。若还要求不同长度样件具有相同的正反热流比，则选恒值设计。\par
+
+\subheading{5.2\hspace{.85em}从目标性能反推每段的加工容差}{5.2\hspace{.85em}从目标性能反推每段的加工容差}
+
+设标称归一化长度比为 \inlineformula{FEFF006E}{n}，两段的实际长度可以各自在其标称值的 \inlineformula{FEFF003100B103B4}{1\pm\delta} 倍内独立变化，\inlineformula{FEFF0030226403B4003C0031}{0\le\delta<1}。材料的全温区积分固定。最小的实际长度比出现在 A 段最短、B 段最长时，最大值对应相反组合。用 \inlineformula{FEFF03BB005F004C003D00280031002B03B40029002F00280031221203B40029}{\lambda_L=(1+\delta)/(1-\delta)} 表示长度误差的放大因子，实际范围为 \inlineformula{FEFF005B006E002F03BB005F004C002C03BB005F004C006E005D}{[n/\lambda_L,\lambda_L n]}。\par
+
+\Needspace{5.5\baselineskip}
+
+若目标 \inlineformula{FEFF004B003E0031}{K>1} 在选定分支的可行区间为 \inlineformula{FEFF005B004C002C0055005D}{[L,U]}，则保证达标的标称长度比恰为 \inlineformula{FEFF006E2208005B03BB005F004C004C002C0055002F03BB005F004C005D}{n\in[\lambda_L L,U/\lambda_L]}。该集合非空的充要条件为 \inlineformula{FEFF03BB005F004C005E003222640055002F004C}{\lambda_L^2\le U/L}。等号给出允许两段独立偏差最大的设计\par
+
+\begin{equation*}
+\displayformula{FEFF006E005F006F00700074003D221A0028004C00550029002C002003B4005F006D00610078003D0028221A0028005500292212221A0028004C00290029002F0028221A002800550029002B221A0028004C00290029002C00200072005F006E006F006D003D0072005F0030006E005F006F00700074}{n_{\mathrm{opt}}=\sqrt{LU},\qquad \delta_{\max}=\frac{\sqrt U-\sqrt L}{\sqrt U+\sqrt L},\qquad r_{\mathrm{nom}}=r_0 n_{\mathrm{opt}}}\tag{13}
+\end{equation*}
+
+上式对选定分支成立。若装配允许长度比落在匹配点任一侧，可对两个分支分别求解并比较。加工误差只需各自服从给定上限，推导无需假设它们有特定概率分布。\par
+
+\textbf{可复算的例子}\hspace{.85em}取 \inlineformula{FEFF03B1003D0031002F0035002C03B2003D0033002F0035}{\alpha=1/5,\beta=3/5}，均值比 \inlineformula{FEFF0072005F0030}{r_0} 任意。此时 \inlineformula{FEFF0075003D0031002F0032002C00200076003D0033002C00200043003D0038002F0033}{u=1/2,\ v=3,\ C=8/3}。在 \inlineformula{FEFF03C1003E0031}{\rho>1} 一侧，方波的最优峰值 \inlineformula{FEFF0034002F0033}{4/3} 覆盖 \inlineformula{FEFF005B0032002C0037005D}{[2,7]}。若把目标降至 \inlineformula{FEFF0035002F0034}{5/4}，式 (12) 给出完整区间 \inlineformula{FEFF005B00320039002F00310037002C00310039002F0032005D}{[29/17,19/2]}。正反界温扫过 \inlineformula{FEFF005B0031002F00310036002C0035002F00310036005D}{[1/16,5/16]}、\inlineformula{FEFF005B0033002F0035002C0034002F0035005D}{[3/5,4/5]}，两条割线斜率均为 \inlineformula{FEFF006D003D0039002F00310033}{m=9/13}，截距分别为 \inlineformula{FEFF0063005F0066003D22120031002F00350032}{c_f=-1/52}、\inlineformula{FEFF0063005F0072003D0038002F00360035}{c_r=8/65}。式 (10) 的分子为 \inlineformula{FEFF003122120063005F0066003D00350033002F00350032}{1-c_f=53/52}、\inlineformula{FEFF006D002B0063005F0072003D00350033002F00360035}{m+c_r=53/65}。式 (10) 化为 \inlineformula{FEFF006A005F002B003D00350033002F005B003400280031003303C1002B00390029005D}{j_+=53/[4(13\rho+9)]}、\inlineformula{FEFF006A005F2212003D00350033002F005B003500280031003303C1002B00390029005D}{j_-=53/[5(13\rho+9)]}。因此在该区间内两方向热流均随长度变化，二者的比值始终等于 \inlineformula{FEFF0035002F0034}{5/4}。\par
+
+图 3 标出此构造的割线温区及恒值所在的长度窗口。\par
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.97\linewidth]{results/fig_general_lengths.pdf}
+\par\raggedright\legendtext{图 3\hspace{.85em}割线替换的两个温区（左）和所得长度响应（右）。实线在两空心圆之间恒为 \inlineformula{FEFF0035002F0034}{5/4}，虚线在两实心点之间达到 \inlineformula{FEFF0034002F0033}{4/3}。}\end{minipage}\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{温区节点与热流平衡}\hspace{.85em}器件在空间上只有 A、B 两段。温度轴的七个节点依次为 \inlineformula{FEFF0030002C0031002F00310036002C0035002F00310036002C0031002F0032002C0033002F0035002C0034002F0035002C0031}{0,1/16,5/16,1/2,3/5,4/5,1}。低温半区与高温半区各含三个温区。每半区内从冷向热，归一化热导率 \inlineformula{FEFF002800612032002C006220320029}{(a',b')} 依次取\par
+
+\begin{equation*}
+\displayformula{FEFF00280034002F0035002C0038002F00350029002C002000280039002F00310030002C00310033002F003100300029002C002000280036002F0035002C0032002F00350029}{(4/5,8/5),\quad (9/10,13/10),\quad (6/5,2/5)}
+\end{equation*}
+
+\Needspace{5.5\baselineskip}
+
+将各段斜率乘对应温宽后累加，在 \inlineformula{FEFF03B8003D0031002F0032}{\theta=1/2} 处两条曲线均为 \inlineformula{FEFF0031002F0032}{1/2}，在 \inlineformula{FEFF03B8003D0031}{\theta=1} 处均为 1。取 \inlineformula{FEFF03C1003D0033}{\rho=3}，得到 \inlineformula{FEFF0070003D00310039002F00390036}{p=19/96}、\inlineformula{FEFF0071003D00380033002F003100320030}{q=83/120}，两段在两个方向上各给出同一热流\par
+
+\begin{equation*}
+\displayformula{FEFF0062002800700029003D00280031221200610028007000290029002F0033003D00350033002F003100390032002C0020003122120062002800710029003D002800610028007100290029002F0033003D00350033002F003200340030}{b(p)=\frac{1-a(p)}{3}=\frac{53}{192},\qquad 1-b(q)=\frac{a(q)}{3}=\frac{53}{240}}
+\end{equation*}
+
+标称 \inlineformula{FEFF006E003D0034}{n=4} 时，每段各有 ±40\% 长度误差所对应的区间为 \inlineformula{FEFF005B00310032002F0037002C00320038002F0033005D}{[12/7,28/3]}，包含在 \inlineformula{FEFF005B00320039002F00310037002C00310039002F0032005D}{[29/17,19/2]} 内。由式 (13) 重新选择标称几何，最大独立容差约为 ±40.47\%。若 \inlineformula{FEFF004B005F0041002F004B005F0042003D0035002F0032}{K_A/K_B=5/2}，标称 \inlineformula{FEFF006E003D0034}{n=4} 对应实际长度比 \inlineformula{FEFF0072003D00310030}{r=10}。\par
+
+\subheading{5.3\hspace{.85em}三比一幅值下的长度比误差与单段长度误差}{5.3\hspace{.85em}三比一幅值下的长度比误差与单段长度误差}
+
+\Needspace{5.5\baselineskip}
+
+取 \inlineformula{FEFF004B005F0041003D004B005F0042}{K_A=K_B}、\inlineformula{FEFF03B1003D00330063002C03B2003D0063002C00200030003C0063003C0031002F0033}{\alpha=3c,\beta=c,\ 0<c<1/3}。对 \inlineformula{FEFF03C1003E0031}{\rho>1}，令 \inlineformula{FEFF0065002803C10029003D007C0033221203C1007C002F00280031002B03C10029}{e(\rho)=|3-\rho|/(1+\rho)}，\inlineformula{FEFF03B7003D006D00610078007B0065002803C1005F22120029002C0065002803C1005F002B0029007D}{\eta=\max\{e(\rho_-),e(\rho_+)\}}。式 (9)—(12) 在这一特例化为\par
+
+\begin{equation*}
+\displayformula{FEFF004B005F0049003D00280031002B00630029002F00280031221200630029002800312212006303B70029002F00280031002B006303B70029}{K_I=\frac{1+c}{1-c}\frac{1-c\eta}{1+c\eta}}\tag{14}
+\end{equation*}
+
+\Needspace{5.5\baselineskip}
+
+以 \inlineformula{FEFF0061003D03B8221200330068002C00200062003D03B8002B0068}{a=\theta-3h,\ b=\theta+h} 实现此值。令 \inlineformula{FEFF0068}{h} 在低、高半温区分别等于 \inlineformula{FEFF006D0069006E00280063006C002C0048005F004C0029}{\min(c\ell,H_{\mathrm L})}、\inlineformula{FEFF006D0069006E00280063006C002C0048005F00480029}{\min(c\ell,H_{\mathrm H})}。在等值端点的界温处保留方波的积分，得到\par
+
+\begin{equation*}
+\displayformula{FEFF0048005F004C003D0028006300280031221203B700290029002F0028003400280031002B006303B700290029002C00200048005F0048003D0028006300280031221203B700290029002F00280034002800312212006303B700290029}{H_{\mathrm L}=\frac{c(1-\eta)}{4(1+c\eta)},\qquad H_{\mathrm H}=\frac{c(1-\eta)}{4(1-c\eta)}}\tag{15}
+\end{equation*}
+
+当 \inlineformula{FEFF0063003D03C0002F00310030}{c=\pi/10}、\inlineformula{FEFF0049003D005B0032002E0037002C0033002E0033005D}{I=[2.7,3.3]}，左端的 \inlineformula{FEFF0065003D0033002F00330037}{e=3/37} 大于右端的 \inlineformula{FEFF0033002F00340033}{3/43}，两平台高度依次为 0.0703790 与 0.0740582。方波在左端给出上限，双高度设计在整个区间保持它。\par
+
+图 4 对照三种设计的长度响应，表 2 列出六种波形在三个指定几何的结果。\par
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.97\linewidth]{results/fig2_design.pdf}
+\par\raggedright\legendtext{图 4\hspace{.85em}三种材料设计的累积差 \inlineformula{FEFF0064}{d}（左）和定向整流比（右）。阴影为 \inlineformula{FEFF005B0032002E0037002C0033002E0033005D}{[2.7,3.3]}，空心圆标出决定保证值的左端点。}\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}\legendtext{表 2\hspace{.85em}六种设计的热导率范围和半温区积分相同。恒值的解析依据是式 (10) 与 (14)。}\smallskip
+{\centering\fontsize{9.2}{13}\selectfont\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+热导率波形 & \inlineformula{FEFF005200280032002E00370029}{R(2.7)} & \inlineformula{FEFF0052002800330029}{R(3)} & \inlineformula{FEFF005200280033002E00330029}{R(3.3)} \\
+\midrule
+正弦 & 1.490375 & 1.500000 & 1.492853 \\
+三次 & 1.593447 & 1.608696 & 1.597330 \\
+光滑饱和，参数 8 & 1.784277 & 1.843894 & 1.796052 \\
+方波 & 1.820937 & 1.916129 & 1.833935 \\
+同高平台 & 1.783639 & 1.783639 & 1.783639 \\
+双高度平台 & \textbf{1.820937} & \textbf{1.820937} & \textbf{1.820937} \\
+\bottomrule\end{tabular*}\par}\end{minipage}\par
+
+\textbf{两种长度误差的换算}\hspace{.85em}长度比相对 3 偏差 ±10\% 对应 \inlineformula{FEFF005B0032002E0037002C0033002E0033005D}{[2.7,3.3]}，保证值约为 1.820937。相同目标的完整窗口为 \inlineformula{FEFF005B00320037002F00310030002C00350037002F00310037005D}{[27/10,57/17]}。标称比固定为 3 时，两段各自允许的最大相对偏差为 \inlineformula{FEFF0031002F00310039}{1/19}，约 5.26\%。将标称比微调至 3.00881，式 (13) 给出约 5.41\%。若规定每段均可偏差 ±10\% 且标称比为 3，实际窗口扩大为 \inlineformula{FEFF005B00320037002F00310031002C00310031002F0033005D}{[27/11,11/3]}。此时 \inlineformula{FEFF03B7003D0033002F00310039}{\eta=3/19}，重新设计后的最优保证值约为 \textbf{1.735017}。\par
+
+\Needspace{8.2\baselineskip}
+
+\paperheading{6\hspace{.85em}物性数据与数值验证}{6\hspace{.85em}物性数据与数值验证}
+
+\subheading{6.1\hspace{.85em}固定材料时的全域长度搜索}{6.1\hspace{.85em}固定材料时的全域长度搜索}
+
+\Needspace{5.5\baselineskip}
+
+\textbf{分段常值表格可精确求解}\hspace{.85em}将 A、B 的温度节点合并，得到 \inlineformula{FEFF004E}{N} 个温区。以各自的区间平均热导率乘温宽，逐段累加并归一化，得到节点值 \inlineformula{FEFF00280061005F0069002C0062005F00690029}{(a_i,b_i)}。界温跨越一个内节点时，令式 (1) 中的 \inlineformula{FEFF0070}{p} 或 \inlineformula{FEFF0071}{q} 取该节点，得到两个候选归一化长度比。\par
+
+\begin{equation*}
+\displayformula{FEFF03C1005F0028002B002C00690029003D0028003122120061005F00690029002F0062005F0069002C002003C1005F00282212002C00690029003D0061005F0069002F0028003122120062005F00690029}{\rho_{+,i}=(1-a_i)/b_i,\qquad \rho_{-,i}=a_i/(1-b_i)}\tag{16}
+\end{equation*}
+
+相邻候选长度之间，\inlineformula{FEFF0070002C0071}{p,q} 各自所在的温区不变，式 (3) 中 \inlineformula{FEFF006700280070002922120067002800710029}{g(p)-g(q)} 为常数，故 \inlineformula{FEFF0052}{R} 在该区间单调或恒定。所有有限候选合计至多 \inlineformula{FEFF00320028004E221200310029}{2(N-1)} 个，再加 \inlineformula{FEFF007221920030002C221E}{r\to0,\infty} 时的 \inlineformula{FEFF005221920031}{R\to1}，即可精确得到 \inlineformula{FEFF007300750070005F00280072003E003000290052002800720029}{\sup_{r>0}R(r)}。若有内节点且所有候选值均小于 1，上确界只出现在单材料极限。\inlineformula{FEFF004E003D0031}{N=1} 时两段物性恒定，任意长度均给出 \inlineformula{FEFF0052003D0031}{R=1}。若最大值在一个平台上，端点取相同值。该结论针对分段常值模型。温度区间的导热积分若为有理数，整个求解只需有理数四则运算。分相区求解已在相变异质结问题中使用 [7]，式 (16) 给出了任意正分段常值表格可直接枚举的候选集。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{连续物性可对最优值给出上下界}\hspace{.85em}对平滑或插值曲线，稀疏扫描可能漏掉狭窄的极值。令 \inlineformula{FEFF0073003D03C1002F00280031002B03C10029}{s=\rho/(1+\rho)}，将所有正长度映到 \inlineformula{FEFF0030003C0073003C0031}{0<s<1}。两端的单材料极限可一同纳入计算。正向界温 \inlineformula{FEFF0070}{p} 和反向界温 \inlineformula{FEFF0071}{q} 分别是下列两式的唯一解\par
+
+\begin{equation*}
+\displayformula{FEFF002800312212007300290061002800700029002B00730062002800700029003D003122120073002C0020002800312212007300290061002800710029002B00730062002800710029003D0073}{(1-s)a(p)+s b(p)=1-s,\qquad (1-s)a(q)+s b(q)=s}
+\end{equation*}
+
+\Needspace{5.5\baselineskip}
+
+对任一搜索区间 \inlineformula{FEFF005B0073005F004C002C0073005F0055005D}{[s_{\mathrm{L}},s_{\mathrm{U}}]}，令 \inlineformula{FEFF0070005F004C003D007000280073005F004C0029}{p_{\mathrm{L}}=p(s_{\mathrm{L}})}、\inlineformula{FEFF0071005F004C003D007100280073005F004C0029}{q_{\mathrm{L}}=q(s_{\mathrm{L}})}，右端记为 \inlineformula{FEFF0070005F0055003D007000280073005F00550029}{p_{\mathrm{U}}=p(s_{\mathrm{U}})}、\inlineformula{FEFF0071005F0055003D007100280073005F00550029}{q_{\mathrm{U}}=q(s_{\mathrm{U}})}。由 \inlineformula{FEFF0070}{p} 下降、\inlineformula{FEFF0071}{q} 上升和累积函数递增，可逐项得到\par
+
+\begin{equation*}
+\displayformula{FEFF00640028007000292264006200280070005F004C00292212006100280070005F00550029002C002000640028007100292264006200280071005F005500292212006100280071005F004C0029}{d(p)\le b(p_{\mathrm{L}})-a(p_{\mathrm{U}}),\qquad d(q)\le b(q_{\mathrm{U}})-a(q_{\mathrm{L}})}\tag{17}
+\end{equation*}
+
+\Needspace{5.5\baselineskip}
+
+将式 (17) 两项分别代入式 (2)。分母为正时，所得比值是整个区间的上界。另外两个候选上界分别由 B 段和 A 段的热流表达式得到\par
+
+\begin{equation*}
+\displayformula{FEFF0055005F0042003D0028006200280070005F004C00290029002F002800312212006200280071005F005500290029002C00200055005F0041003D002800312212006100280070005F005500290029002F0028006100280071005F004C00290029}{U_B=\frac{b(p_{\mathrm{L}})}{1-b(q_{\mathrm{U}})},\qquad U_A=\frac{1-a(p_{\mathrm{U}})}{a(q_{\mathrm{L}})}}
+\end{equation*}
+
+各式仅在相应分母为正时使用。取这些有效界与 \inlineformula{FEFF0031002B0052005F0030}{1+R_0} 中的最小值。程序以实际评价过的最大 \inlineformula{FEFF0052}{R} 为下界，迭代平分上界最高的区间。当前所有上界均落在下界加容差内，搜索即停止。这同时覆盖可能有多个峰的情形。各上界在区间缩短时至少有一项趋于局部真实值，端点由式 (2) 处理。\par
+
+\textbf{误差的含义}\hspace{.85em}下界对应一件具体几何，上界约束所有几何。二者之差限制的是最优整流比的误差。曲线峰顶平缓时，长度位置可以变化明显。本文连续模型采用双精度浮点计算，额外留出小量数值裕度，未使用严格向外舍入的区间算术。表格算法的有理数结果则不受浮点舍入影响。\par
+
+\textbf{分箱细度的影响}\hspace{.85em}将第 6.2 节的 PCHIP 铜硅曲线在等宽温区内积分，取平均热导率并保留六位小数，构造有理数输入。32、64、128、256 个温区得到的精确表格模型最优值依次为 1.093055、1.090977、1.090173、1.089865（此处显示六位小数），最优长度比依次约为 3.63、3.87、3.99、4.12。粗分箱的几何位置偏差明显。即使对离散模型求得精确最优，仍应单独检查其对连续物性的近似误差。\par
+
+\subheading{6.2\hspace{.85em}铜与硅在 15–275 K 的算例}{6.2\hspace{.85em}铜与硅在 15–275 K 的算例}
+
+取 A 为剩余电阻比 RRR = 300 的无氧高导铜，采用 NIST 在 4—300 K 的拟合 [13]。B 为高纯硅，采用 Ho、Powell 与 Liley 汇编的硅表（印刷页 395）[14]。设 \inlineformula{FEFF0054005F0063003D00310035}{T_c=15} K、\inlineformula{FEFF0054005F0068003D003200370035}{T_h=275} K。铜用原拟合式积分，硅表以 \inlineformula{FEFF0057002F00280063006D0020004B0029}{\mathrm{W/(cm\,K)}} 给出，统一换算为 \inlineformula{FEFF0057002F0028006D0020004B0029}{\mathrm{W/(m\,K)}}。分别采用保形分段三次 Hermite 插值（PCHIP）及分段线性插值，两次计算使用完全相同的原始节点。\par
+
+图 5 展示输入物性及两种插值下的整流曲线，表 3 给出相应的搜索结果。\par
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.97\linewidth]{results/fig3_copper_silicon.pdf}
+\par\raggedright\legendtext{图 5\hspace{.85em}15–275 K 下的铜、硅热导率（左）和铜接热端时的定向整流比（右）。灰点标出 PCHIP 模型的匹配几何，橙点标出搜索所得的峰顶几何。}\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}\legendtext{表 3\hspace{.85em}全域上界按第 6.1 节的双精度算法估计，搜索覆盖所有正长度比，表中末位按常规四舍五入。两行按双精度评估的最优值区间宽度均小于 \inlineformula{FEFF003200D700310030005E0028221200350029}{2\times10^{-5}}。}\smallskip
+{\centering\fontsize{9.2}{13}\selectfont\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+硅的插值方法 & 匹配 \inlineformula{FEFF0072005F0030}{r_0} & 匹配 \inlineformula{FEFF0052005F0030}{R_0} & 可行长度比 \inlineformula{FEFF0072}{r} & 可行 \inlineformula{FEFF0052}{R} & 全域数值上界 \\
+\midrule
+PCHIP & 0.74180 & 1.004450 & 4.10283 & 1.08973205 & 1.08975204 \\
+分段线性 & 0.73958 & 1.000704 & 4.31654 & 1.08757831 & 1.08759827 \\
+\bottomrule\end{tabular*}\par}\end{minipage}\par
+
+在 PCHIP 算例的可行最优几何，正反界温分别约为 23.59 和 136.59 K。作为对照，\inlineformula{FEFF0072003D0035}{r=5} 给出 \inlineformula{FEFF0052003D0031002E003000380038003000370033}{R=1.088073}。将长度比调整至约 4.10，正向相对反向的热流增幅只再增加约 0.166 个百分点。两种插值预测的峰值相差约 0.00215，但对应长度比相差约 0.21。这使峰顶的整流比对插值方法相对稳定，而可行峰顶的长度位置更敏感。\par
+
+\textbf{数据适用范围}\hspace{.85em}NIST 在此铜牌号列出的是拟合相对所用数据约 1\% 的误差。硅表原作者将 300 K 以下的数值明确标为典型值。不能把高于 300 K 的精度说明转用于本算例 [13,14]。因此表 3 描述的是公开材料曲线在理想接触下的计算结果。两种插值共用同一批物性值，它们的差异量化了换用插值方法的敏感性。要对实际样品作定量预测，需要同批次的热导率和接触热阻信息。\par
+
+\subheading{6.3\hspace{.85em}独立求解与误差传播}{6.3\hspace{.85em}独立求解与误差传播}
+
+\textbf{空间离散验证}\hspace{.85em}将每种材料沿长度分为相同数目的单元，从两端间的线性温度场开始。第 \inlineformula{FEFF0069}{i} 个空间单元的温度取两端均值 \inlineformula{FEFF006D00650061006E002800540029005F0069}{\bar T_i}，记该单元的材料为 \inlineformula{FEFF006D0028006900292208007B0041002C0042007D}{m(i)\in\{A,B\}}。其单位面积热阻为 \inlineformula{FEFF005A005F0069003D03940078005F0069002F03BA005F0028006D00280069002900290028006D00650061006E002800540029005F00690029}{Z_i=\Delta x_i/\kappa_{m(i)}(\bar T_i)}，单位为 \inlineformula{FEFF006D005E0032002022C50020004B002F0057}{\mathrm{m}^2\!\cdot\!\mathrm{K}/\mathrm{W}}。以总温差除以 \inlineformula{FEFF2211005F0069005A005F0069}{\sum_i Z_i} 得到热流密度，再依次扣除各单元的温降，用松弛迭代更新直至最大归一化温度残差小于 \inlineformula{FEFF00310030005E00282212003100320029}{10^{-12}}。每次都重新计算正向、反向温度场。此路径只读取局部热导率，既不调用累积积分，也不将积分法给出的界温作为初值。表 4 将各级空间网格的结果与积分解逐列对照。\par
+
+\par\noindent\begin{minipage}{\linewidth}\legendtext{表 4\hspace{.85em}每列单元数为每段的空间单元数。铜硅采用 PCHIP。粗网格对陡峭的曲线低估明显，细网格与积分解吻合。完整数据还给出各次界温误差和其余三种工况。}\smallskip
+{\centering\fontsize{9.2}{13}\selectfont\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+工况 & 64 单元 & 256 单元 & 1 024 单元 & 4 096 单元 & 积分解 \\
+\midrule
+正弦，\inlineformula{FEFF0072003D0033}{r=3} & 1.470157 & 1.500792 & 1.500026 & 1.500002 & 1.500000 \\
+三次，\inlineformula{FEFF0072003D0033}{r=3} & 1.572157 & 1.608576 & 1.608717 & 1.608697 & 1.608696 \\
+光滑饱和，\inlineformula{FEFF0072003D0033}{r=3} & 1.730290 & 1.833061 & 1.843915 & 1.843896 & 1.843894 \\
+铜硅，\inlineformula{FEFF0072003D0035}{r=5} & 1.088042 & 1.088071 & 1.088073 & 1.088073 & 1.088073 \\
+铜硅，\inlineformula{FEFF007222480034002E00310030}{r\approx4.10} & 1.089705 & 1.089730 & 1.089732 & 1.089732 & 1.089732 \\
+\bottomrule\end{tabular*}\par}\end{minipage}\par
+
+\textbf{长度容差的独立复算}\hspace{.85em}对 22 对有理幅值、198 个区间设计，程序在界温跨越温区节点的长度及相邻区间内部共作 3 692 次比对，其中 1 620 次位于所构造的恒值范围。复算逐段解热流平衡，检查每段热导率上下界及两个半区积分。另用 \inlineformula{FEFF004B005F0041002F004B005F0042003D0035002F0032}{K_A/K_B=5/2} 的有量纲方程核对 456 组端点或中点状态，检验从归一化几何换回实际长度的步骤。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{物性误差与设计排序}\hspace{.85em}设 \inlineformula{FEFF0030226403B5003C0031}{0\le\varepsilon<1}，在整个工作温区，两种材料均满足 \inlineformula{FEFF00280031221203B50029006800610074002803BA0029005F0069002800540029226403BA005F0069002800540029226400280031002B03B50029006800610074002803BA0029005F0069002800540029}{(1-\varepsilon)\widehat\kappa_i(T)\le\kappa_i(T)\le(1+\varepsilon)\widehat\kappa_i(T)}，其中帽号表示标称值。固定两段长度时，正向热流有以下表示\par
+
+\begin{equation*}
+\displayformula{FEFF004A005F002B003D006D00610078005F002800542208005B0054005F0063002C0054005F0068005D0029006D0069006E007B0031002F004C005F0041222B005F0054005E00280054005F0068002903BA005F0041002800740029002000640074002C00200031002F004C005F0042222B005F00280054005F00630029005E005403BA005F0042002800740029002000640074007D}{J_+=\max_{T\in[T_c,T_h]}\min\left\{\frac{1}{L_A}\int_T^{T_h}\kappa_A(t)\,\mathrm{d}t,\ \frac{1}{L_B}\int_{T_c}^T\kappa_B(t)\,\mathrm{d}t\right\}}
+\end{equation*}
+
+反向同时交换 A、B 及其长度。每个积分随相应物性逐点增大而不减，故两方向热流各自对热导率单调。所有热导率乘同一常数时，两热流同比缩放。记物性误差放大因子 \inlineformula{FEFF03B3005F03BA003D00280031002B03B50029002F00280031221203B50029}{\gamma_\kappa=(1+\varepsilon)/(1-\varepsilon)}，得到 \inlineformula{FEFF006800610074002800520029002F03B3005F03BA22640052226403B3005F03BA006800610074002800520029}{\widehat R/\gamma_\kappa\le R\le\gamma_\kappa\widehat R}。表 3 中名义峰顶与名义匹配几何的排序，在 \inlineformula{FEFF03B3005F03BA005E0032003C006800610074002800520029005F007000650061006B002F006800610074002800520029005F006D0061007400630068}{\gamma_\kappa^2<\widehat R_{\mathrm{peak}}/\widehat R_{\mathrm{match}}} 时得到保证。由 PCHIP 行求得保守充分条件 \inlineformula{FEFF03B5003C0032002E0030003300370025}{\varepsilon<2.037\%}（向下取三位小数）。现有低温硅表给的是典型值，未提供覆盖全温区的样品相对误差上界。超过该阈值或误差未知时，仅凭此判据无法确定两件样品的排序。\par
+
+\paperheading{7\hspace{.85em}讨论与结论}{7\hspace{.85em}讨论与结论}
+
+同一器件的正、反向热流各由一次积分平衡确定。在匹配界温处物性连续时，改变长度对两个热流产生相同的一阶相对影响，因而整流比的变化率为零。离开匹配点后，两处界温采样的热导率之比可以多次改变相对次序。因此，局部搜索只能检验邻近长度。即使某一长度在指定区间内取得唯一最大值，区间外仍可能出现更高的峰。附录 B 给出了这样的材料对。\par
+
+定理 1 说明，只测得匹配整流比 \inlineformula{FEFF0052005F0030}{R_0} 并给出几何偏离量 \inlineformula{FEFF006B}{k} 时，可确定的全部信息恰是式 (4) 的范围。例如 \inlineformula{FEFF0052005F0030003D0031}{R_0=1} 时，偏离匹配值不足 1.5 倍的任何设计都无法达到 \inlineformula{FEFF0052003D0031002E0035}{R=1.5}。进一步掌握两种材料的幅值和各半温区的导热积分后，定理 2 给出对全部几何同时最优的材料。工程上先选目标比值 \inlineformula{FEFF004B}{K}，由式 (12) 求完整可行窗口 \inlineformula{FEFF005B004C002C0055005D}{[L,U]}，再由式 (13) 求标称比 \inlineformula{FEFF006E005F006F00700074}{n_{\mathrm{opt}}} 与单段长度容差 \inlineformula{FEFF03B4005F006D00610078}{\delta_{\max}}。若还要求全窗性能一致，使用定理 3 的割线设计。例如第 5.2 节的材料在整个 \inlineformula{FEFF005B00320039002F00310037002C00310039002F0032005D}{[29/17,19/2]} 恒取 \inlineformula{FEFF0035002F0034}{5/4}，最优标称几何允许每段独立偏差约 ±40.47\%。\par
+
+\textbf{候选材料已经给定时}\hspace{.85em}对每个牌号组合，用测得的两条热导率曲线代入式 (1)，按第 6.1 节搜索长度比。若两段各允许偏差 \inlineformula{FEFF03B4}{\delta}，则对每个标称比 \inlineformula{FEFF006E}{n} 应比较实际范围 \inlineformula{FEFF005B006E002F03BB005F004C002C03BB005F004C006E005D}{[n/\lambda_L,\lambda_L n]} 内的最低整流比，再在可加工的标称尺寸和候选材料之间择优。若只有离散牌号可选，应先核实候选曲线是否满足幅值和半区积分约束。对于满足约束的组合，式 (12) 可筛除超出可行窗口的几何。窗口内的实际性能仍须由该组合的曲线计算。第 5 节的割线构造适用于可以设计物性随温度变化的情形。\par
+
+\Needspace{5.5\baselineskip}
+
+恒值设计还给出可以测量的单向热流规律。依式 (10)，在完整目标窗口内，两方向热流的倒数都是归一化长度比的仿射函数。第 5.2 节的构造给出\par
+
+\begin{equation*}
+\displayformula{FEFF0031002F006A005F002B003D00350032002F00350033002803C1002B0039002F003100330029002C00200031002F006A005F2212003D00360035002F00350033002803C1002B0039002F003100330029}{\frac{1}{j_+}=\frac{52}{53}\left(\rho+\frac{9}{13}\right),\qquad \frac{1}{j_-}=\frac{65}{53}\left(\rho+\frac{9}{13}\right)}
+\end{equation*}
+
+反向斜率与正向斜率之比恰为目标整流比 \inlineformula{FEFF0035002F0034}{5/4}。实验可对同批材料制作一系列长度样件，在相同冷热端温度下交换方向测量热流，并以该样件的 \inlineformula{FEFF004C005F0042}{L_B} 和材料积分 \inlineformula{FEFF004B005F0042}{K_B} 换算为 \inlineformula{FEFF006A005F00B1003D004A005F00B1004C005F0042002F004B005F0042}{j_\pm=J_\pm L_B/K_B}。同时测量界面两侧温度，还能辨识接触热阻引起的温跃 [15]。\par
+
+这些定量结论限于一维稳态、理想接触和单值热导率。若实际材料有有限的相变温宽、热滞后或显著界面热阻，稳态热流与可达到的容差均需重算。铜硅算例使用公开典型物性，只给出该模型的热流预测。已有研究涵盖几何优化、相变平台和具体结构的扰动分析 [6,7,11]。本文候选原创贡献具体落在两个可比对的命题上，即匹配信息给出的完整可达范围，以及在独立幅值与半温区积分约束下达到区间最优恒值的构造和长度反算。相关公开文献的核查范围见随稿记录。\par
+
+\paperheading{附录 A\hspace{.85em}匹配处已有整流的光滑反例}{附录 A\hspace{.85em}匹配处已有整流的光滑反例}
+
+第 2 节的反例在匹配处有 \inlineformula{FEFF0052005F0030003D0031}{R_0=1}。下面把匹配点放在已有正向整流的位置。这还允许在固定方向和按较大热流选方向两种约定下检验同一判断。\par
+
+\textbf{四次多项式构造}\hspace{.85em}在 \inlineformula{FEFF0030226403B822640031}{0\le\theta\le1} 上，取 \inlineformula{FEFF0075003D003122120031003603B800280031221203B80029002F0033}{u=1-16\theta(1-\theta)/3}，\inlineformula{FEFF0068003D0028003122120075005E00320029002F00340030}{h=(1-u^2)/40}，\inlineformula{FEFF0061003D03B8221200330068}{a=\theta-3h}，\inlineformula{FEFF0062003D03B8002B0068}{b=\theta+h}。因 \inlineformula{FEFF22120031002F00332264007522640031}{-1/3\le u\le1} 且 \inlineformula{FEFF007C00752032007C226400310036002F0033}{|u'|\le16/3}，得到 \inlineformula{FEFF00302264006822640031002F00340030}{0\le h\le1/40}、\inlineformula{FEFF007C00682032007C22640034002F00310035}{|h'|\le4/15}。所以 \inlineformula{FEFF0061203222650031002F0035}{a'\ge1/5}、\inlineformula{FEFF00622032226500310031002F00310035}{b'\ge11/15}。两条累积量都从 0 增到 1，取 \inlineformula{FEFF004B005F0041003D004B005F0042}{K_A=K_B}。选择全温区平均热导率为单位，A、B 的归一化热导率分别为 \inlineformula{FEFF00612032002803B80029}{a'(\theta)}、\inlineformula{FEFF00622032002803B80029}{b'(\theta)}。\par
+
+\Needspace{5.5\baselineskip}
+
+在匹配几何 \inlineformula{FEFF0072003D0031}{r=1}，共同界温 \inlineformula{FEFF006D}{m} 满足 \inlineformula{FEFF006D221200680028006D0029003D0031002F0032}{m-h(m)=1/2}，故 \inlineformula{FEFF0031002F0032003C006D226400320031002F00340030}{1/2<m\le21/40}。\inlineformula{FEFF0068}{h} 只在 \inlineformula{FEFF0031002F0034}{1/4}、\inlineformula{FEFF0033002F0034}{3/4} 取最大值，且在温区内部为正。由此得到\par
+
+\begin{equation*}
+\displayformula{FEFF0031003C0052005F0030003D00280031002B003400680028006D00290029002F002800312212003400680028006D00290029003C00310031002F0039}{1<R_0=\frac{1+4h(m)}{1-4h(m)}<\frac{11}{9}}\tag{A1}
+\end{equation*}
+
+在 \inlineformula{FEFF0072003D0033}{r=3}，恒等式 \inlineformula{FEFF0061002B00330062003D003403B8}{a+3b=4\theta} 使 \inlineformula{FEFF0070003D0031002F0034002C00200071003D0033002F0034}{p=1/4,\ q=3/4}，两个点同时达到 \inlineformula{FEFF0068003D0031002F00340030}{h=1/40}。式 (2) 给出所有几何的上界 \inlineformula{FEFF00310031002F0039}{11/9}，并在这里取等。以有理数二分夹住 \inlineformula{FEFF006D}{m} 得 \inlineformula{FEFF006D22480030002E00350032003200320036003600310032}{m\approx0.52226612}、\inlineformula{FEFF0052005F003022480031002E00310039003500350034003500300035}{R_0\approx1.19554505}。改变长度后达到 \inlineformula{FEFF0052002800330029003D00310031002F003922480031002E00320032003200320032003200320032}{R(3)=11/9\approx1.22222222}。全温区 \inlineformula{FEFF006822650030}{h\ge0} 还保证 \inlineformula{FEFF005200280072002922650031}{R(r)\ge1}，所以方向约定不影响这个比较。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{两种热导率都递增时}\hspace{.85em}若只要求两种材料各自的热导率随温度递增，这个限制仍容许同一条 \inlineformula{FEFF0052002800720029}{R(r)} 曲线。设 \inlineformula{FEFF00782208005B0030002C0031005D}{x\in[0,1]}，原材料的归一化热导率 \inlineformula{FEFF006B005F0069002800780029}{k_i(x)} 严格为正且连续可微。取正数 \inlineformula{FEFF03C3003E006D00610078005F00280069002C00780029005B2212006B005F00692032002800780029002F006B005F0069002800780029005D}{\sigma>\max_{i,x}[-k_i'(x)/k_i(x)]}，定义新的归一化温度及一对材料\par
+
+\begin{equation*}
+\displayformula{FEFF03B8002800780029003D0028003122120065005E0028221203C3007800290029002F0028003122120065005E0028221203C300290029002C002000740069006C006400650028006B0029005F0069002803B80028007800290029003D0028006B005F00690028007800290029002F002803B820320028007800290029}{\theta(x)=\frac{1-e^{-\sigma x}}{1-e^{-\sigma}},\qquad
+\widetilde k_i(\theta(x))=\frac{k_i(x)}{\theta'(x)}}\tag{A2}
+\end{equation*}
+
+因为 \inlineformula{FEFF00740069006C006400650028006B0029005F0069002803B80028007800290029}{\widetilde k_i(\theta(x))} 正比于 \inlineformula{FEFF0065005E03C30078006B005F0069002800780029}{e^{\sigma x}k_i(x)}，其对 \inlineformula{FEFF0078}{x} 的导数严格为正。又有 \inlineformula{FEFF00740069006C006400650028006B0029005F00690020006403B8003D006B005F0069002000640078}{\widetilde k_i\,d\theta=k_i\,dx}，两段在每个对应温区的积分完全保留。式 (1) 的界温只需作同一变量变换，每个方向的热流均与变换前该方向的热流相等，整条 \inlineformula{FEFF0052002800720029}{R(r)} 曲线随之保留。上述四次构造可具体取 \inlineformula{FEFF03C3003D0033}{\sigma=3}。直接求导得 \inlineformula{FEFF006820322032002800780029003D221200380028003400380078005E00322212003400380078002B003100310029002F00340035}{h''(x)=-8(48x^2-48x+11)/45}，故 \inlineformula{FEFF221200380038002F00340035226400682032203222640038002F00340035}{-88/45\le h''\le8/45}。由 \inlineformula{FEFF006120322032003D22120033006820322032}{a''=-3h''}、\inlineformula{FEFF006220322032003D006820322032}{b''=h''} 和前述 \inlineformula{FEFF00612032002C00622032}{a',b'} 下界，得到 \inlineformula{FEFF003300612032002B00612032203222650033002F0035221200320034002F00340035003D0031002F00310035}{3a'+a''\ge3/5-24/45=1/15}，以及 \inlineformula{FEFF003300622032002B006220322032226500330033002F00310035221200380038002F00340035003D00310031002F00340035}{3b'+b''\ge33/15-88/45=11/45}，两条变换后的热导率均严格递增。这一构造允许改变热导率的幅值，第 4 节对幅值固定的材料类另有约束。\par
+
+\textbf{无需变换的多项式例子}\hspace{.85em}取 \inlineformula{FEFF0062003D002803B8002B003303B8005E00320029002F0034}{b=(\theta+3\theta^2)/4}、\inlineformula{FEFF0064003D03B800280031221203B80029002803B822120032002F00330029005E0032002F0032}{d=\theta(1-\theta)(\theta-2/3)^2/2}、\inlineformula{FEFF0061003D006222120064}{a=b-d}。有 \inlineformula{FEFF006220322032003D0033002F0032}{b''=3/2}，\inlineformula{FEFF00612032002800300029003D0031002F00330036}{a'(0)=1/36}，且 \inlineformula{FEFF006120322032003D0036002803B822120037002F003100320029005E0032002B00380039002F00370032003E0030}{a''=6(\theta-7/12)^2+89/72>0}，故两个热导率都严格递增且为正。在 \inlineformula{FEFF03B8003D0032002F0033}{\theta=2/3} 两个累积量均为 \inlineformula{FEFF0031002F0032}{1/2}，匹配整流比为 1。对其余所有有限长度比，两个界温都位于温区内部且都避开 \inlineformula{FEFF0032002F0033}{2/3}，所以 \inlineformula{FEFF0064002800700029002C0064002800710029003E0030}{d(p),d(q)>0}，由式 (2) 得 \inlineformula{FEFF0052003E0031}{R>1}。例如 \inlineformula{FEFF0072003D0033}{r=3} 时 \inlineformula{FEFF0052003D0031002E00300030003800360036003900340032}{R=1.00866942}。仅约束两条热导率各自的单调性无法恢复等温最优结论。\par
+
+\paperheading{附录 B\hspace{.85em}匹配处严格局部最优仍可错过全局最优}{附录 B\hspace{.85em}匹配处严格局部最优仍可错过全局最优}
+
+若在匹配长度两侧微调长度，整流比都下降，能否就此停止搜索？以下材料在 \inlineformula{FEFF0032002F00332264007222640033002F0032}{2/3\le r\le3/2} 内以匹配长度 \inlineformula{FEFF0072003D0031}{r=1} 为唯一最优点，却在 \inlineformula{FEFF0072003D0033}{r=3} 达到更高的全局最优值。下述比较从头至尾固定同一对材料、两端温度和截面，并取 \inlineformula{FEFF004B005F0041003D004B005F0042}{K_A=K_B}。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{构造}\hspace{.85em}定义光滑函数 \inlineformula{FEFF03C6002800730029}{\phi(s)}，当 \inlineformula{FEFF007C0073007C003C0031}{|s|<1} 时取 \inlineformula{FEFF006500780070005B22120073005E0032002F0028003122120073005E00320029005D}{\exp[-s^2/(1-s^2)]}，其余处取零。原点处 \inlineformula{FEFF03C6002800300029003D0031}{\phi(0)=1}，对每个 \inlineformula{FEFF007322600030}{s\ne0} 都有 \inlineformula{FEFF03C6002800730029003C0031}{\phi(s)<1}。取 \inlineformula{FEFF0077003D0031002F00310030}{w=1/10}。三个峰的中心为 \inlineformula{FEFF00280078005F0031002C0078005F0032002C0078005F00330029003D002800310035002C00330032002C003400370029002F00360034}{(x_1,x_2,x_3)=(15,32,47)/64}，高度为 \inlineformula{FEFF00280048005F0031002C0048005F0032002C0048005F00330029003D00280032002C0031002C00320029002F00360034}{(H_1,H_2,H_3)=(2,1,2)/64}。在互不相交的温区内叠加三个峰，得到\par
+
+\begin{equation*}
+\displayformula{FEFF0068002800780029003D2211005F0028006A003D00310029005E00330048005F006A03C600280028007822120078005F006A0029002F00770029}{h(x)=\sum_{j=1}^3 H_j\phi((x-x_j)/w)}\tag{B1}
+\end{equation*}
+
+令 \inlineformula{FEFF0061002800780029003D007822120068002800780029}{a(x)=x-h(x)}、\inlineformula{FEFF0062002800780029003D0078002B0068002800780029}{b(x)=x+h(x)}。写 \inlineformula{FEFF0079003D0031002F0028003122120073005E0032002922650031}{y=1/(1-s^2)\ge1}，则 \inlineformula{FEFF007C03C62032002800730029007C226400320079005E00320065005E0028003122120079002922640038002F0065}{|\phi'(s)|\le 2y^2 e^{1-y}\le8/e}。由于三个峰的支撑互不相交，\inlineformula{FEFF007C00682032007C22640035002F0028003200650029003C0031}{|h'|\le5/(2e)<1}，故 \inlineformula{FEFF00612032002C00622032}{a',b'} 光滑、严格为正，全程积分均为 1。\par
+
+\textbf{两个峰的大小}\hspace{.85em}当 \inlineformula{FEFF0072003D0032002F0033}{r=2/3} 或 \inlineformula{FEFF0033002F0032}{3/2}，两界温分别是 \inlineformula{FEFF0032002F0035002C0033002F0035}{2/5,3/5} 的两种排列，两个热流大小相等。在这两个长度之间，界温因式 (1) 的单调性留在 \inlineformula{FEFF005B0032002F0035002C0033002F0035005D}{[2/5,3/5]} 内，其中 \inlineformula{FEFF006822640031002F00360034}{h\le1/64}，仅在 \inlineformula{FEFF0078003D0031002F0032}{x=1/2} 取等。因 \inlineformula{FEFF0064003D00320068}{d=2h}，式 (2) 给出 \inlineformula{FEFF0052226400330033002F00330031}{R\le33/31}，且只在 \inlineformula{FEFF0072003D0031}{r=1} 取等。此时 \inlineformula{FEFF0070003D0071003D0031002F0032}{p=q=1/2}，正反热流为 \inlineformula{FEFF00330033002F00360034002C00330031002F00360034}{33/64,31/64}。\par
+
+在 \inlineformula{FEFF0072003D0033}{r=3}，把 \inlineformula{FEFF0070003D00310035002F00360034}{p=15/64}、\inlineformula{FEFF0071003D00340037002F00360034}{q=47/64} 代入式 (1) 即满足两式。正反热流分别是 \inlineformula{FEFF00310037002F00360034002C00310035002F00360034}{17/64,15/64}，得到 \inlineformula{FEFF0052003D00310037002F00310035003E00330033002F00330031}{R=17/15>33/31}。由任意温度下 \inlineformula{FEFF00302264006822640031002F00330032}{0\le h\le1/32}，式 (2) 给出全域上界 \inlineformula{FEFF00310037002F00310035}{17/15}。若只考察图 6 阴影内的长度，即使找到该区间内的最优点，也会错过右侧的全局峰。\par
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.82\linewidth]{results/fig4_local_global.pdf}
+\par\raggedright\legendtext{图 6\hspace{.85em}匹配点是阴影区间内的唯一最大点，\inlineformula{FEFF0052002800310029003D00330033002F00330031}{R(1)=33/31}。区间外 \inlineformula{FEFF0072003D0033}{r=3} 达到全局最大值 \inlineformula{FEFF00310037002F00310035}{17/15}。}\end{minipage}\par
+
+\textbf{具有恒定 B 段的另一对材料}\hspace{.85em}上文先对式 (B1) 的同一对材料比较不同长度。现在另行定义一对材料，以 \inlineformula{FEFF03C4003D0062002800780029}{\tau=b(x)} 为新的归一化温度坐标。它有光滑逆函数。取 \inlineformula{FEFF00740069006C00640065002803BA0029005F0042002803C40029003D0031}{\widetilde\kappa_B(\tau)=1} 及 \inlineformula{FEFF00740069006C00640065002803BA0029005F0041002803C40029003D00612032002800780029002F00622032002800780029}{\widetilde\kappa_A(\tau)=a'(x)/b'(x)}。由于 \inlineformula{FEFF006403C4003D00622032002800780029002000640078}{\mathrm{d}\tau=b'(x)\,\mathrm{d}x}，有 \inlineformula{FEFF00740069006C00640065002803BA0029005F00410020006403C4003D00640061}{\widetilde\kappa_A\,\mathrm{d}\tau=\mathrm{d}a}、\inlineformula{FEFF00740069006C00640065002803BA0029005F00420020006403C4003D00640062}{\widetilde\kappa_B\,\mathrm{d}\tau=\mathrm{d}b}。固定这第二对材料并改变长度时，每个几何的正反热流都与第一对相同。两组均有 \inlineformula{FEFF005222650031}{R\ge1}，换用 \inlineformula{FEFF0044}{D} 也得到同样的两个峰值。\par
+
+\Needspace{5.5\baselineskip}
+
+\textbf{局部判别}\hspace{.85em}若两材料的热导率在匹配界温 \inlineformula{FEFF03B8005F006D}{\theta_m} 附近连续可微，以下撇号均指对归一化温度的导数，令 \inlineformula{FEFF0075003D006C006E00200072}{u=\ln r}。在匹配处将式 (1) 对 \inlineformula{FEFF0075}{u} 求导得 \inlineformula{FEFF0070005F007522120071005F0075003D22120031002F002800612032002B006220320029}{p_u-q_u=-1/(a'+b')}。代入式 (3) 的导数，得到\par
+
+\begin{equation*}
+\displayformula{FEFF00280064005E0032006C006E002000520029002F002800640075005E00320029007C005F00280072003D0072005F00300029003D221200280072005F003000672032002803B8005F006D00290029002F0028005B0067002803B8005F006D0029002B0072005F0030005D005E0032005B00612032002803B8005F006D0029002B00622032002803B8005F006D0029005D0029}{\left.\frac{d^2\ln R}{du^2}\right|_{r=r_0}=-\frac{r_0 g'(\theta_m)}{[g(\theta_m)+r_0]^2[a'(\theta_m)+b'(\theta_m)]}}\tag{B2}
+\end{equation*}
+
+因此 \inlineformula{FEFF00672032002803B8005F006D0029003E0030}{g'(\theta_m)>0} 保证严格局部最大，\inlineformula{FEFF00672032002803B8005F006D0029003C0030}{g'(\theta_m)<0} 保证严格局部最小，零值须再作判别。对式 (B1)，\inlineformula{FEFF00682032203200280031002F00320029003D221200320035002F0038}{h''(1/2)=-25/8}，式 (B2) 给出 \inlineformula{FEFF221200320035002F00330032}{-25/32}，可直接与图 6 的局部峰核对。\par
+
+\paperheading{数据与代码可用性}{数据与代码可用性}
+
+随稿复现包提供可直接编译的 LaTeX 源稿、Markdown 源稿、六幅矢量图、硅的原始表格节点、铜拟合系数、Python 计算程序以及绘图数据。数值依赖安装完成后可离线重算六幅图和四张表。固定种子 20261126，在 512 对有理物性表上共核验一般界 11 092 次，在 128 对受限材料和 5 360 个长度上核验逐点支配性。独立的逐温区热流平衡覆盖 198 个区间设计，另有 456 组有量纲状态核验。以上计算用于复查实现，一般情形由正文证明给出。物性出处见 [13,14]。\par
+
+\paperheading{参考文献}{参考文献}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [1] Peyrard M. The design of a thermal rectifier. \textit{Europhysics Letters}, 76(1), 49–55 (2006). \href{https://doi.org/10.1209/epl/i2006-10223-5}{10.1209/epl/i2006-10223-5}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [2] Dames C. Solid-State Thermal Rectification With Existing Bulk Materials. \textit{Journal of Heat Transfer}, 131(6), 061301 (2009). \href{https://doi.org/10.1115/1.3089552}{10.1115/1.3089552}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [3] Shih T-M, Gao Z, Guo Z, Merlitz H, Pagni P J, Chen Z. Maximal rectification ratios for idealized bi-segment thermal rectifiers. \textit{Scientific Reports}, 5, 12677 (2015). \href{https://doi.org/10.1038/srep12677}{10.1038/srep12677}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [4] Huang M-J, Liao H-Y. An investigation into the thermal rectification in one-dimensional asymmetric systems. \textit{Applied Thermal Engineering}, 245, 122856 (2024). \href{https://doi.org/10.1016/j.applthermaleng.2024.122856}{10.1016/j.applthermaleng.2024.122856}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [5] Wang W, Zheng J-C, Wang H-Q. Generalized thermal rectifier model with optimal thermal rectification ratio and its application to Ga\textsubscript{2}O\textsubscript{3}-based semiconductors. \textit{Journal of Physics: Condensed Matter}, 37(39), 395901 (2025). \href{https://doi.org/10.1088/1361-648X/ae05e0}{10.1088/1361-648X/ae05e0}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [6] Lv C（存档封面署名 Chenyang Lv，论文首页署名 Chenyang Lyu）. Geometry-independent limits of passive thermal rectification: optimal bilayers and gains from material diversity. Research Square，预印本第 1 版，2026-09-17. \href{https://doi.org/10.21203/rs.3.rs-11058050/v1}{10.21203/rs.3.rs-11058050/v1}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [7] Kang H, Yang F, Urban J J. Thermal Rectification via Heterojunctions of Solid-State Phase-Change Materials. \textit{Physical Review Applied}, 10(2), 024034 (2018). \href{https://doi.org/10.1103/PhysRevApplied.10.024034}{10.1103/PhysRevApplied.10.024034}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [8] Yang Y, Chen H, Wang H, Li N, Zhang L. Optimal thermal rectification of heterojunctions under Fourier law. \textit{Physical Review E}, 98(4), 042131 (2018). \href{https://doi.org/10.1103/PhysRevE.98.042131}{10.1103/PhysRevE.98.042131}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [9] Kobayashi W. Thermal-rectification coefficients in solid-state thermal rectifiers. \textit{Physical Review E}, 102(3), 032142 (2020). \href{https://doi.org/10.1103/PhysRevE.102.032142}{10.1103/PhysRevE.102.032142}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [10] Naso M G, Vuk E, Zullo F. On the optimization of heat rectification in graded materials. \textit{International Journal of Heat and Mass Transfer}, 143, 118520 (2019). \href{https://doi.org/10.1016/j.ijheatmasstransfer.2019.118520}{10.1016/j.ijheatmasstransfer.2019.118520}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [11] Zhang X, Tong P, Lin J, Tao K, Wang X, Xie L, Song W, Sun Y. Large Thermal Rectification in a Solid-State Thermal Diode Constructed of Iron-Doped Nickel Sulfide and Alumina. \textit{Physical Review Applied}, 16(1), 014031 (2021). \href{https://doi.org/10.1103/PhysRevApplied.16.014031}{10.1103/PhysRevApplied.16.014031}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [12] McShane E J. Extension of range of functions. \textit{Bulletin of the American Mathematical Society}, 40(12), 837–842 (1934). \href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{10.1090/S0002-9904-1934-05978-0}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [13] National Institute of Standards and Technology. Material Properties: OFHC Copper (UNS C10100/C10200). 热导率表，RRR = 300 栏，访问于 2026-11-26。\href{https://trc.nist.gov/cryogenics/materials/OFHC\%20Copper/OFHC_Copper_rev1.htm}{NIST 物性页}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [14] Ho C Y, Powell R W, Liley P E. Thermal Conductivity of the Elements. \textit{Journal of Physical and Chemical Reference Data}, 1(2), 279–421 (1972). 高纯硅条目与低温注记。\href{https://doi.org/10.1063/1.3253100}{10.1063/1.3253100}\par}
+
+\Needspace{2.8\baselineskip}{\fontsize{9}{13}\selectfont\hangindent=1.8em\hangafter=1 [15] 赵建宁, 刘冬欢, 魏东, 尚新春. 考虑界面接触热阻的一维复合结构的热整流机理. \textit{物理学报}, 69(5), 056501 (2020). \href{https://doi.org/10.7498/aps.69.20191409}{10.7498/aps.69.20191409}\par}
+\end{document}
