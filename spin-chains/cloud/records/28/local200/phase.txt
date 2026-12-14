@@ -1,0 +1,3 @@
+0x1.f01549f7deea1p-1 -0x1.faaeed4f31577p-3
+0x1.fffd70a462d99p-1 -0x1.9998ead671d8dp-8
+0x1.fffc000155552p-1 -0x1.fffeaaaaeeeefp-8
